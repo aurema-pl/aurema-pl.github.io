@@ -1,0 +1,340 @@
+---
+import Uklad from "../../layouts/Uklad.astro";
+const strona = {
+  tytul: "Kompletacja - AUREMA",
+  opis: "Jasne wskazanie, co pobrać i gdzie odłożyć.",
+  adres: "/technologia/kompletacja/",
+  css: "/css/strony/technologia/kompletacja.css",
+  skrypty: ["/js/technologia-kompletacja.js"],
+  klasaBody:
+    "wp-singular technologie-template-default single single-technologie postid-82 wp-embed-responsive wp-theme-etch-theme",
+};
+---
+
+<Uklad {...strona}>
+  <main id="main">
+    <section data-etch-element="section" class="tech-hero">
+      <div data-etch-element="container" class="tech-hero__inner">
+        <div class="tech-hero__text">
+          <nav aria-label="Okruszek" class="crumbs">
+            <ol class="crumbs__list">
+              <li class="crumbs__item">
+                <a href="/technologia/" class="crumbs__link">
+                  Technologia
+                </a>
+              </li>
+              <li class="crumbs__item crumbs__item--current">
+                <span aria-current="page">Kompletacja</span>
+              </li>
+            </ol>
+          </nav>
+          <h1 class="tech-hero__title">
+            <span class="tech-hero__line">Jasne wskazanie,</span>
+            <span class="tech-hero__line">co pobrać i gdzie odłożyć</span>
+          </h1>
+          <p class="tech-hero__lead">
+            Sprawniejsze przygotowanie zleceń, zestawów i dostaw na produkcję. Bez polegania na pamięci
+            operatora.
+          </p>
+        </div>
+        <figure class="tech-hero__media">
+          <img
+            decoding="async"
+            sizes="(max-width: 2000px) 100vw, 2000px"
+            srcset="/media/2026/12/aurema-kompletacja-okno-v2.webp 2000w, /media/2026/12/aurema-kompletacja-okno-v2-300x169.webp 300w, /media/2026/12/aurema-kompletacja-okno-v2-1024x576.webp 1024w, /media/2026/12/aurema-kompletacja-okno-v2-150x150.webp 150w, /media/2026/12/aurema-kompletacja-okno-v2-768x432.webp 768w, /media/2026/12/aurema-kompletacja-okno-v2-1536x864.webp 1536w"
+            src="/media/2026/12/aurema-kompletacja-okno-v2.webp"
+            alt="Pojemnik z przegródkami w oknie podawczym urządzenia Effimat"
+            width="2000"
+            height="1125"
+            loading="eager"
+            fetchpriority="high"
+            class="tech-hero__image"
+          />
+        </figure>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-zone">
+      <div data-etch-element="container" class="tech-zone__inner">
+        <div class="tech-zone__text">
+          <div class="tech-zone__intro">
+            <h2 class="tech-zone__title">Projektujemy całą strefę kompletacji, nie tylko wyposażenie</h2>
+            <p class="tech-zone__lead">
+              Najpierw układ regałów i stanowisk oraz kolejność czynności. Dopiero do tego dobieramy
+              wyposażenie, np. światła pick-to-light i wózki.
+            </p>
+          </div>
+          <ol class="vsteps">
+            <li class="vsteps__step">
+              <span aria-hidden="true" class="vsteps__dot"></span>
+              <div class="vsteps__body">
+                <h3 class="vsteps__title">Sprawdzamy, gdzie powstają pomyłki</h3>
+                <p class="vsteps__text">Jak dziś przebiega kompletacja i co ją spowalnia.</p>
+              </div>
+            </li>
+            <li class="vsteps__step">
+              <span aria-hidden="true" class="vsteps__dot"></span>
+              <div class="vsteps__body">
+                <h3 class="vsteps__title">Projektujemy układ i sposób pracy</h3>
+                <p class="vsteps__text">Stanowiska, kolejność czynności, potem wózki, światła i regały.</p>
+              </div>
+            </li>
+            <li class="vsteps__step">
+              <span aria-hidden="true" class="vsteps__dot"></span>
+              <div class="vsteps__body">
+                <h3 class="vsteps__title">Testujemy i szkolimy zespół</h3>
+                <p class="vsteps__text">
+                  Na Twoich prawdziwych zleceniach, aż nowy sposób pracy zostanie na co dzień.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <figure class="tech-zone__figure">
+          <figure class="stripes tech-zone__media">
+            <img
+              decoding="async"
+              sizes="auto, (max-width: 896px) 100vw, 896px"
+              srcset="/media/2026/11/aurema-kompletacja-strefa.webp 896w, /media/2026/11/aurema-kompletacja-strefa-224x300.webp 224w, /media/2026/11/aurema-kompletacja-strefa-765x1024.webp 765w, /media/2026/11/aurema-kompletacja-strefa-150x150.webp 150w, /media/2026/11/aurema-kompletacja-strefa-768x1029.webp 768w"
+              src="/media/2026/11/aurema-kompletacja-strefa.webp"
+              alt="Operator potwierdza pobranie przyciskiem pick-to-light przy regale"
+              width="896"
+              height="1200"
+              loading="lazy"
+              class="stripes__image"
+            />
+          </figure>
+          <figcaption class="tech-zone__caption">
+            Pick-to-light w pracy: ręka operatora, zapalające się światło, potwierdzenie przyciskiem.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-equip">
+      <div data-etch-element="container" class="tech-equip__inner">
+        <div class="equip__head">
+          <div aria-hidden="true" class="equip__scene">
+            <svg
+              viewBox="0 -170 1440 270"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMax meet"
+              class="sun-lines equip__art"
+            >
+              <circle cx="270" cy="-64" r="100" class="sun-lines__sun"></circle>
+              <polygon
+                points="-3000 20 160 20 270 6 380 20 4440 20 4440 100 -3000 100"
+                class="sun-lines__cover"
+              ></polygon>
+              <polyline
+                points="-3000 20 160 20 270 6 380 20 4440 20"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 50 100 50 270 28 440 50 4440 50"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 80 40 80 270 50 500 80 4440 80"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+            </svg>
+          </div>
+          <h2 class="equip__title">Wyposażenie, które dobieramy do strefy</h2>
+        </div>
+        <ul class="equip__list">
+          <li class="equip__row">
+            <figure class="equip__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-kompletacja-ptl-regaly.webp 1200w, /media/2026/11/aurema-kompletacja-ptl-regaly-300x224.webp 300w, /media/2026/11/aurema-kompletacja-ptl-regaly-1024x765.webp 1024w, /media/2026/11/aurema-kompletacja-ptl-regaly-150x150.webp 150w, /media/2026/11/aurema-kompletacja-ptl-regaly-768x573.webp 768w"
+                src="/media/2026/11/aurema-kompletacja-ptl-regaly.webp"
+                alt="Regały z lampkami i wyświetlaczami pick-to-light"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="equip__image"
+              />
+            </figure>
+            <div class="equip__body">
+              <div class="equip__intro">
+                <h3 class="equip__name">Pick-to-Light na regałach</h3>
+                <p class="equip__desc">
+                  Lampki i wyświetlacze przy miejscach składowania na zwykłych regałach. Lampka pokazuje, skąd
+                  pobrać część, wyświetlacz ile sztuk. Pracownik potwierdza pobranie przyciskiem.
+                </p>
+              </div>
+              <div class="equip__notes">
+                <div class="equip__note equip__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Operatorzy szukają lokalizacji, mylą podobne części albo ilości.
+                  </p>
+                </div>
+                <div class="equip__note equip__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    Pracownik nadal chodzi między regałami. Koszt rośnie z liczbą lokalizacji.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="equip__row equip__row--rev">
+            <figure class="equip__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-kompletacja-ptl-wozek.webp 1200w, /media/2026/11/aurema-kompletacja-ptl-wozek-300x224.webp 300w, /media/2026/11/aurema-kompletacja-ptl-wozek-1024x765.webp 1024w, /media/2026/11/aurema-kompletacja-ptl-wozek-150x150.webp 150w, /media/2026/11/aurema-kompletacja-ptl-wozek-768x573.webp 768w"
+                src="/media/2026/11/aurema-kompletacja-ptl-wozek.webp"
+                alt="Wózek kompletacyjny z pojemnikami i lampkami put-to-light"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="equip__image"
+              />
+            </figure>
+            <div class="equip__body">
+              <div class="equip__intro">
+                <h3 class="equip__name">Put-to-Light na wózku kompletacyjnym</h3>
+                <p class="equip__desc">
+                  Wózek z kilkoma pojemnikami na różne zamówienia i lampkami przy każdym z nich. Po pobraniu
+                  części system pokazuje, do którego pojemnika ją odłożyć.
+                </p>
+              </div>
+              <div class="equip__notes">
+                <div class="equip__note equip__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Kilka zleceń da się zebrać w jednym przejściu, a błędy pojawiają się przy rozdzielaniu.
+                  </p>
+                </div>
+                <div class="equip__note equip__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    Wózek nie jeździ sam. Korzyść zależy od grupowania zleceń i trasy.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="equip__row">
+            <figure class="equip__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-kompletacja-put-regaly.webp 1200w, /media/2026/11/aurema-kompletacja-put-regaly-300x224.webp 300w, /media/2026/11/aurema-kompletacja-put-regaly-1024x765.webp 1024w, /media/2026/11/aurema-kompletacja-put-regaly-150x150.webp 150w, /media/2026/11/aurema-kompletacja-put-regaly-768x573.webp 768w"
+                src="/media/2026/11/aurema-kompletacja-put-regaly.webp"
+                alt="Operator odkłada części na regale put-to-light"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="equip__image"
+              />
+            </figure>
+            <div class="equip__body">
+              <div class="equip__intro">
+                <h3 class="equip__name">Put-to-Light na regałach</h3>
+                <p class="equip__desc">
+                  Stanowisko z pojemnikami przypisanymi do zamówień albo zestawów i lampkami przy każdym
+                  miejscu. Światło pokazuje, gdzie odłożyć część i ile sztuk.
+                </p>
+              </div>
+              <div class="equip__notes">
+                <div class="equip__note equip__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">Wspólnie pobrane części trzeba rozdzielić na wiele zleceń.</p>
+                </div>
+                <div class="equip__note equip__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">To wsparcie odkładania, nie wskazanie miejsca pobrania.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="equip__row equip__row--rev">
+            <figure class="equip__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-kompletacja-bufor.webp 1200w, /media/2026/11/aurema-kompletacja-bufor-300x224.webp 300w, /media/2026/11/aurema-kompletacja-bufor-1024x765.webp 1024w, /media/2026/11/aurema-kompletacja-bufor-150x150.webp 150w, /media/2026/11/aurema-kompletacja-bufor-768x573.webp 768w"
+                src="/media/2026/11/aurema-kompletacja-bufor.webp"
+                alt="Oznaczony bufor kompletacyjny z wózkami i gotowymi zestawami"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="equip__image"
+              />
+            </figure>
+            <div class="equip__body">
+              <div class="equip__intro">
+                <h3 class="equip__name">Bufor kompletacyjny</h3>
+                <p class="equip__desc">
+                  Wydzielone miejsce, w którym gotowe zestawy czekają na montaż albo wysyłkę, z opisanymi
+                  miejscami i informacją, czy zestaw jest kompletny.
+                </p>
+              </div>
+              <div class="equip__notes">
+                <div class="equip__note equip__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Gotowe zestawy stoją w przypadkowych miejscach, a odbiorcy nie wiedzą, czy zlecenie jest
+                    gotowe.
+                  </p>
+                </div>
+                <div class="equip__note equip__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    Bufor porządkuje oczekiwanie, ale nie usuwa przyczyny opóźnień.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Zobaczmy, gdzie w Twojej kompletacji uciekają minuty</h2>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Porozmawiajmy o Twoim procesie
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
+  </main>
+</Uklad>

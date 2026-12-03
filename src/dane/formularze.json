@@ -1,0 +1,12 @@
+{
+  "_opis": "Formularze wysyłają wiadomości przez Web3Forms (https://web3forms.com) na skrzynkę przypisaną do klucza. Klucz jest publiczny z założenia, może stać w repo.",
+  "kluczWeb3Forms": "",
+  "kontakt": {
+    "temat": "Nowy kontakt ze strony aurema.pl",
+    "podziekowanie": "Dziękujemy. Odezwiemy się wkrótce."
+  },
+  "pytanie": {
+    "temat": "Nowe pytanie z hali (aurema.pl/spolecznosc)",
+    "podziekowanie": "Dziękujemy za pytanie. Odpowiemy na nie na tej stronie."
+  }
+}

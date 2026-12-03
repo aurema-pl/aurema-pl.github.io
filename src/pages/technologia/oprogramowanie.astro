@@ -1,0 +1,477 @@
+---
+import Uklad from "../../layouts/Uklad.astro";
+const strona = {
+  tytul: "Oprogramowanie - AUREMA",
+  opis: "Urządzenia, zlecenia i dane w jednym przepływie.",
+  adres: "/technologia/oprogramowanie/",
+  css: "/css/strony/technologia/oprogramowanie.css",
+  skrypty: ["/js/podstrony-wariant-b.js"],
+  klasaBody:
+    "wp-singular technologie-template-default single single-technologie postid-83 wp-embed-responsive wp-theme-etch-theme",
+};
+---
+
+<Uklad {...strona}>
+  <main id="main">
+    <section data-etch-element="section" class="tech-hero">
+      <div data-etch-element="container" class="tech-hero__inner">
+        <div class="tech-hero__text">
+          <nav aria-label="Okruszek" class="crumbs">
+            <ol class="crumbs__list">
+              <li class="crumbs__item">
+                <a href="/technologia/" class="crumbs__link">
+                  Technologia
+                </a>
+              </li>
+              <li class="crumbs__item crumbs__item--current">
+                <span aria-current="page">Oprogramowanie</span>
+              </li>
+            </ol>
+          </nav>
+          <h1 class="tech-hero__title">
+            <span class="tech-hero__line">Wiesz, gdzie jest każde zlecenie.</span>
+            <span class="tech-hero__line">Bez przepisywania danych.</span>
+          </h1>
+          <p class="tech-hero__lead">
+            Urządzenia, zlecenia i dane działają w jednym przepływie. Twój system zostaje.
+          </p>
+        </div>
+        <figure class="tech-hero__media">
+          <img
+            decoding="async"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            srcset="/media/2026/11/aurema-tech-oprogramowanie.webp 1200w, /media/2026/11/aurema-tech-oprogramowanie-300x224.webp 300w, /media/2026/11/aurema-tech-oprogramowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-oprogramowanie-150x150.webp 150w, /media/2026/11/aurema-tech-oprogramowanie-768x573.webp 768w"
+            src="/media/2026/11/aurema-tech-oprogramowanie.webp"
+            alt="Ekran systemu zarządzającego magazynem przy stanowisku pracy"
+            width="1200"
+            height="896"
+            loading="eager"
+            fetchpriority="high"
+            class="tech-hero__image"
+          />
+        </figure>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-how">
+      <div data-etch-element="container" class="tech-how__inner">
+        <div class="tech-how__head">
+          <h2 class="tech-how__title">Jak to działa: trzy kroki, które widać na ekranie</h2>
+          <p class="tech-how__lead">
+            Sedno tego rozwiązania to nie sama maszyna, tylko warstwa cyfrowa, która nią kieruje. Wygląda to
+            tak:
+          </p>
+        </div>
+        <ol class="nsteps">
+          <li class="nsteps__step">
+            <span aria-hidden="true" class="nsteps__dot"></span>
+            <span class="nsteps__num">01</span>
+            <p class="nsteps__text">
+              Zamówienie trafia do systemu magazynowego (WMS), z którym już pracujesz, a poprzez API trafi do
+              maszyny
+            </p>
+          </li>
+          <li class="nsteps__step">
+            <span aria-hidden="true" class="nsteps__dot"></span>
+            <span class="nsteps__num">02</span>
+            <p class="nsteps__text">
+              Maszyna automatycznie odnajduje właściwy pojemnik i podaje go bezpośrednio na stanowisko
+              operatora na wysokość wygodną do pobrania.
+            </p>
+          </li>
+          <li class="nsteps__step">
+            <span aria-hidden="true" class="nsteps__dot"></span>
+            <span class="nsteps__num">03</span>
+            <p class="nsteps__text">
+              Operator pobiera towar i potwierdzasz pobranie jednym ruchem, a system od razu wie, co, ile
+              i skąd zniknęło.
+            </p>
+          </li>
+        </ol>
+        <div class="tech-how__media">
+          <figure class="stripes banner">
+            <video
+              src="/media/2026/12/aurema-petla-pojemniki.mp4"
+              poster="/media/2026/12/aurema-poster-petla-pojemniki.webp"
+              muted=""
+              loop=""
+              playsinline=""
+              preload="none"
+              aria-hidden="true"
+              tabindex="-1"
+              data-inview-play=""
+              class="stripes__image"
+            ></video>
+            <figcaption class="banner__title">
+              Jak działa oprogramowanie, od wpadnięcia zamówienia do zamkniętej pozycji
+            </figcaption>
+          </figure>
+          <ul class="gallery">
+            <li class="gallery__item">
+              <figure class="gallery__figure">
+                <div class="gallery__frame">
+                  <img
+                    decoding="async"
+                    sizes="auto, (max-width: 1170px) 100vw, 1170px"
+                    srcset="/media/2026/12/aurema-oprogramowanie-pojemnik-v2.webp 1170w, /media/2026/12/aurema-oprogramowanie-pojemnik-v2-300x200.webp 300w, /media/2026/12/aurema-oprogramowanie-pojemnik-v2-1024x683.webp 1024w, /media/2026/12/aurema-oprogramowanie-pojemnik-v2-150x150.webp 150w, /media/2026/12/aurema-oprogramowanie-pojemnik-v2-768x512.webp 768w"
+                    src="/media/2026/12/aurema-oprogramowanie-pojemnik-v2.webp"
+                    alt="Pojemniki podane do okna pobrania"
+                    width="1170"
+                    height="780"
+                    loading="lazy"
+                    class="gallery__image"
+                  />
+                </div>
+                <figcaption class="gallery__caption"></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item">
+              <figure class="gallery__figure">
+                <div class="gallery__frame">
+                  <img
+                    decoding="async"
+                    sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                    srcset="/media/2026/12/aurema-oprogramowanie-okno-v3.webp 1200w, /media/2026/12/aurema-oprogramowanie-okno-v3-200x300.webp 200w, /media/2026/12/aurema-oprogramowanie-okno-v3-683x1024.webp 683w, /media/2026/12/aurema-oprogramowanie-okno-v3-150x150.webp 150w, /media/2026/12/aurema-oprogramowanie-okno-v3-768x1152.webp 768w, /media/2026/12/aurema-oprogramowanie-okno-v3-1024x1536.webp 1024w"
+                    src="/media/2026/12/aurema-oprogramowanie-okno-v3.webp"
+                    alt="Okno pobrania E/Classic z ekranem dla operatora"
+                    width="1200"
+                    height="1800"
+                    loading="lazy"
+                    class="gallery__image"
+                  />
+                </div>
+                <figcaption class="gallery__caption"></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item">
+              <figure class="gallery__figure">
+                <div class="gallery__frame">
+                  <img
+                    decoding="async"
+                    sizes="auto, (max-width: 1170px) 100vw, 1170px"
+                    srcset="/media/2026/12/aurema-oprogramowanie-hala-v2.webp 1170w, /media/2026/12/aurema-oprogramowanie-hala-v2-300x200.webp 300w, /media/2026/12/aurema-oprogramowanie-hala-v2-1024x683.webp 1024w, /media/2026/12/aurema-oprogramowanie-hala-v2-150x150.webp 150w, /media/2026/12/aurema-oprogramowanie-hala-v2-768x512.webp 768w"
+                    src="/media/2026/12/aurema-oprogramowanie-hala-v2.webp"
+                    alt="Wnętrze urządzenia: regały z pojemnikami"
+                    width="1170"
+                    height="780"
+                    loading="lazy"
+                    class="gallery__image"
+                  />
+                </div>
+                <figcaption class="gallery__caption"></figcaption>
+              </figure>
+            </li>
+          </ul>
+          <a href="#kontrola" class="text-link">
+            Zobacz, jak płynie informacja
+          </a>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="kontrola" class="tech-control">
+      <div data-etch-element="container" class="tech-control__inner">
+        <div class="tech-control__head">
+          <h2 class="tech-control__title">
+            <span class="tech-hero__line">Automatyzacja</span>
+            <span class="tech-hero__line">daje Ci kontrolę.</span>
+          </h2>
+          <p class="tech-control__lead">
+            Dziś proces jest w głowach ludzi. Po wdrożeniu widzisz go na ekranie.
+          </p>
+        </div>
+        <figure class="loop">
+          <svg
+            viewBox="0 0 1312 240"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+            class="loop__svg"
+          >
+            <path
+              d="M1300 206 C1300 10, 12 10, 12 206"
+              fill="none"
+              stroke="var(--base-semi-light)"
+              stroke-width="1.5"
+              stroke-dasharray="6 8"
+              vector-effect="non-scaling-stroke"
+            ></path>
+            <line
+              x1="12"
+              y1="220"
+              x2="1300"
+              y2="220"
+              stroke="var(--base-semi-light)"
+              stroke-width="1.5"
+              vector-effect="non-scaling-stroke"
+            ></line>
+            <path d="M296 214 L306 220 L296 226 Z" fill="var(--base-semi-light)"></path>
+            <path d="M624 214 L634 220 L624 226 Z" fill="var(--base-semi-light)"></path>
+            <path d="M952 214 L962 220 L952 226 Z" fill="var(--base-semi-light)"></path>
+            <path d="M1268 214 L1278 220 L1268 226 Z" fill="var(--base-semi-light)"></path>
+            <circle cx="12" cy="220" r="12" fill="var(--primary)"></circle>
+            <circle
+              cx="328"
+              cy="220"
+              r="11.25"
+              fill="var(--neutral-ultra-light)"
+              stroke="var(--primary)"
+              stroke-width="1.5"
+            ></circle>
+            <circle
+              cx="656"
+              cy="220"
+              r="11.25"
+              fill="var(--neutral-ultra-light)"
+              stroke="var(--primary)"
+              stroke-width="1.5"
+            ></circle>
+            <circle
+              cx="984"
+              cy="220"
+              r="11.25"
+              fill="var(--neutral-ultra-light)"
+              stroke="var(--primary)"
+              stroke-width="1.5"
+            ></circle>
+            <circle cx="1300" cy="220" r="12" fill="var(--primary)"></circle>
+          </svg>
+          <ol class="loop__labels">
+            <li class="loop__label loop__label--end">Twój system</li>
+            <li class="loop__label">Zlecenie</li>
+            <li class="loop__label">Urządzenie</li>
+            <li class="loop__label">Potwierdzenie pracownika</li>
+            <li class="loop__label loop__label--end">Twój system</li>
+          </ol>
+        </figure>
+        <ul class="cols">
+          <li class="cols__item">
+            <h3 class="cols__title">Instrukcja pobrania na ekranie</h3>
+            <p class="cols__text">
+              Ekran pokazuje, z której przegródki pojemnika i ile sztuk pobrać. Pracownik potwierdza pobranie
+              jednym kliknięciem.
+            </p>
+          </li>
+          <li class="cols__item">
+            <h3 class="cols__title">Podgląd zleceń i pracy urządzeń</h3>
+            <p class="cols__text">
+              Na bieżąco widzisz status każdego zlecenia, historię pobrań i wydajność instalacji.
+            </p>
+          </li>
+          <li class="cols__item">
+            <h3 class="cols__title">Automatyczna wymiana danych z WMS</h3>
+            <p class="cols__text">
+              Potwierdzenia pobrań i stany pojemników trafiają do Twojego systemu bez ręcznego przepisywania.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-integ">
+      <div data-etch-element="container" class="tech-integ__inner">
+        <h2 class="tech-integ__title">Jak połączymy Twoje systemy z urządzeniami</h2>
+        <ul class="integ-list">
+          <li class="integ">
+            <div class="integ__top">
+              <div class="integ__intro">
+                <h3 class="integ__name">Wsparcie integracji z WMS, WCS, ERP i MES</h3>
+                <p class="integ__desc">
+                  Połączenie urządzeń z programami, których używasz do zarządzania magazynem, firmą albo
+                  produkcją. Uzgadniamy i uruchamiamy tę wymianę razem z Twoim działem IT i dostawcami.
+                </p>
+              </div>
+              <div aria-hidden="true" class="placeholder integ__ph"></div>
+            </div>
+            <div class="integ__notes">
+              <div class="integ__note integ__note--yes">
+                <p class="solution__label">Kiedy ma sens</p>
+                <p class="solution__text">Zlecenia i potwierdzenia przepisujecie dziś ręcznie.</p>
+              </div>
+              <div class="integ__note integ__note--care">
+                <p class="solution__label">O czym pamiętać</p>
+                <p class="solution__text">
+                  Zakres zależy od połączeń, które udostępnia Twój system. Sprawdzamy to na początku.
+                </p>
+              </div>
+            </div>
+          </li>
+          <li class="integ">
+            <div class="integ__top">
+              <div class="integ__intro">
+                <h3 class="integ__name">Dane pracy instalacji</h3>
+                <p class="integ__desc">
+                  Oprogramowanie producenta pokazuje, jak urządzenie jest używane i gdzie warto coś usprawnić.
+                </p>
+              </div>
+              <div aria-hidden="true" class="placeholder integ__ph"></div>
+            </div>
+            <div class="integ__notes">
+              <div class="integ__note integ__note--yes">
+                <p class="solution__label">Kiedy ma sens</p>
+                <p class="solution__text">
+                  Brakuje Ci informacji o pracy instalacji do planowania obsługi i usprawnień.
+                </p>
+              </div>
+              <div class="integ__note integ__note--care">
+                <p class="solution__label">O czym pamiętać</p>
+                <p class="solution__text">Zakres raportów potwierdzamy dla konkretnej konfiguracji.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-op">
+      <div data-etch-element="container" class="tech-op__inner">
+        <div class="op-col">
+          <div aria-hidden="true" class="placeholder op-col__ph"></div>
+          <div class="op-col__head">
+            <p class="op-col__eyebrow">Co widzi operator</p>
+            <h2 class="op-col__title">Ekran mówi mu wszystko, czego nie musi pamiętać</h2>
+          </div>
+          <ul class="op-col__list">
+            <li>Który pojemnik przyjechał.</li>
+            <li>Ile sztuk pobrać.</li>
+            <li>Jedno potwierdzenie i pozycja jest zamknięta.</li>
+          </ul>
+          <p class="op-col__note">
+            Operator nie musi znać układu magazynu ani interpretować zlecenia, więc proces przestaje zależeć
+            od jego pamięci i doświadczenia.
+          </p>
+        </div>
+        <div class="op-col">
+          <div aria-hidden="true" class="placeholder op-col__ph"></div>
+          <div class="op-col__head">
+            <p class="op-col__eyebrow">Co widzisz Ty</p>
+            <h2 class="op-col__title">Proces przestaje być w głowach ludzi</h2>
+          </div>
+          <ul class="op-col__list">
+            <li>Co, ile i kiedy zostało pobrane.</li>
+            <li>Gdzie stoi każde zlecenie w tej chwili.</li>
+            <li>Jak pracowała maszyna i stanowisko, dzień po dniu.</li>
+          </ul>
+          <p class="op-col__note op-col__note--accent">
+            Jeśli obsługujesz cudzy towar, ten sam raport możesz pokazać swojemu klientowi. Niewielu
+            operatorów to dziś robi.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-wms">
+      <div data-etch-element="container" class="tech-wms__inner">
+        <div class="tech-wms__head">
+          <h2 class="tech-wms__title">Bazujmy na Twoim WMS</h2>
+          <p class="tech-wms__lead">
+            Wymieniamy się danymi przez otwarte API. Mamy możliwość wymiany danych, jeśli tylko Twój WMS jest
+            integrowalny.
+          </p>
+        </div>
+        <div aria-hidden="true" class="tech-wms__scene">
+          <svg
+            viewBox="0 -170 1440 270"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="xMidYMax meet"
+            class="sun-lines tech-wms__art"
+          >
+            <circle cx="1180" cy="-70" r="100" class="sun-lines__sun"></circle>
+            <polygon
+              points="-3000 20 1070 20 1180 6 1290 20 4440 20 4440 100 -3000 100"
+              class="sun-lines__cover"
+            ></polygon>
+            <polyline
+              points="-3000 20 1070 20 1180 6 1290 20 4440 20"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="-3000 50 1010 50 1180 28 1350 50 4440 50"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="-3000 80 950 80 1180 50 1410 80 4440 80"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+          </svg>
+        </div>
+        <div class="wms-flows">
+          <div class="wms-flow wms-flow--to">
+            <p class="wms-flow__label">Do maszyny</p>
+            <p class="wms-flow__text">Zlecenie, pozycje, liczba sztuk</p>
+          </div>
+          <div class="wms-flow wms-flow--from">
+            <p class="wms-flow__label">Z maszyny</p>
+            <p class="wms-flow__text">Potwierdzenie pobrania, stan pojemnika, status urządzenia</p>
+          </div>
+        </div>
+        <div class="wms-notes">
+          <div class="wms-note wms-note--care">
+            <span aria-hidden="true" class="wms-note__dot"></span>
+            <div class="wms-note__body">
+              <h3 class="wms-note__title">A jeśli nie mam WMS?</h3>
+              <p class="wms-note__text">
+                Pracujemy wyłącznie z magazynami, które mają już system WMS, bo to on przekazuje zlecenia do
+                maszyny i spina cały proces.
+              </p>
+            </div>
+          </div>
+          <div class="wms-note wms-note--yes">
+            <span aria-hidden="true" class="wms-note__dot"></span>
+            <div class="wms-note__body">
+              <h3 class="wms-note__title">Twój WMS zostaje</h3>
+              <p class="wms-note__text">
+                Nie wymieniasz oprogramowania, żeby zacząć, i nie zostajesz zamknięty w jednym ekosystemie.
+              </p>
+              <a href="/w-czym-mozemy-pomoc/" class="text-link">
+                Zobacz, w czym możemy pomóc
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Pokaż nam, jak dziś płynie zlecenie</h2>
+          <p class="final-cta__lead">
+            Napisz, z jakiego systemu korzystasz. Sprawdzimy, jak połączyć go z urządzeniami.
+          </p>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Porozmawiajmy o Twoim procesie
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
+  </main>
+</Uklad>

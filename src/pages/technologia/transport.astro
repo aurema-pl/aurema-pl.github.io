@@ -1,0 +1,277 @@
+---
+import Uklad from "../../layouts/Uklad.astro";
+const strona = {
+  tytul: "Transport - AUREMA",
+  opis: "Materiał sam dojeżdża między strefami.",
+  adres: "/technologia/transport/",
+  css: "/css/strony/technologia/transport.css",
+  skrypty: ["/js/podstrony.js"],
+  klasaBody:
+    "wp-singular technologie-template-default single single-technologie postid-81 wp-embed-responsive wp-theme-etch-theme",
+};
+---
+
+<Uklad {...strona}>
+  <main id="main">
+    <section data-etch-element="section" class="tech-hero">
+      <div data-etch-element="container" class="tech-hero__inner">
+        <div class="tech-hero__text">
+          <nav aria-label="Okruszek" class="crumbs">
+            <ol class="crumbs__list">
+              <li class="crumbs__item">
+                <a href="/technologia/" class="crumbs__link">
+                  Technologia
+                </a>
+              </li>
+              <li class="crumbs__item crumbs__item--current">
+                <span aria-current="page">Transport</span>
+              </li>
+            </ol>
+          </nav>
+          <h1 class="tech-hero__title">Materiał sam dojeżdża tam, gdzie jest potrzebny</h1>
+          <p class="tech-hero__lead">Mniej ręcznego przewożenia i mniej czekania na dostawę materiału.</p>
+        </div>
+        <figure class="tech-hero__media">
+          <img
+            decoding="async"
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            srcset="/media/2026/11/aurema-tech-transport.webp 1200w, /media/2026/11/aurema-tech-transport-300x224.webp 300w, /media/2026/11/aurema-tech-transport-1024x765.webp 1024w, /media/2026/11/aurema-tech-transport-150x150.webp 150w, /media/2026/11/aurema-tech-transport-768x573.webp 768w"
+            src="/media/2026/11/aurema-tech-transport.webp"
+            alt="Autonomiczny wózek transportowy przewożący materiał w hali"
+            width="1200"
+            height="896"
+            loading="eager"
+            fetchpriority="high"
+            class="tech-hero__image"
+          />
+        </figure>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-flow">
+      <div data-etch-element="container" class="tech-flow__inner">
+        <div class="section-head tech-flow__head">
+          <h2 class="tech-flow__title">Najpierw projektujemy przepływ, potem dobieramy transport</h2>
+          <p class="tech-flow__lead">
+            Automatyzacja jednej strefy potrafi przenieść wąskie gardło do następnej. Dlatego patrzymy na całą
+            drogę materiału, od magazynu do stanowiska.
+          </p>
+        </div>
+      </div>
+      <figure class="stripes tech-flow__media">
+        <img
+          decoding="async"
+          sizes="auto, (max-width: 1376px) 100vw, 1376px"
+          srcset="/media/2026/11/aurema-transport-hala.webp 1376w, /media/2026/11/aurema-transport-hala-300x167.webp 300w, /media/2026/11/aurema-transport-hala-1024x572.webp 1024w, /media/2026/11/aurema-transport-hala-150x150.webp 150w, /media/2026/11/aurema-transport-hala-768x429.webp 768w"
+          src="/media/2026/11/aurema-transport-hala.webp"
+          alt="Hala z przenośnikami, stanowiskami montażu i robotem mobilnym przewożącym pojemniki"
+          width="1376"
+          height="768"
+          loading="lazy"
+          class="stripes__image"
+        />
+      </figure>
+      <div data-etch-element="container" class="tech-flow__inner">
+        <ol class="flow">
+          <li class="flow__step">
+            <span aria-hidden="true" class="flow__dot"></span>
+            <h3 class="flow__title">Gdzie przechowujesz części</h3>
+            <p class="flow__text">I jak daleko są od miejsca, w którym są potrzebne.</p>
+          </li>
+          <li class="flow__step">
+            <span aria-hidden="true" class="flow__dot"></span>
+            <h3 class="flow__title">Jak są pobierane i kompletowane</h3>
+            <p class="flow__text">Bo od tego zależy, co i jak często trzeba przewieźć.</p>
+          </li>
+          <li class="flow__step">
+            <span aria-hidden="true" class="flow__dot"></span>
+            <h3 class="flow__title">Czym i w jakim rytmie jadą dalej</h3>
+            <p class="flow__text">Efekt: uzgodniony układ pracy i połączone wyposażenie stref.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section data-etch-element="section" class="tech-solutions">
+      <div data-etch-element="container" class="tech-solutions__inner">
+        <div class="section-head">
+          <h2 class="section-title tech-solutions__title">Elementy, które dobieramy do Twojego przepływu</h2>
+        </div>
+        <ul class="solutions">
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/12/aurema-transport-podawanie-v2.webp 1200w, /media/2026/12/aurema-transport-podawanie-v2-200x300.webp 200w, /media/2026/12/aurema-transport-podawanie-v2-683x1024.webp 683w, /media/2026/12/aurema-transport-podawanie-v2-150x150.webp 150w, /media/2026/12/aurema-transport-podawanie-v2-768x1152.webp 768w, /media/2026/12/aurema-transport-podawanie-v2-1024x1536.webp 1024w"
+                src="/media/2026/12/aurema-transport-podawanie-v2.webp"
+                alt="Pojemnik na przenośniku rolkowym przy urządzeniu Effimat"
+                width="1200"
+                height="1800"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">Automatyczne podawanie i odbiór pojemników EFFIMAT 4</h3>
+              <p class="solution__desc">
+                Dodatkowe wyposażenie EFFIMAT 4, które przekazuje pojemniki do urządzenia i z niego bez
+                ręcznego przenoszenia. Łączy magazyn z przenośnikiem albo robotem.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">Ręczne przekazywanie pojemników ogranicza pracę instalacji.</p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    To element większego projektu: potrzebny jest transport i połączenie sterowania.
+                  </p>
+                </div>
+              </div>
+              <a href="/technologia/skladowanie/" class="text-link">
+                Zobacz składowanie
+              </a>
+            </div>
+          </li>
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-transport-przenosniki.webp 1200w, /media/2026/11/aurema-transport-przenosniki-300x224.webp 300w, /media/2026/11/aurema-transport-przenosniki-1024x765.webp 1024w, /media/2026/11/aurema-transport-przenosniki-150x150.webp 150w, /media/2026/11/aurema-transport-przenosniki-768x573.webp 768w"
+                src="/media/2026/11/aurema-transport-przenosniki.webp"
+                alt="Przenośnik rolkowy z pojemnikami w hali"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">Przenośniki rolkowe</h3>
+              <p class="solution__desc">
+                Tor z obracających się rolek, po którym przesuwają się pojemniki lub kartony. Napęd przesuwa
+                ładunek, a sterowanie decyduje, kiedy rusza i kiedy staje.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">Dużo regularnych przewozów po stałej trasie.</p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">Zajmują stałe miejsce i utrudniają późniejszą zmianę układu.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-transport-amr.webp 1200w, /media/2026/11/aurema-transport-amr-300x224.webp 300w, /media/2026/11/aurema-transport-amr-1024x765.webp 1024w, /media/2026/11/aurema-transport-amr-150x150.webp 150w, /media/2026/11/aurema-transport-amr-768x573.webp 768w"
+                src="/media/2026/11/aurema-transport-amr.webp"
+                alt="Robot mobilny AMR przewożący pojemniki między strefami"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">Roboty mobilne AMR</h3>
+              <p class="solution__desc">
+                Samojezdny robot, który przewozi materiał po hali bez kierowcy. Korzysta z mapy i czujników,
+                sam omija przeszkody.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Ludzie regularnie przewożą materiał między strefami, a trasy się zmieniają.
+                  </p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">Przy małej liczbie przewozów ręczny wózek bywa tańszy.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-transport-agv.webp 1200w, /media/2026/11/aurema-transport-agv-300x224.webp 300w, /media/2026/11/aurema-transport-agv-1024x765.webp 1024w, /media/2026/11/aurema-transport-agv-150x150.webp 150w, /media/2026/11/aurema-transport-agv-768x573.webp 768w"
+                src="/media/2026/11/aurema-transport-agv.webp"
+                alt="Pojazd AGV na wyznaczonej trasie w hali produkcyjnej"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">Pojazdy AGV</h3>
+              <p class="solution__desc">
+                Pojazd bez kierowcy, który kursuje po wyznaczonych trasach między stałymi punktami.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Stały układ produkcji i przewidywalne punkty odbioru i dostawy.
+                  </p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">Zmiana układu hali może wymagać przebudowy tras.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Widzisz już, jak to działa. Sprawdźmy, czy pasuje do Ciebie</h2>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Porozmawiajmy o Twoim procesie
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
+  </main>
+</Uklad>

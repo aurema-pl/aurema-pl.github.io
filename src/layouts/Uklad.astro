@@ -1,0 +1,90 @@
+---
+// Wspólny układ każdej podstrony: <head> z SEO, style, nagłówek, treść strony, stopka, skrypty.
+// Treść konkretnej strony jest w src/pages/<nazwa>.astro.
+import Naglowek from "../components/Naglowek.astro";
+import Stopka from "../components/Stopka.astro";
+
+interface Props {
+  tytul: string; // <title> i tytuł w podglądzie linku
+  opis: string; // meta description
+  adres: string; // ścieżka strony, np. "/kontakt/"
+  css: string; // styl tej jednej strony
+  skrypty?: string[]; // skrypty tylko dla tej strony
+  klasaBody?: string;
+}
+
+const { tytul, opis, adres, css, skrypty = [], klasaBody = "" } = Astro.props;
+const kanoniczny = new URL(adres, Astro.site).href;
+const obrazek = new URL("/media/2026/11/aurema-favicon.png", Astro.site).href;
+
+// Kolejność plików ma znaczenie (tak samo ładował je WordPress). Styl strony wchodzi na miejsce "STRONA".
+const STYLE = [
+  "/css/00-ws-form-public-base.css",
+  "/css/00-ws-form-public-button.css",
+  "/css/01-wp-bloki.css",
+  "/css/02-etch-domyslne.css",
+  "/css/03-reset.css",
+  "STRONA",
+  "/css/05-etch-main.css",
+  "/css/06-media-definicje.css",
+  "/css/07-fonty.css",
+  "/css/08-formularze-aurema.css",
+  "/css/09-ruch-podstrony.css",
+  "/css/10-strony-prawne.css",
+  "/css/11-automatic.css",
+  "/css/12-ws-form-baza.css",
+  "/css/13-ws-form-styl.css",
+  "/css/14-formularze-uzupelnienia.css",
+];
+const SKRYPTY_WSPOLNE = ["/js/naglowek.js", "/js/menu.js", "/js/menu-rozwijane.js", "/js/przelaczniki.js"];
+---
+
+<!doctype html>
+<html lang="pl-PL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tytul}</title>
+    <meta name="description" content={opis} />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+    <link rel="canonical" href={kanoniczny} />
+    <meta property="og:url" content={kanoniczny} />
+    <meta property="og:site_name" content="AUREMA" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tytul} />
+    <meta property="og:description" content={opis} />
+    <meta property="og:image" content={obrazek} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="AUREMA – sygnet" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={tytul} />
+    <meta name="twitter:description" content={opis} />
+    <link rel="icon" href="/media/2026/11/aurema-favicon-150x150.png" sizes="32x32" />
+    <link rel="icon" href="/media/2026/11/aurema-favicon-300x300.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/media/2026/11/aurema-favicon-300x300.png" />
+    <link
+      rel="preload"
+      href="/media/2026/11/DMSans-opsz-wght-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {STYLE.map((s) => (
+      <link rel="stylesheet" href={s === "STRONA" ? css : s} />
+    ))}
+  </head>
+  <body class={klasaBody}>
+    <Naglowek />
+    <slot />
+    <Stopka />
+    {SKRYPTY_WSPOLNE.concat(skrypty).map((s) => (
+      <script is:inline type="module" src={s}></script>
+    ))}
+    <script is:inline type="module" src="/js/formularze.js"></script>
+  </body>
+</html>

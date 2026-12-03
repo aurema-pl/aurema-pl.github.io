@@ -1,0 +1,4 @@
+/* Dodatki do formularzy po przenosinach z WS Form na Web3Forms. */
+.au-form__pulapka { position: absolute !important; left: -9999em !important; inline-size: 1px; block-size: 1px; opacity: 0; }
+.au-form__komunikat { margin: 0; font-size: var(--text-s); font-weight: 600; line-height: 1.4; color: var(--base); }
+.au-form__komunikat--blad { color: #bb0000; }

@@ -1,0 +1,94 @@
+---
+// Formularz kontaktowy (strona /kontakt/). Wysyła przez Web3Forms, ustawienia w src/dane/formularze.json.
+// Klasy wsf-* zostały po WS Form z WordPressa, bo trzyma się ich wygląd (public/css/08, 12, 13).
+import ustawienia from "../dane/formularze.json";
+const { kluczWeb3Forms, kontakt } = ustawienia;
+---
+
+<form
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  class="wsf-form wsf-form-canvas au-form au-form--kontakt"
+  data-wsf-style-id="2"
+  data-formularz
+  data-podziekowanie={kontakt.podziekowanie}
+  novalidate
+>
+  <input type="hidden" name="access_key" value={kluczWeb3Forms} />
+  <input type="hidden" name="subject" value={kontakt.temat} />
+  <input type="hidden" name="from_name" value="aurema.pl" />
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="au-form__pulapka"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <div class="wsf-grid wsf-sections">
+    <fieldset class="wsf-extra-small-12 wsf-tile wsf-section">
+      <legend class="wsf-hidden-element">Kontakt</legend>
+      <div class="wsf-grid wsf-fields">
+        <div
+          class="wsf-extra-small-12 wsf-tile wsf-field-wrapper au-form__field au-form__field--firma"
+          data-type="text"
+        >
+          <label for="kontakt-firma" class="wsf-label">
+            Firma
+          </label>
+          <input
+            type="text"
+            id="kontakt-firma"
+            name="Firma"
+            required
+            aria-required="true"
+            placeholder="Nazwa firmy"
+            autocomplete="organization"
+            class="wsf-field"
+          />
+          <div class="wsf-invalid-feedback" aria-hidden="true">
+            Uzupełnij to pole
+          </div>
+        </div>
+        <div
+          class="wsf-extra-small-12 wsf-tile wsf-field-wrapper au-form__field au-form__field--kontakt"
+          data-type="text"
+        >
+          <label for="kontakt-dane" class="wsf-label">
+            Telefon albo e-mail
+          </label>
+          <input
+            type="text"
+            id="kontakt-dane"
+            name="Telefon albo e-mail"
+            required
+            aria-required="true"
+            placeholder="Jak najłatwiej Cię złapać"
+            autocomplete="on"
+            class="wsf-field"
+          />
+          <div class="wsf-invalid-feedback" aria-hidden="true">
+            Uzupełnij to pole
+          </div>
+        </div>
+        <div
+          class="wsf-extra-small-12 wsf-tile wsf-field-wrapper au-form__submit wsf-bottom"
+          data-type="submit"
+        >
+          <button type="submit" class="wsf-button wsf-button-full wsf-button-primary">
+            Wyślij i porozmawiajmy
+          </button>
+        </div>
+        <div class="wsf-extra-small-12 wsf-tile wsf-field-wrapper au-form__note" data-type="html">
+          <div data-html>
+            <p>
+              Nie zapisujemy Cię do newslettera i nie przekazujemy Twoich danych dalej.
+              <a href="/polityka-prywatnosci/">Polityka prywatności</a>.
+            </p>
+          </div>
+        </div>
+        <p class="au-form__komunikat" role="status" aria-live="polite" hidden></p>
+      </div>
+    </fieldset>
+  </div>
+</form>

@@ -1,0 +1,24 @@
+---
+import Uklad from "../layouts/Uklad.astro";
+const strona = {
+  tytul: "Polityka prywatności - AUREMA",
+  opis: "Zasady przetwarzania danych osobowych w serwisie AUREMA.",
+  adres: "/polityka-prywatnosci/",
+  css: "/css/strony/polityka-prywatnosci.css",
+  skrypty: [],
+  klasaBody: "wp-singular page-template-default page page-id-221 wp-embed-responsive wp-theme-etch-theme",
+};
+---
+
+<Uklad {...strona}>
+  <main id="main">
+    <section class="wp-block-group legal is-layout-constrained wp-block-group-is-layout-constrained">
+      <h1 class="wp-block-heading">Polityka prywatności</h1>
+      <p class="wp-block-paragraph">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis
+        dapibus, posuere velit aliquet. Sed posuere consectetur est at lobortis. Cras mattis consectetur purus
+        sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.
+      </p>
+    </section>
+  </main>
+</Uklad>

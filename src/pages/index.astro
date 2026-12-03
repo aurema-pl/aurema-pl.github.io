@@ -1,0 +1,1001 @@
+---
+import Uklad from "../layouts/Uklad.astro";
+const strona = {
+  tytul: "AUREMA – automatyzacja magazynowa",
+  opis: "Automatyzacja magazynu zaczyna się od procesu. Analizujemy, projektujemy i wdrażamy.",
+  adres: "/",
+  css: "/css/strony/index.css",
+  skrypty: ["/js/strona-glowna.js"],
+  klasaBody: "home wp-singular page-template-default page page-id-12 wp-embed-responsive wp-theme-etch-theme",
+};
+---
+
+<Uklad {...strona}>
+  <main id="main">
+    <section data-etch-element="section" id="start" class="hero">
+      <div data-etch-element="container" class="hero__inner">
+        <h1 class="hero__title">Automatyzacja magazynowa, która oddaje Ci czas</h1>
+        <div aria-hidden="true" class="hero__horizon">
+          <svg
+            viewBox="0 -448 1440 588"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="xMidYMax meet"
+            data-scene="hero"
+            class="hero__art"
+          >
+            <circle cx="1040" cy="-173.5" r="161.5" class="hero__sun"></circle>
+            <polygon
+              points="0 10 950 10 1040 2 1130 10 1440 10 1440 142 0 142"
+              class="waves__cover"
+            ></polygon>
+            <polyline
+              points="0 10 950 10 1040 2 1130 10 1440 10"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="0 34 900 34 1040 21 1180 34 1440 34"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="0 58 850 58 1040 40 1230 58 1440 58"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="0 82 800 82 1040 59 1280 82 1440 82"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="0 106 750 106 1040 78 1330 106 1440 106"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+            <polyline
+              points="0 130 700 130 1040 97 1380 130 1440 130"
+              fill="none"
+              stroke="currentColor"
+            ></polyline>
+          </svg>
+        </div>
+        <div class="hero__lower">
+          <p class="hero__tagline">
+            Najpierw proces.
+            <br />
+            Potem technologia.
+          </p>
+          <div class="hero__intro">
+            <p class="hero__lead">
+              Najpierw analizujemy Twój proces i przepływ materiału. Sprawdzamy, czy automatyzacja naprawdę
+              się opłaca. Dopiero potem projektujemy i wdrażamy właściwe rozwiązanie.
+            </p>
+            <div class="hero__actions">
+              <a href="/kontakt/" class="btn--primary">
+                Porozmawiajmy
+              </a>
+              <a href="/realizacje/" class="btn--primary btn--ghost">
+                Sprawdź, jak zrobili to inni
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="technologia" class="tech bg--ultra-dark">
+      <div data-etch-element="container" class="tech__inner">
+        <div class="tech__header">
+          <h2 class="tech__title">Technologia dobrana do Twojego procesu</h2>
+          <p class="tech__intro">Wybierz obszar, w którym dziś tracisz najwięcej czasu.</p>
+        </div>
+        <div id="tech-track" class="tech__track">
+          <article class="tech-card">
+            <figure class="tech-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-tech-skladowanie.webp 1200w, /media/2026/11/aurema-tech-skladowanie-300x224.webp 300w, /media/2026/11/aurema-tech-skladowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-skladowanie-150x150.webp 150w, /media/2026/11/aurema-tech-skladowanie-768x573.webp 768w"
+                src="/media/2026/11/aurema-tech-skladowanie.webp"
+                alt="Automatyczny magazyn pionowy z wysuniętą półką pełną pojemników"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="tech-card__image"
+              />
+              <span aria-hidden="true" class="tech-card__waves">
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+              </span>
+            </figure>
+            <h3 class="tech-card__title">
+              <a href="/technologia/skladowanie/" class="tech-card__link">
+                Składowanie
+              </a>
+            </h3>
+            <p class="tech-card__text">
+              Więcej miejsca i szybszy dostęp do części. Co jest większym problemem: brak miejsca czy czas
+              pobierania?
+            </p>
+          </article>
+          <article class="tech-card">
+            <figure class="tech-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-tech-transport.webp 1200w, /media/2026/11/aurema-tech-transport-300x224.webp 300w, /media/2026/11/aurema-tech-transport-1024x765.webp 1024w, /media/2026/11/aurema-tech-transport-150x150.webp 150w, /media/2026/11/aurema-tech-transport-768x573.webp 768w"
+                src="/media/2026/11/aurema-tech-transport.webp"
+                alt="Autonomiczny wózek transportowy przewożący materiał w hali"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="tech-card__image"
+              />
+              <span aria-hidden="true" class="tech-card__waves">
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+              </span>
+            </figure>
+            <h3 class="tech-card__title">
+              <a href="/technologia/transport/" class="tech-card__link">
+                Transport
+              </a>
+            </h3>
+            <p class="tech-card__text">
+              Materiał sam dojeżdża między strefami. Ile czasu Twoi ludzie spędzają na jego przewożeniu?
+            </p>
+          </article>
+          <article class="tech-card">
+            <figure class="tech-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 2000px) 100vw, 2000px"
+                srcset="/media/2026/12/aurema-kompletacja-okno-v2.webp 2000w, /media/2026/12/aurema-kompletacja-okno-v2-300x169.webp 300w, /media/2026/12/aurema-kompletacja-okno-v2-1024x576.webp 1024w, /media/2026/12/aurema-kompletacja-okno-v2-150x150.webp 150w, /media/2026/12/aurema-kompletacja-okno-v2-768x432.webp 768w, /media/2026/12/aurema-kompletacja-okno-v2-1536x864.webp 1536w"
+                src="/media/2026/12/aurema-kompletacja-okno-v2.webp"
+                alt="Pojemnik z przegródkami w oknie podawczym urządzenia Effimat"
+                width="2000"
+                height="1125"
+                loading="lazy"
+                class="tech-card__image"
+              />
+              <span aria-hidden="true" class="tech-card__waves">
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+              </span>
+            </figure>
+            <h3 class="tech-card__title">
+              <a href="/technologia/kompletacja/" class="tech-card__link">
+                Kompletacja
+              </a>
+            </h3>
+            <p class="tech-card__text">
+              Jasne wskazanie, co pobrać i gdzie odłożyć. Gdzie dziś tracisz czas albo popełniasz pomyłki?
+            </p>
+          </article>
+          <article class="tech-card">
+            <figure class="tech-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1200px) 100vw, 1200px"
+                srcset="/media/2026/11/aurema-tech-oprogramowanie.webp 1200w, /media/2026/11/aurema-tech-oprogramowanie-300x224.webp 300w, /media/2026/11/aurema-tech-oprogramowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-oprogramowanie-150x150.webp 150w, /media/2026/11/aurema-tech-oprogramowanie-768x573.webp 768w"
+                src="/media/2026/11/aurema-tech-oprogramowanie.webp"
+                alt="Ekran systemu zarządzającego magazynem przy stanowisku pracy"
+                width="1200"
+                height="896"
+                loading="lazy"
+                class="tech-card__image"
+              />
+              <span aria-hidden="true" class="tech-card__waves">
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+                <span class="tech-card__wave"></span>
+              </span>
+            </figure>
+            <h3 class="tech-card__title">
+              <a href="/technologia/oprogramowanie/" class="tech-card__link">
+                Oprogramowanie
+              </a>
+            </h3>
+            <p class="tech-card__text">
+              Urządzenia, zlecenia i dane w jednym przepływie. Skąd dziś wiesz, że zlecenie zostało wykonane?
+            </p>
+          </article>
+        </div>
+        <div class="tech__footer">
+          <div
+            role="slider"
+            tabindex="0"
+            aria-label="Przewiń obszary technologii"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-controls="tech-track"
+            class="tech__progress"
+          ></div>
+          <p class="tech__more">
+            Sprawdź, jak wykorzystują to inne branże
+            <a href="/branze/" class="text-link tech__more-link">
+              Zobacz swoją
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="problems">
+      <div data-etch-element="container" class="problems__inner">
+        <h2 class="problems__title">Czy tak wygląda dziś Twój proces magazynowy?</h2>
+        <div class="problems__list">
+          <details open="open" class="problems__item">
+            <summary class="problems__head">
+              <span aria-hidden="true" class="problems__dot"></span>
+              <span class="problems__word">Brak rąk do pracy.</span>
+            </summary>
+            <div class="problems__answer">
+              <p class="problems__desc">
+                Brakuje rąk do pracy, a nowe osoby z agencji często odchodzą, zanim zdążą dobrze poznać
+                magazyn.
+              </p>
+            </div>
+          </details>
+          <details class="problems__item">
+            <summary class="problems__head">
+              <span aria-hidden="true" class="problems__dot"></span>
+              <span class="problems__word">Pomyłki.</span>
+            </summary>
+            <div class="problems__answer">
+              <p class="problems__desc">
+                Nowa osoba szuka towaru po etykietach i pamięci. Pomyłka wychodzi dopiero u klienta, razem z
+                reklamacją i kosztem zwrotu.
+              </p>
+            </div>
+          </details>
+          <details class="problems__item">
+            <summary class="problems__head">
+              <span aria-hidden="true" class="problems__dot"></span>
+              <span class="problems__word">Strata czasu.</span>
+            </summary>
+            <div class="problems__answer">
+              <p class="problems__desc">
+                Ludzie pół zmiany chodzą między regałami. Zamiast kompletować, szukają, przenoszą i wracają po
+                to samo.
+              </p>
+            </div>
+          </details>
+          <details class="problems__item">
+            <summary class="problems__head">
+              <span aria-hidden="true" class="problems__dot"></span>
+              <span class="problems__word">Brak miejsca.</span>
+            </summary>
+            <div class="problems__answer">
+              <p class="problems__desc">
+                Regały są pełne, a hala ma jeszcze kilka metrów niewykorzystanej wysokości. Kolejny magazyn
+                wydaje się jedynym wyjściem.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="before-after">
+      <figure class="before-after__figure">
+        <img
+          decoding="async"
+          sizes="auto, (max-width: 1200px) 100vw, 1200px"
+          srcset="/media/2026/11/aurema-przed-po-kolor.webp 1200w, /media/2026/11/aurema-przed-po-kolor-300x224.webp 300w, /media/2026/11/aurema-przed-po-kolor-1024x765.webp 1024w, /media/2026/11/aurema-przed-po-kolor-150x150.webp 150w, /media/2026/11/aurema-przed-po-kolor-768x573.webp 768w"
+          src="/media/2026/11/aurema-przed-po-kolor.webp"
+          alt="Magazyn po automatyzacji: uporządkowany, zautomatyzowany przepływ towaru"
+          width="1200"
+          height="896"
+          loading="lazy"
+          class="before-after__image"
+        />
+        <div class="before-after__before">
+          <img
+            decoding="async"
+            sizes="auto, (max-width: 1200px) 100vw, 1200px"
+            srcset="/media/2026/11/aurema-przed-po-przed.webp 1200w, /media/2026/11/aurema-przed-po-przed-300x224.webp 300w, /media/2026/11/aurema-przed-po-przed-1024x765.webp 1024w, /media/2026/11/aurema-przed-po-przed-150x150.webp 150w, /media/2026/11/aurema-przed-po-przed-768x573.webp 768w"
+            src="/media/2026/11/aurema-przed-po-przed.webp"
+            alt="Magazyn przed automatyzacją: ręczne składowanie na regałach"
+            width="1200"
+            height="896"
+            loading="lazy"
+            class="before-after__image"
+          />
+        </div>
+        <span aria-hidden="true" class="before-after__divider"></span>
+        <span aria-hidden="true" title="Przeciągnij, aby porównać" class="before-after__handle"></span>
+        <span class="before-after__label before-after__label--before">Przed</span>
+        <span class="before-after__label before-after__label--after">Po</span>
+      </figure>
+    </section>
+    <section data-etch-element="section" id="metoda" class="method">
+      <div data-etch-element="container" class="method__inner">
+        <div class="method__grid">
+          <h2 class="method__title">Najpierw proces. Potem technologia.</h2>
+          <div class="method__content">
+            <p class="method__lead">
+              Nie zaczynamy od maszyny. Zaczynamy od tego, jak dziś przepływa towar w Twoim magazynie, gdzie
+              tracisz czas i przestrzeń oraz ile Cię to kosztuje.
+            </p>
+            <ol class="method__steps">
+              <li data-state="current" class="process-step">
+                <span aria-hidden="true" class="process-step__marker"></span>
+                <div class="process-step__body">
+                  <h3 class="process-step__title">Rozumiemy Twój proces</h3>
+                  <p class="process-step__text">
+                    Rozmawiamy z Tobą i Twoim zespołem, sprawdzamy dane i przebieg pracy. Szukamy przyczyny,
+                    nie objawu.
+                  </p>
+                </div>
+              </li>
+              <li data-state="next" class="process-step">
+                <span aria-hidden="true" class="process-step__marker"></span>
+                <div class="process-step__body">
+                  <h3 class="process-step__title">Oceniamy, czy automatyzacja ma sens</h3>
+                  <p class="process-step__text">
+                    Liczymy koszty, korzyści i ryzyko. Jeśli automatyzacja nie ma sensu, powiemy to wprost.
+                  </p>
+                </div>
+              </li>
+              <li data-state="next" class="process-step">
+                <span aria-hidden="true" class="process-step__marker"></span>
+                <div class="process-step__body">
+                  <h3 class="process-step__title">Dobieramy i wdrażamy rozwiązanie</h3>
+                  <p class="process-step__text">
+                    Z naszego portfolio, dopasowane do procesu. Dostarczamy, uruchamiamy i wspieramy.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="co-zyskujesz" class="outcome">
+      <div class="outcome__stage">
+        <video
+          src="/media/2026/12/aurema-petla-okno.mp4"
+          poster="/media/2026/12/aurema-poster-petla-okno.webp"
+          muted=""
+          autoplay=""
+          loop=""
+          playsinline=""
+          preload="metadata"
+          aria-hidden="true"
+          tabindex="-1"
+          class="outcome__video"
+        ></video>
+        <div data-etch-element="container" class="outcome__inner">
+          <div class="outcome__top">
+            <h2 class="outcome__eyebrow">Co zyskujesz dzięki tej kolejności</h2>
+          </div>
+          <div class="outcome__bottom">
+            <div aria-live="polite" class="outcome__slides">
+              <div id="outcome-slide-1" data-slide="0" class="outcome__slide is-active">
+                <h3 class="outcome__title">Automatyzujesz proces, który już działa.</h3>
+                <p class="outcome__lead">
+                  Do automatyzacji trafia proces, który wcześniej przeanalizowaliśmy i uporządkowaliśmy.
+                </p>
+              </div>
+              <div id="outcome-slide-2" data-slide="1" class="outcome__slide">
+                <h3 class="outcome__title">Dobierasz w punkt.</h3>
+                <p class="outcome__lead">
+                  Skalę rozwiązania dobieramy do Twojego wolumenu, procesu i planów rozwoju, a nie odwrotnie.
+                </p>
+              </div>
+              <div id="outcome-slide-3" data-slide="2" class="outcome__slide">
+                <h3 class="outcome__title">Znasz liczby przed decyzją.</h3>
+                <p class="outcome__lead">
+                  Znasz koszt procesu, przewidywany zwrot z inwestycji i główne ryzyka, zanim podejmiesz
+                  decyzję.
+                </p>
+              </div>
+            </div>
+            <ol aria-label="Co zyskujesz — kroki" class="outcome__steps">
+              <li class="outcome__step is-active">
+                <button
+                  type="button"
+                  aria-controls="outcome-slide-1"
+                  data-step="0"
+                  class="outcome__step-button"
+                >
+                  <span aria-hidden="true" class="outcome__track">
+                    <span class="outcome__handle"></span>
+                  </span>
+                  <span class="outcome__num">01</span>
+                  <span class="outcome__label">Nie automatyzujesz złego procesu</span>
+                </button>
+              </li>
+              <li class="outcome__step">
+                <button
+                  type="button"
+                  aria-controls="outcome-slide-2"
+                  data-step="1"
+                  class="outcome__step-button"
+                >
+                  <span aria-hidden="true" class="outcome__track">
+                    <span class="outcome__handle"></span>
+                  </span>
+                  <span class="outcome__num">02</span>
+                  <span class="outcome__label">Dobierasz w punkt</span>
+                </button>
+              </li>
+              <li class="outcome__step">
+                <button
+                  type="button"
+                  aria-controls="outcome-slide-3"
+                  data-step="2"
+                  class="outcome__step-button"
+                >
+                  <span aria-hidden="true" class="outcome__track">
+                    <span class="outcome__handle"></span>
+                  </span>
+                  <span class="outcome__num">03</span>
+                  <span class="outcome__label">Znasz liczby przed decyzją</span>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="effect">
+      <div data-etch-element="container" class="effect__inner">
+        <div class="effect__grid">
+          <h2 class="effect__title">Twój magazyn może działać przewidywalnie</h2>
+          <div aria-hidden="true" class="effect__horizon">
+            <svg
+              viewBox="0 -344 1440 444"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMax meet"
+              data-scene="effect"
+              class="effect__art"
+            >
+              <circle cx="270" cy="-64.0" r="100.0" class="effect__sun"></circle>
+              <polygon
+                points="0 20 160 20 270 6 380 20 1440 20 1440 102 0 102"
+                class="waves__cover"
+              ></polygon>
+              <polyline
+                points="0 20 160 20 270 6 380 20 1440 20"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="0 50 100 50 270 28 440 50 1440 50"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="0 80 40 80 270 50 500 80 1440 80"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+            </svg>
+          </div>
+          <figure class="effect__media">
+            <img
+              decoding="async"
+              sizes="auto, (max-width: 1376px) 100vw, 1376px"
+              srcset="/media/2026/11/aurema-stanowisko-rece-ekran.webp 1376w, /media/2026/11/aurema-stanowisko-rece-ekran-300x167.webp 300w, /media/2026/11/aurema-stanowisko-rece-ekran-1024x572.webp 1024w, /media/2026/11/aurema-stanowisko-rece-ekran-150x150.webp 150w, /media/2026/11/aurema-stanowisko-rece-ekran-768x429.webp 768w"
+              src="/media/2026/11/aurema-stanowisko-rece-ekran.webp"
+              alt="Operator pobiera części z pojemnika przy stanowisku z ekranem"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="effect__image"
+            />
+          </figure>
+          <div class="effect__content">
+            <p class="effect__lead">
+              Materiał trafia tam, gdzie jest potrzebny. Proces działa powtarzalnie i przewidywalnie. Większy
+              wolumen. Mniej błędów. Mniejsza zależność od tego, kto akurat jest na zmianie.
+            </p>
+            <ul class="effect__benefits">
+              <li class="benefit">
+                <h3 class="benefit__title">Stabilizacja procesu</h3>
+                <p class="benefit__text">
+                  Materiał trafia tam, gdzie jest potrzebny, a operatorzy nie tracą czasu na szukanie,
+                  chodzenie i zbędny transport.
+                </p>
+              </li>
+              <li class="benefit">
+                <h3 class="benefit__title">Większy wolumen bez proporcjonalnego wzrostu zespołu</h3>
+                <p class="benefit__text">Proces może rosnąć bez dokładania ludzi w tym samym tempie.</p>
+              </li>
+              <li class="benefit">
+                <h3 class="benefit__title">Pełna kontrola nad przepływem</h3>
+                <p class="benefit__text">Wiesz, gdzie jest materiał, pojemnik i zlecenie.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="kalkulator" class="calculator">
+      <div data-etch-element="container" class="calculator__inner">
+        <h2 class="calculator__title">Sprawdź potencjał automatyzacji u siebie</h2>
+        <div class="calculator__grid">
+          <form aria-label="Kalkulator potencjału automatyzacji" novalidate="" class="calculator__form">
+            <div class="calculator__head">
+              <p class="calculator__eyebrow">Policz swój potencjał</p>
+              <h3 class="calculator__form-title">Parametry Twojego magazynu</h3>
+            </div>
+            <div class="calculator__fields">
+              <div class="calc-field">
+                <label for="calc-pickers" class="calc-field__label">
+                  Ile osób pracuje przy kompletacji
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="calc-pickers"
+                  placeholder="np. 6"
+                  aria-describedby="calc-pickers-hint"
+                  class="calc-field__input"
+                />
+                <p id="calc-pickers-hint" class="calc-field__hint">
+                  Nie w całym procesie, tylko przy kompletacji
+                </p>
+              </div>
+              <div class="calc-field">
+                <label for="calc-sku" class="calc-field__label">
+                  Liczba SKU na magazynie
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="calc-sku"
+                  placeholder="np. 4 000"
+                  aria-describedby="calc-sku-hint"
+                  class="calc-field__input"
+                />
+                <p id="calc-sku-hint" class="calc-field__hint">
+                  Aktywne indeksy towarowe
+                </p>
+              </div>
+              <div class="calc-field">
+                <label for="calc-orders" class="calc-field__label">
+                  Liczba zamówień dziennie
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="calc-orders"
+                  placeholder="np. 250"
+                  aria-describedby="calc-orders-hint"
+                  class="calc-field__input"
+                />
+                <p id="calc-orders-hint" class="calc-field__hint">
+                  Typowy dzień, z grubsza wystarczy
+                </p>
+              </div>
+              <div class="calc-field">
+                <label for="calc-lines" class="calc-field__label">
+                  Średnio pozycji na zamówienie
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="calc-lines"
+                  placeholder="np. 3,5"
+                  aria-describedby="calc-lines-hint"
+                  class="calc-field__input"
+                />
+                <p id="calc-lines-hint" class="calc-field__hint">
+                  Ile linii ma typowe zamówienie
+                </p>
+              </div>
+              <div class="calc-field">
+                <label for="calc-height" class="calc-field__label">
+                  Wysokość magazynu (m)
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="calc-height"
+                  placeholder="np. 8"
+                  aria-describedby="calc-height-hint"
+                  class="calc-field__input"
+                />
+                <p id="calc-height-hint" class="calc-field__hint">
+                  Wysokość użytkowa w świetle
+                </p>
+              </div>
+              <div hidden="" class="calc-field calc-field--mezzanine">
+                <label for="calc-mezzanine" class="calc-field__label">
+                  Czy korzystasz z antresoli?
+                </label>
+                <select
+                  id="calc-mezzanine"
+                  aria-describedby="calc-mezzanine-hint"
+                  class="calc-field__input calc-field__select"
+                >
+                  <option value="nie">Nie</option>
+                  <option value="tak">Tak</option>
+                </select>
+                <p id="calc-mezzanine-hint" class="calc-field__hint">
+                  Dotyczy hal od 6 m wysokości
+                </p>
+              </div>
+            </div>
+            <div class="calculator__submit">
+              <button type="submit" class="btn--primary calculator__button">
+                Oszacuj potencjał
+              </button>
+              <p class="calculator__note">Bez podawania kontaktu. Wynik zostaje u Ciebie na ekranie.</p>
+            </div>
+          </form>
+          <aside aria-live="polite" class="calculator__result">
+            <span aria-hidden="true" class="calculator__sun"></span>
+            <h3 class="calculator__result-title">Sprawdź swój proces</h3>
+            <p class="calculator__result-text">
+              Wprowadź parametry i kliknij „Oszacuj potencjał”, aby zobaczyć analizę dla Twojego magazynu.
+            </p>
+            <p hidden="" class="calculator__result-meta"></p>
+            <a href="/kontakt/" hidden="" class="btn--primary calculator__result-cta">
+              Umów rozmowę
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="realizacje" class="cases">
+      <div data-etch-element="container" class="cases__inner">
+        <div class="cases__header">
+          <div class="cases__heading">
+            <p class="eyebrow">Realizacje</p>
+            <h2 class="cases__title">Technologia sprawdzona w praktyce</h2>
+          </div>
+          <p class="cases__intro">
+            Wdrożenia technologii Effimat w Europie, opisane liczbami producenta i jego klientów. Pokazują, co
+            jest możliwe. Twój wynik liczymy na Twoich danych.
+          </p>
+        </div>
+        <div class="cases__grid">
+          <article class="case-card">
+            <figure class="case-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1920px) 100vw, 1920px"
+                srcset="/media/2026/12/aurema-klatka-sinful.webp 1920w, /media/2026/12/aurema-klatka-sinful-300x169.webp 300w, /media/2026/12/aurema-klatka-sinful-1024x576.webp 1024w, /media/2026/12/aurema-klatka-sinful-150x150.webp 150w, /media/2026/12/aurema-klatka-sinful-768x432.webp 768w, /media/2026/12/aurema-klatka-sinful-1536x864.webp 1536w"
+                src="/media/2026/12/aurema-klatka-sinful.webp"
+                alt="Ibrahim Kara, dyrektor logistyki Sinful, przy magazynie Effimat"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                class="case-card__image"
+              />
+              <button
+                type="button"
+                data-film="/media/2026/12/aurema-film-sinful.mp4"
+                aria-label="Obejrzyj film: Sinful · E-commerce, Skandynawia"
+                class="film-btn case-card__film"
+              >
+                <span aria-hidden="true" class="film-btn__icon"></span>Obejrzyj film
+              </button>
+            </figure>
+            <div class="case-card__body">
+              <p class="eyebrow case-card__meta">Sinful · E-commerce, Skandynawia</p>
+              <p class="case-card__value">
+                2500 m²
+                <span aria-hidden="true" class="case-card__arrow">
+                  →
+                </span>
+                100 m²
+              </p>
+              <p class="case-card__caption">zmniejszenie strefy pickingu</p>
+            </div>
+          </article>
+          <article class="case-card">
+            <figure class="case-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1920px) 100vw, 1920px"
+                srcset="/media/2026/12/aurema-klatka-skatepro.webp 1920w, /media/2026/12/aurema-klatka-skatepro-300x169.webp 300w, /media/2026/12/aurema-klatka-skatepro-1024x576.webp 1024w, /media/2026/12/aurema-klatka-skatepro-150x150.webp 150w, /media/2026/12/aurema-klatka-skatepro-768x432.webp 768w, /media/2026/12/aurema-klatka-skatepro-1536x864.webp 1536w"
+                src="/media/2026/12/aurema-klatka-skatepro.webp"
+                alt="Carsten, CEO SkatePro, przy magazynach Effimat"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                class="case-card__image"
+              />
+              <button
+                type="button"
+                data-film="/media/2026/12/aurema-film-skatepro.mp4"
+                aria-label="Obejrzyj film: SkatePro · E-commerce, sporty akcji"
+                class="film-btn case-card__film"
+              >
+                <span aria-hidden="true" class="film-btn__icon"></span>Obejrzyj film
+              </button>
+            </figure>
+            <div class="case-card__body">
+              <p class="eyebrow case-card__meta">SkatePro · E-commerce, sporty akcji</p>
+              <p class="case-card__value">2,5 roku</p>
+              <p class="case-card__caption">oczekiwany zwrot z inwestycji, picking 3× szybszy</p>
+            </div>
+          </article>
+          <article class="case-card">
+            <figure class="case-card__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 2560px) 100vw, 2560px"
+                srcset="/media/2026/12/aurema-klatka-kvik.webp 2560w, /media/2026/12/aurema-klatka-kvik-300x169.webp 300w, /media/2026/12/aurema-klatka-kvik-1024x576.webp 1024w, /media/2026/12/aurema-klatka-kvik-150x150.webp 150w, /media/2026/12/aurema-klatka-kvik-768x432.webp 768w, /media/2026/12/aurema-klatka-kvik-1536x864.webp 1536w, /media/2026/12/aurema-klatka-kvik-2048x1152.webp 2048w"
+                src="/media/2026/12/aurema-klatka-kvik.webp"
+                alt="Mathias z Kvik przy magazynie Effimat"
+                width="2560"
+                height="1440"
+                loading="lazy"
+                class="case-card__image"
+              />
+              <button
+                type="button"
+                data-film="/media/2026/12/aurema-film-kvik.mp4"
+                aria-label="Obejrzyj film: Kvik · Produkcja i dystrybucja, Dania"
+                class="film-btn case-card__film"
+              >
+                <span aria-hidden="true" class="film-btn__icon"></span>Obejrzyj film
+              </button>
+            </figure>
+            <div class="case-card__body">
+              <p class="eyebrow case-card__meta">Kvik · Produkcja i dystrybucja, Dania</p>
+              <p class="case-card__value">3×</p>
+              <p class="case-card__caption">szybszy picking</p>
+            </div>
+          </article>
+        </div>
+        <a href="/realizacje/" class="text-link cases__more">
+          Zobacz wszystkie wdrożenia
+        </a>
+      </div>
+    </section>
+    <section data-etch-element="section" class="fit">
+      <div class="fit__columns">
+        <div class="fit__column fit__column--yes">
+          <span aria-hidden="true" class="fit__mark"></span>
+          <h2 class="fit__title">Ma sens, jeśli</h2>
+          <ul class="fit__list">
+            <li>Przy samym zbieraniu towaru pracuje dużo osób i dużo Cię to kosztuje.</li>
+            <li>
+              Masz dużo indeksów lub komponentów, które regularnie trafiają do konkretnych stanowisk
+              montażowych.
+            </li>
+            <li>Ludzie się zmieniają, część nie mówi po polsku, a wdrażanie kosztuje.</li>
+            <li>Dużo drobnych zamówień, a ludzie pół dnia chodzą między regałami.</li>
+            <li>Brakuje Ci miejsca, a hala ma niewykorzystaną wysokość.</li>
+          </ul>
+        </div>
+        <div class="fit__column fit__column--no">
+          <span aria-hidden="true" class="fit__mark"></span>
+          <h2 class="fit__title">Raczej nie, jeśli</h2>
+          <ul class="fit__list">
+            <li>Zbieranie towaru robią dwie osoby, a reszta zespołu pakuje i kontroluje.</li>
+            <li>Masz krótkie kontrakty i klient może odejść, zanim maszyna się spłaci.</li>
+            <li>Wydajesz głównie gabaryty i palety, które nie wejdą do pojemnika.</li>
+            <li>
+              Twój magazyn świetnie funkcjonuje, procesy są poukładane, a wydawanie towarów odbywa się
+              płynnie, bezbłędnie i bez opóźnień.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="cta-band">
+      <div data-etch-element="container" class="cta-band__inner">
+        <div class="cta-panel">
+          <div class="cta-panel__body">
+            <p class="cta-panel__intro">Przed rozmową warto znać trzy liczby:</p>
+            <ul class="cta-panel__list">
+              <li class="cta-panel__item">ilu ludzi pracuje przy kompletacji,</li>
+              <li class="cta-panel__item">ile naprawdę kosztuje godzina ich pracy,</li>
+              <li class="cta-panel__item">ile linii zamówień obsługujesz.</li>
+            </ul>
+            <p class="cta-panel__note">
+              Jeśli nie znasz wszystkich odpowiedzi, w porządku. Od tego zaczynamy.
+            </p>
+          </div>
+          <a href="/kontakt/" class="btn--primary cta-panel__button">
+            Umów rozmowę i sprawdźmy to razem
+          </a>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="jak-pracujemy" class="journey">
+      <div data-etch-element="container" class="journey__inner">
+        <h2 class="journey__title">Pięć kroków, bez niespodzianek</h2>
+        <div class="journey__stage">
+          <svg
+            viewBox="0 -40 1440 820"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            class="journey__arc"
+          >
+            <path d="M160 560 A560 560 0 0 1 1280 560" fill="none" class="journey__dash"></path>
+            <path
+              d="M160 560 A560 560 0 0 1 1280 560"
+              fill="none"
+              pathLength="1"
+              class="journey__fill"
+            ></path>
+            <line x1="-3000" y1="560" x2="4440" y2="560" class="journey__line journey__line--main"></line>
+            <line x1="-3000" y1="580" x2="4440" y2="580" class="journey__line"></line>
+            <line x1="-3000" y1="598" x2="4440" y2="598" class="journey__line"></line>
+            <circle cx="160" cy="560" r="14" data-step="0" class="journey__dot is-passed"></circle>
+            <circle cx="324" cy="164" r="14" data-step="1" class="journey__dot is-passed"></circle>
+            <circle cx="720" cy="0" r="14" data-step="2" class="journey__dot"></circle>
+            <circle cx="1116" cy="164" r="14" data-step="3" class="journey__dot"></circle>
+            <circle cx="1280" cy="560" r="14" data-step="4" class="journey__dot"></circle>
+            <circle cx="324" cy="164" r="26" class="journey__sun"></circle>
+          </svg>
+          <ol class="journey__steps">
+            <li class="journey-step">
+              <h3 class="journey-step__title">Pierwsza rozmowa</h3>
+              <p class="journey-step__text">Lepiej rozumiesz problem i wiesz, co dalej.</p>
+            </li>
+            <li class="journey-step">
+              <h3 class="journey-step__title">Analiza procesu</h3>
+              <p class="journey-step__text">Wiesz, co naprawdę ogranicza proces.</p>
+            </li>
+            <li class="journey-step">
+              <h3 class="journey-step__title">Koncepcja rozwiązania</h3>
+              <p class="journey-step__text">
+                Rekomendowany kierunek, warianty i, jeśli dane pozwalają, szacunek kosztów i korzyści.
+              </p>
+            </li>
+            <li class="journey-step">
+              <h3 class="journey-step__title">Wdrożenie</h3>
+              <p class="journey-step__text">Dostawa, montaż, integracja i uruchomienie.</p>
+            </li>
+            <li class="journey-step">
+              <h3 class="journey-step__title">Dalsze wsparcie</h3>
+              <p class="journey-step__text">
+                Jeden punkt kontaktu po uruchomieniu. Producenta włączamy w tle.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <p class="journey__note">
+          Nie każdy projekt przechodzi przez wszystkie kroki. Zakres dopasowujemy do tego, czego potrzebujesz.
+        </p>
+      </div>
+    </section>
+    <section data-etch-element="section" id="pytania" class="faq">
+      <div data-etch-element="container" class="faq__inner">
+        <div class="faq__grid">
+          <div class="faq__aside">
+            <h2 class="faq__title">Pytania, które słyszymy najczęściej</h2>
+            <div class="faq__small-step">
+              <h3 class="faq__small-title">Wielką zmianę zacznij od małego kroku</h3>
+              <p class="faq__small-text">
+                Rozumiemy, że decyzja o inwestycji tej skali wymaga czasu. Poniższe ścieżki nie wymagają
+                rozmowy telefonicznej: zostawiasz kontakt, a resztę robimy my.
+              </p>
+              <a href="/kontakt/" class="btn--primary">
+                Opisz nam swój problem
+              </a>
+              <a href="/materialy-do-pobrania/" class="btn--primary btn--ghost">
+                Pobierz katalog
+              </a>
+            </div>
+          </div>
+          <div class="faq__main">
+            <div class="faq__list">
+              <details open="open" class="faq-item">
+                <summary class="faq-item__question">
+                  <span class="faq-item__label">Kiedy to się zwraca?</span>
+                  <span aria-hidden="true" class="faq-item__icon"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p>
+                    To zależy od Twojego procesu. Liczymy to na Twoich danych, zanim cokolwiek zaproponujemy.
+                  </p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  <span class="faq-item__label">Czy stracę kontrolę nad procesem?</span>
+                  <span aria-hidden="true" class="faq-item__icon"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p>[Odpowiedź do uzupełnienia]</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  <span class="faq-item__label">Czy uzależnię się od jednego dostawcy?</span>
+                  <span aria-hidden="true" class="faq-item__icon"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p>[Odpowiedź do uzupełnienia]</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  <span class="faq-item__label">Kto to będzie serwisował?</span>
+                  <span aria-hidden="true" class="faq-item__icon"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p>[Odpowiedź do uzupełnienia]</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  <span class="faq-item__label">
+                    Czy rozwiązanie poradzi sobie z kilkoma klientami i różnym asortymentem?
+                  </span>
+                  <span aria-hidden="true" class="faq-item__icon"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p>[Odpowiedź do uzupełnienia]</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-item__question">
+                  <span class="faq-item__label">
+                    Jestem operatorem 3PL. Co, jeśli klient zerwie kontrakt, zanim inwestycja się zwróci?
+                  </span>
+                  <span aria-hidden="true" class="faq-item__icon"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p>[Odpowiedź do uzupełnienia]</p>
+                </div>
+              </details>
+            </div>
+            <a href="/kontakt/" class="text-link faq__more">
+              Masz inne pytanie? Zapytaj wprost
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" id="kontakt" class="final-cta">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Sprawdźmy, czy to dobry ruch</h2>
+          <p class="final-cta__lead">
+            Odpowiemy uczciwie, także wtedy, gdy odpowiedź brzmi „to jeszcze nie ten moment”.
+          </p>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Umów rozmowę
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
+  </main>
+</Uklad>

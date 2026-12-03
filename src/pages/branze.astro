@@ -1,0 +1,256 @@
+---
+import Uklad from "../layouts/Uklad.astro";
+const strona = {
+  tytul: "Branże - AUREMA",
+  opis: "Automatyzacja magazynu dla produkcji, e-commerce i fulfilmentu.",
+  adres: "/branze/",
+  css: "/css/strony/branze.css",
+  skrypty: ["/js/podstrony.js"],
+  klasaBody: "wp-singular page-template-default page page-id-154 wp-embed-responsive wp-theme-etch-theme",
+};
+---
+
+<Uklad {...strona}>
+  <main id="main">
+    <section data-etch-element="section" class="sub-hero sub-hero--industries">
+      <div data-etch-element="container" class="sub-hero__inner">
+        <div class="sub-hero__stage">
+          <h1 class="sub-hero__title">
+            <span class="tech-hero__line">Różne branże</span>
+            <span class="tech-hero__line">ten sam powód zakupu</span>
+          </h1>
+          <div aria-hidden="true" class="sub-hero__scene">
+            <svg
+              viewBox="0 -190 1440 330"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMax meet"
+              class="horizon sub-hero__art"
+            >
+              <circle cx="1140" cy="0" r="180" class="horizon__sun"></circle>
+              <polygon
+                points="-3000 10 1060 10 1140 2 1220 10 4440 10 4440 142 -3000 142"
+                class="horizon__cover"
+              ></polygon>
+              <polyline
+                points="-3000 10 1060 10 1140 2 1220 10 4440 10"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 34 1010 34 1140 21 1270 34 4440 34"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 58 960 58 1140 40 1320 58 4440 58"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 82 910 82 1140 59 1370 82 4440 82"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 106 860 106 1140 78 1420 106 4440 106"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-etch-element="section" class="industries">
+      <div data-etch-element="container" class="industries__inner">
+        <h2 class="industries__title">Wybierz swoją</h2>
+        <ul class="industries__list">
+          <li class="industry">
+            <figure class="stripes industry__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 896px) 100vw, 896px"
+                srcset="/media/2026/11/aurema-branze-produkcja.webp 896w, /media/2026/11/aurema-branze-produkcja-224x300.webp 224w, /media/2026/11/aurema-branze-produkcja-765x1024.webp 765w, /media/2026/11/aurema-branze-produkcja-150x150.webp 150w, /media/2026/11/aurema-branze-produkcja-768x1029.webp 768w"
+                src="/media/2026/11/aurema-branze-produkcja.webp"
+                alt="Operatorka pobiera komponent z automatycznego magazynu przy linii produkcyjnej"
+                width="896"
+                height="1200"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="industry__body">
+              <div class="industry__top">
+                <h3 class="industry__name">Produkcja</h3>
+                <div class="industry__notes">
+                  <div class="industry__note industry__note--pain">
+                    <p class="industry__label">Co boli</p>
+                    <p class="industry__text">Linia czeka na komponent, a magazynier szuka go na regale.</p>
+                  </div>
+                  <div class="industry__note industry__note--gain">
+                    <p class="industry__label">Co się zmienia</p>
+                    <p class="industry__text">
+                      Komponent przyjeżdża na stanowisko, a system wie, ile zostało, bez inwentaryzacji na
+                      kartce.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="industry__check">
+                <p class="industry__label industry__label--plain">Pytanie do sprawdzenia</p>
+                <p class="industry__question">
+                  Ile razy na zmianę produkcja stoi z powodu braku komponentów?
+                </p>
+                <a href="/kontakt/" class="text-link">
+                  Umów rozmowę
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="industry">
+            <figure class="stripes industry__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 896px) 100vw, 896px"
+                srcset="/media/2026/11/aurema-branze-ecommerce.webp 896w, /media/2026/11/aurema-branze-ecommerce-224x300.webp 224w, /media/2026/11/aurema-branze-ecommerce-765x1024.webp 765w, /media/2026/11/aurema-branze-ecommerce-150x150.webp 150w, /media/2026/11/aurema-branze-ecommerce-768x1029.webp 768w"
+                src="/media/2026/11/aurema-branze-ecommerce.webp"
+                alt="Pakowanie zamówień e-commerce przy stanowisku z automatycznym magazynem"
+                width="896"
+                height="1200"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="industry__body">
+              <div class="industry__top">
+                <h3 class="industry__name">E-commerce</h3>
+                <div class="industry__notes">
+                  <div class="industry__note industry__note--pain">
+                    <p class="industry__label">Co boli</p>
+                    <p class="industry__text">
+                      Szczyt sezonu, którego nie da się obstawić ludźmi, i zwroty po pomyłkach.
+                    </p>
+                  </div>
+                  <div class="industry__note industry__note--gain">
+                    <p class="industry__label">Co się zmienia</p>
+                    <p class="industry__text">
+                      Ten sam zespół obsługuje wyższy wolumen, technologia zmniejsza ilość pomyłek.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="industry__check">
+                <p class="industry__label industry__label--plain">Pytanie do sprawdzenia</p>
+                <p class="industry__question">Ile osób kompletuje u Ciebie w listopadzie, a ile w lutym?</p>
+                <a href="/kontakt/" class="text-link">
+                  Umów rozmowę
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="industry">
+            <figure class="stripes industry__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 896px) 100vw, 896px"
+                srcset="/media/2026/11/aurema-branze-fulfilment.webp 896w, /media/2026/11/aurema-branze-fulfilment-224x300.webp 224w, /media/2026/11/aurema-branze-fulfilment-765x1024.webp 765w, /media/2026/11/aurema-branze-fulfilment-150x150.webp 150w, /media/2026/11/aurema-branze-fulfilment-768x1029.webp 768w"
+                src="/media/2026/11/aurema-branze-fulfilment.webp"
+                alt="Magazyn fulfilment z regałami, przenośnikami i pracownikami"
+                width="896"
+                height="1200"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="industry__body">
+              <div class="industry__top">
+                <h3 class="industry__name">Fulfilment i 3PL</h3>
+                <div class="industry__notes">
+                  <div class="industry__note industry__note--pain">
+                    <p class="industry__label">Co boli</p>
+                    <p class="industry__text">
+                      Musisz mieć stabilny proces przy niestabilnych klientach, wolumenach i długości
+                      kontraktów.
+                    </p>
+                  </div>
+                  <div class="industry__note industry__note--gain">
+                    <p class="industry__label">Co się zmienia</p>
+                    <p class="industry__text">
+                      Wydajność magazynu nie spada, gdy rośnie wolumen albo rotuje zespół. Kompletacja jest
+                      powtarzalna niezależnie od tego, kto stoi przy stanowisku, a nowego klienta wdrażasz
+                      w kilka dni, nie tygodni.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="industry__check">
+                <p class="industry__label industry__label--plain">Pytanie do sprawdzenia</p>
+                <p class="industry__question">
+                  Czy kontrakt z klientem jest dłuższy niż okres zwrotu z inwestycji?
+                </p>
+                <a href="/kontakt/" class="text-link">
+                  Umów rozmowę
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="not-fit">
+      <div data-etch-element="container" class="not-fit__inner">
+        <h2 class="not-fit__title">Kiedy automatyzacja nie jest dobrym ruchem</h2>
+        <ul class="not-fit__list">
+          <li class="not-fit__row">Kompletację robi jedna osoba i nie jest wąskim gardłem.</li>
+          <li class="not-fit__row">Wydajesz głównie całe palety, nie drobne pozycje.</li>
+          <li class="not-fit__row">
+            Twój problem rozwiąże zmiana organizacji pracy, bez inwestycji w technologię.
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Nie widzisz swojej branży?</h2>
+          <p class="final-cta__lead">
+            Kryterium nie jest branża, tylko to, gdzie Twój proces traci czas. Napisz, sprawdzimy razem.
+          </p>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Umów rozmowę
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
+  </main>
+</Uklad>

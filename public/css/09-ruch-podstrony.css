@@ -1,0 +1,66 @@
+/* AUREMA – ruch na podstronach (Paper „V5 — interakcje podstron”). Steruje nim js/pages.js.
+   Stany pośrednie tylko pod atrybutami/klasami nadawanymi przez skrypt:
+   html.js-motion (brak przy prefers-reduced-motion), [data-axis] na osiach procesu. */
+
+@property --cut { syntax: '<number>'; inherits: true; initial-value: 47.2; }
+@property --s1 { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@property --s2 { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@property --s3 { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+
+/* hero animuje się po załadowaniu: zanim skrypt ruszy (klasa js-motion), elementy hero czekają ukryte,
+   żeby nie mignął stan końcowy. Bez skryptu po 2,5 s pokazują się same. */
+@keyframes au-hold { from { opacity: 0; } to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.js-motion) :is(.sub-hero__title, .sub-hero__foot, .sub-hero__copy, .contact-hero__text, .tech-hero__text > *, .tech-hero__media, .horizon__sun, .horizon polyline) {
+    animation: au-hold 1ms 2.5s backwards;
+  }
+}
+
+/* pasy „wody” na zdjęciach: trzy warstwy, każda wsuwa się od lewej (skrypt animuje --s1..--s3) */
+:root.js-motion .stripes::after,
+:root.js-motion .tech-hero__media::after {
+  background:
+    linear-gradient(var(--stripes, var(--neutral-ultra-light)), var(--stripes, var(--neutral-ultra-light))) 0 0 / var(--s1) 20% no-repeat,
+    linear-gradient(var(--stripes, var(--neutral-ultra-light)), var(--stripes, var(--neutral-ultra-light))) 0 54.57% / var(--s2) 26.7% no-repeat,
+    linear-gradient(var(--stripes, var(--neutral-ultra-light)), var(--stripes, var(--neutral-ultra-light))) 0 100% / var(--s3) 20% no-repeat;
+}
+
+/* kurtyna przed/po: kliknięcie w kadr przesuwa ją płynnie (300 ms), przeciąganie bez animacji */
+.before-after__figure--manual { cursor: pointer; }
+.before-after__figure--manual.is-gliding { transition: --cut .3s cubic-bezier(0.25, 1, 0.5, 1); }
+.before-after__figure--manual .before-after__handle:focus-visible { outline: 2px solid var(--neutral-ultra-light); outline-offset: 4px; }
+
+/* ---------- osie procesu: linia wypełnia się rudym (--fill w px od początku listy), kroki current/next */
+.vsteps[data-axis]::before { background: linear-gradient(to bottom, var(--primary) calc(var(--fill, 0px) - 1.5rem), var(--base-light) 0); }
+.nsteps[data-axis]::before { background: linear-gradient(to right, var(--primary) var(--fill, 0px), var(--base-light) 0); }
+.flow[data-axis]::before { background: linear-gradient(to right, var(--primary) calc(var(--fill, 0px) - 5.5rem), var(--base-light) 0); }
+.axis[data-axis]::before { background: linear-gradient(to right, var(--primary) calc(var(--fill, 0px) - 0.5rem), var(--base-semi-light) 0); }
+.stages[data-axis] .stages__step::before { background: linear-gradient(to bottom, var(--primary) calc(var(--seg, 0) * 100%), var(--base-light) 0); }
+.hsteps[data-axis] .hsteps__step::before { background: linear-gradient(to right, var(--primary) calc(var(--seg, 0) * 100%), var(--base-semi-light) 0); }
+@media (width < 1100px) {
+  .nsteps[data-axis]::before { background: linear-gradient(to bottom, var(--primary) calc(var(--fill, 0px) - 1.5rem), var(--base-light) 0); }
+  .flow[data-axis]::before { background: linear-gradient(to bottom, var(--primary) calc(var(--fill, 0px) - 1.5rem), var(--base-light) 0); }
+  .hsteps[data-axis] .hsteps__step::before { background: linear-gradient(to bottom, var(--primary) calc(var(--seg, 0) * 100%), var(--base-semi-light) 0); }
+}
+.flow[data-axis]::after { transition: opacity .3s cubic-bezier(0.25, 1, 0.5, 1); }
+.flow[data-axis]:not([data-full])::after { opacity: 0; }
+
+/* kółko: puste → pełne słońce (wypełnienie + scale 0.8 → 1, 300 ms) */
+:root [data-axis] > li > [class*="__dot"],
+:root .axis[data-axis] > li::before { transition: background-color .3s cubic-bezier(0.25, 1, 0.5, 1), scale .3s cubic-bezier(0.25, 1, 0.5, 1); }
+:root [data-axis] > li[data-state="next"] > [class*="__dot"] { scale: 0.8; background: var(--axis-bg, var(--base-ultra-light)); }
+:root [data-axis] > li[data-state="current"] > [class*="__dot"] { scale: 1; background: var(--primary); }
+:root .axis[data-axis] > li[data-state="next"]::before { scale: 0.8; background: var(--base-ultra-dark); }
+:root .axis[data-axis] > li[data-state="current"]::before { scale: 1; background: var(--primary); }
+.flow[data-axis] { --axis-bg: var(--neutral-ultra-light); }
+.hsteps[data-axis] { --axis-bg: var(--base-ultra-dark); }
+/* tekst kroku: przygaszony, dopóki linia do niego nie dojdzie */
+:root [data-axis] > li > :not([class*="__dot"]) { transition: opacity .3s cubic-bezier(0.25, 1, 0.5, 1); }
+:root [data-axis] > li[data-state="next"] > :not([class*="__dot"]) { opacity: 0.45; }
+:root .axis[data-axis] > li { transition: color .3s cubic-bezier(0.25, 1, 0.5, 1); }
+:root .axis[data-axis] > li[data-state="next"] { color: var(--base-semi-light); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-axis], [data-axis] *, [data-axis]::before, [data-axis]::after, [data-axis] *::before { transition: none !important; }
+  .before-after__figure--manual.is-gliding { transition: none; }
+}

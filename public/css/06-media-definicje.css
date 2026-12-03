@@ -1,0 +1,2 @@
+@custom-media --bp-l (width < 1100px);
+@custom-media --bp-m (width < 768px);

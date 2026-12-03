@@ -1,0 +1,8 @@
+/* AUREMA – strony prawne edytowane w Gutenbergu (Polityka prywatności): core/group z klasą .legal. Źródło: tools/css/legal.css */
+.legal { display: block; padding-block: var(--section-space-m); } /* ACSS robi z <section> flex z dużym gap */
+.legal > h1 { margin: 0 0 var(--space-l); font-size: calc(var(--h1) * 0.8); font-weight: 400; letter-spacing: -0.035em; line-height: 1; text-wrap: pretty; }
+.legal > :not(h1) { max-inline-size: 46rem; }
+.legal > h2 { margin-block: var(--space-xl) var(--space-s); font-size: var(--h4); font-weight: 600; line-height: 1.25; }
+.legal > h3 { margin-block: var(--space-l) var(--space-xs); font-size: var(--h5); font-weight: 600; }
+.legal > p, .legal > ul, .legal > ol { margin-block: 0 var(--space-s); font-size: var(--text-m); line-height: 1.6; }
+.legal a { color: var(--primary-dark, var(--primary)); text-underline-offset: 0.2em; }
