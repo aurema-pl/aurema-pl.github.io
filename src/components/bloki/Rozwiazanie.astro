@@ -1,0 +1,79 @@
+---
+// Jeden wiersz bloku „tech-solutions” (li.solution): zdjęcie albo film w ramce w paski, nazwa, opis
+// i dwie notatki „Kiedy ma sens” / „O czym pamiętać”. Stawiaj wewnątrz <Rozwiazania>.
+// Propsy: nazwa, opis, kiedy (tekst notatki „Kiedy ma sens”), uwaga (tekst notatki „O czym pamiętać”),
+// zdjecie ({ src, srcset?, sizes?, alt, width, height }) albo film ({ src, poster }; film bez dźwięku
+// w pętli, rusza po wejściu w ekran), link (opcjonalny { tekst, adres } pod notatkami).
+// Użyty na: technologia/skladowanie, technologia/transport.
+// Wygląd: public/css/04-bloki.css. Wejście wiersza animuje skrypt podstron (np. /js/podstrony.js), a film
+// rusza na podstronach tylko ze skryptem /js/podstrony-wariant-b.js albo /js/podstrony-o-nas.js (data-inview-play); zwykły podstrony.js go nie odtwarza.
+interface Props {
+  nazwa: string;
+  opis: string;
+  kiedy: string;
+  uwaga: string;
+  zdjecie?: {
+    src: string;
+    srcset?: string;
+    sizes?: string;
+    alt: string;
+    width: string | number;
+    height: string | number;
+  };
+  film?: { src: string; poster: string };
+  link?: { tekst: string; adres: string };
+}
+const { nazwa, opis, kiedy, uwaga, zdjecie, film, link } = Astro.props;
+---
+
+<li class="solution">
+  <figure class="stripes solution__media">
+    {film ? (
+      <video
+        src={film.src}
+        poster={film.poster}
+        muted=""
+        loop=""
+        playsinline=""
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+        data-inview-play=""
+        class="stripes__image"
+      />
+    ) : (
+      zdjecie && (
+        <img
+          decoding="async"
+          sizes={zdjecie.sizes}
+          srcset={zdjecie.srcset}
+          src={zdjecie.src}
+          alt={zdjecie.alt}
+          width={zdjecie.width}
+          height={zdjecie.height}
+          loading="lazy"
+          class="stripes__image"
+        />
+      )
+    )}
+  </figure>
+  <div class="solution__body">
+    <h3 class="solution__name">{nazwa}</h3>
+    <p class="solution__desc">{opis}</p>
+    <div class="solution__notes">
+      <div class="solution__note solution__note--yes">
+        <p class="solution__label">Kiedy ma sens</p>
+        <p class="solution__text">{kiedy}</p>
+      </div>
+      <div class="solution__note solution__note--care">
+        <p class="solution__label">O czym pamiętać</p>
+        <p class="solution__text">{uwaga}</p>
+      </div>
+    </div>
+    {link && (
+      <a href={link.adres} class="text-link">
+        {link.tekst}
+      </a>
+    )}
+  </div>
+</li>

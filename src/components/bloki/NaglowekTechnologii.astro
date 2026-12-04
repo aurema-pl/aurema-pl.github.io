@@ -1,0 +1,60 @@
+---
+// Blok „tech-hero”: nagłówek podstrony technologii z okruszkiem („Technologia” > nazwa), tytułem,
+// wstępem i dużym zdjęciem po prawej.
+// Propsy: nazwa (ostatni element okruszka, np. "Transport"), tytul (tekst albo lista linii; każda
+// linia trafia do osobnego <span class="tech-hero__line">), opis (akapit pod tytułem),
+// zdjecie ({ src, srcset?, sizes?, alt, width, height }; bez mniejszych wersji pomiń srcset i sizes).
+// Użyty na: technologia/kompletacja, oprogramowanie, skladowanie, transport.
+// Wygląd: public/css/04-bloki.css. Wejście tekstu i zdjęcia animuje skrypt podstron (np. /js/podstrony.js).
+interface Props {
+  nazwa: string;
+  tytul: string | string[];
+  opis: string;
+  zdjecie: {
+    src: string;
+    srcset?: string;
+    sizes?: string;
+    alt: string;
+    width: string | number;
+    height: string | number;
+  };
+}
+const { nazwa, tytul, opis, zdjecie } = Astro.props;
+---
+
+<section data-etch-element="section" class="tech-hero">
+  <div data-etch-element="container" class="tech-hero__inner">
+    <div class="tech-hero__text">
+      <nav aria-label="Okruszek" class="crumbs">
+        <ol class="crumbs__list">
+          <li class="crumbs__item">
+            <a href="/technologia/" class="crumbs__link">
+              Technologia
+            </a>
+          </li>
+          <li class="crumbs__item crumbs__item--current">
+            <span aria-current="page">{nazwa}</span>
+          </li>
+        </ol>
+      </nav>
+      <h1 class="tech-hero__title">
+        {Array.isArray(tytul) ? tytul.map((linia) => <span class="tech-hero__line">{linia}</span>) : tytul}
+      </h1>
+      <p class="tech-hero__lead">{opis}</p>
+    </div>
+    <figure class="tech-hero__media">
+      <img
+        decoding="async"
+        sizes={zdjecie.sizes}
+        srcset={zdjecie.srcset}
+        src={zdjecie.src}
+        alt={zdjecie.alt}
+        width={zdjecie.width}
+        height={zdjecie.height}
+        loading="eager"
+        fetchpriority="high"
+        class="tech-hero__image"
+      />
+    </figure>
+  </div>
+</section>

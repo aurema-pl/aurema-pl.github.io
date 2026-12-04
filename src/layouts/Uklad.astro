@@ -8,23 +8,38 @@ interface Props {
   tytul: string; // <title> i tytuł w podglądzie linku
   opis: string; // meta description
   adres: string; // ścieżka strony, np. "/kontakt/"
-  css: string; // styl tej jednej strony
+  css?: string; // styl tej jednej strony (tylko jej własne sekcje); bez pliku, gdy strona nie ma własnych stylów
   skrypty?: string[]; // skrypty tylko dla tej strony
   klasaBody?: string;
+  robots?: string; // meta robots; domyślnie strona jest indeksowana, wzornik ma "noindex, nofollow"
 }
 
-const { tytul, opis, adres, css, skrypty = [], klasaBody = "" } = Astro.props;
+const {
+  tytul,
+  opis,
+  adres,
+  css,
+  skrypty = [],
+  klasaBody = "",
+  robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+} = Astro.props;
 const kanoniczny = new URL(adres, Astro.site).href;
 const obrazek = new URL("/media/2026/11/aurema-favicon.png", Astro.site).href;
 
 // Kolejność plików ma znaczenie (tak samo ładował je WordPress). Styl strony wchodzi na miejsce "STRONA".
+// 04-etch-baza (nagłówek, menu), 04-bloki (bloki wspólne wielu stron) i 04-etch-stopka były kiedyś
+// skopiowane w każdym pliku public/css/strony/. Muszą zostać dokładnie w tym miejscu: baza i bloki
+// przed stylem strony, stopka zaraz po nim.
 const STYLE = [
   "/css/00-ws-form-public-base.css",
   "/css/00-ws-form-public-button.css",
   "/css/01-wp-bloki.css",
   "/css/02-etch-domyslne.css",
   "/css/03-reset.css",
+  "/css/04-etch-baza.css",
+  "/css/04-bloki.css",
   "STRONA",
+  "/css/04-etch-stopka.css",
   "/css/05-etch-main.css",
   "/css/06-media-definicje.css",
   "/css/07-fonty.css",
@@ -46,10 +61,7 @@ const SKRYPTY_WSPOLNE = ["/js/naglowek.js", "/js/menu.js", "/js/menu-rozwijane.j
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tytul}</title>
     <meta name="description" content={opis} />
-    <meta
-      name="robots"
-      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-    />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={kanoniczny} />
     <meta property="og:url" content={kanoniczny} />
     <meta property="og:site_name" content="AUREMA" />
@@ -74,7 +86,7 @@ const SKRYPTY_WSPOLNE = ["/js/naglowek.js", "/js/menu.js", "/js/menu-rozwijane.j
       type="font/woff2"
       crossorigin
     />
-    {STYLE.map((s) => (
+    {STYLE.filter((s) => s !== "STRONA" || css).map((s) => (
       <link rel="stylesheet" href={s === "STRONA" ? css : s} />
     ))}
   </head>

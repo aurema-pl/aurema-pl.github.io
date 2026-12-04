@@ -1,5 +1,10 @@
 name: Strona
 
+# Co robi ten plik:
+# - przy każdym pull requeście buduje stronę i ją sprawdza (zadanie „build”); bez zielonego „build” nie scalamy,
+# - po scaleniu do main robi to samo i publikuje stronę na GitHub Pages (zadanie „deploy”).
+# Nic tu nie trzeba klikać ręcznie. Postęp widać w zakładce Actions.
+
 on:
   push:
     branches: [main]
@@ -8,36 +13,75 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # Pull request: nowsza poprawka przerywa sprawdzanie starszej.
+  # main: publikacje idą po kolei, żadna nie jest przerywana w połowie.
+  # Ręczne uruchomienie na innej gałęzi ma własną kolejkę i nie wypycha publikacji z main.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || format('pages-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+      - name: Zbuduj stronę
+        run: npm run build
+      - name: Sprawdź zbudowaną stronę (linki, zdjęcia, tytuły)
+        run: |
+          WYNIK=0
+          npm test --silent > kontrola.txt || WYNIK=$?
+          cat kontrola.txt
+          {
+            echo '### Kontrola strony'
+            echo '```'
+            cat kontrola.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $WYNIK
+      - name: Oznacz wersję (po niej sprawdzamy, czy publikacja doszła)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: echo "$GITHUB_SHA" > dist/wersja.txt
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    # Publikujemy tylko to, co jest na main.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+      - name: Sprawdź, czy pod adresem strony jest już nowa wersja
+        env:
+          ADRES: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          # Plik wersja.txt zawiera numer tej zmiany. Jeśli pod adresem strony jest inny albo go nie ma,
+          # to adres pokazuje starą wersję albo inną stronę (np. domena nie wskazuje jeszcze na GitHub Pages).
+          for proba in $(seq 1 18); do
+            WERSJA=$(curl -fsSL --max-time 20 "${ADRES%/}/wersja.txt?$GITHUB_SHA" 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$WERSJA" = "$GITHUB_SHA" ] && curl -fsSL --max-time 20 "$ADRES" | grep -q "<title>"; then
+              echo "Strona działa w nowej wersji: $ADRES" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pod adresem $ADRES nie widać nowej wersji strony po 3 minutach. Sprawdź stronę w przeglądarce i ustawienia domeny."
+          exit 1

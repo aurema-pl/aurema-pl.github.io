@@ -1,0 +1,44 @@
+/* Styl strony /wzornik/. Tylko układ próbek (klasy wz-*), bez zmiany wyglądu bloków. */
+/* Realizacja ma style tylko w pliku strony /realizacje/ - dociągamy go, żeby pokazać ten blok tak jak tam. */
+@import url("/css/strony/realizacje.css");
+/* Kopia z pliku strony z NaglowekPodstrony (tak jak w branze.css) - każda strona z tym blokiem musi ją mieć. */
+.sub-hero__stage { display: grid; & > * { grid-area: 1 / 1; } @media (width < 768px) { & > :last-child { grid-area: 2 / 1; margin-block-start: var(--space-m); } } }
+
+/* Sekcje opisowe wzornika */
+.wz-sekcja { background: var(--white); border-block-start: 1px solid var(--base-light); }
+.wz-sekcja__inner { gap: var(--space-m); }
+.wz-sekcja code, .wz-kod { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+.wz-spis ol { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-m); margin: 0; padding: 0; list-style: none; }
+.wz-kod { margin: 0; padding: var(--space-m); overflow-x: auto; font-size: var(--text-xs); line-height: 1.5; color: var(--neutral-ultra-light); background: var(--base-ultra-dark); white-space: pre; }
+.wz-karta__dane { display: grid; gap: var(--space-xs); margin: 0; font-size: var(--text-s); & div { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-s); } & dt { font-weight: 600; color: var(--base); } & dd { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; color: var(--base-semi-light); & a { display: inline; } } @media (width < 768px) { & div { grid-template-columns: 1fr; gap: 0; } } }
+.wz-karta__uwagi { margin: 0; padding-inline-start: 1.2em; font-size: var(--text-s); color: var(--base-semi-light); }
+
+/* Tabele */
+.wz-tabela-ramka { overflow-x: auto; }
+.wz-tabela { inline-size: 100%; border-collapse: collapse; font-size: var(--text-s); & th, & td { padding: var(--space-xs) var(--space-s); text-align: start; vertical-align: top; border-block-end: 1px solid var(--base-light); } & th { font-weight: 600; color: var(--base); } & td { color: var(--base-semi-light); } }
+
+/* Paleta */
+.wz-rodzina { display: flex; flex-direction: column; gap: var(--space-s); margin-block-start: var(--space-m); }
+.wz-rodzina__tytul { margin: var(--space-m) 0 0; font-size: var(--h5); font-weight: 600; color: var(--base); }
+.wz-rodzina__opis { margin: 0; font-size: var(--text-s); color: var(--base-semi-light); }
+.wz-probki { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--space-m); margin: 0; padding: 0; list-style: none; }
+.wz-probka { display: flex; flex-direction: column; gap: var(--space-xs); font-size: var(--text-xs); }
+.wz-probka__kolor { display: block; block-size: 4rem; border: 1px solid var(--base-light); }
+.wz-probka__nazwa { color: var(--base); }
+.wz-probka__info { color: var(--base-semi-light); }
+
+/* Typografia i odstępy */
+.wz-typo__naglowek, .wz-typo__tekst { margin: 0; }
+.wz-odstep { display: block; block-size: 1rem; background: var(--primary); }
+
+/* Ramki na próbki elementów i przycisków */
+.wz-probka-bloku { padding: var(--space-l); background: var(--neutral-ultra-light); --stripes: var(--neutral-ultra-light); }
+/* text-link bierze kolor z reguły sekcji: jasne tło --primary-semi-dark, ciemne --primary-light (tak jak na stronach). */
+.wz-przyciski { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-l); & p { margin: 0; } & .text-link { color: var(--primary-semi-dark); } }
+.wz-ciemne { background: var(--base-ultra-dark); & .text-link { color: var(--primary-light); } }
+/* Tytuł ze wstępem pod spodem: kolumna z odstępem, tak jak .tech-req__text w technologia/skladowanie.css. */
+.wz-uklad { display: flex; flex-direction: column; gap: var(--space-m); }
+/* Drugi element w section-head: kopia .tech-files__label z materialy-do-pobrania.css. */
+.wz-etykieta { margin: 0; font-size: var(--text-xs); color: var(--base-semi-light); }
+.wz-probka-bloku + .wz-probka-bloku { margin-block-start: calc(var(--space-s) * -1); }
+.wz-ramka { max-inline-size: 40rem; aspect-ratio: 16 / 9; }

@@ -6,7 +6,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "format": "prettier --write \"src/**/*.astro\""
+    "format": "prettier --write \"src/**/*.astro\"",
+    "test": "node scripts/sprawdz.mjs",
+    "sprawdz": "astro build && node scripts/sprawdz.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   },
   "dependencies": {
     "astro": "7.4.14"
