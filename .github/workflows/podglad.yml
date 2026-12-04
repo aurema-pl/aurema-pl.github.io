@@ -1,0 +1,169 @@
+name: Podgląd zmian
+
+# Co robi ten plik:
+# przy każdym pull requeście buduje stronę „teraz” (main) i „po zmianie” (pull request), robi zrzuty
+# wszystkich stron na komputerze i telefonie i wpisuje w komentarzu do pull requestu, które strony
+# się zmieniły, ze zrzutami przed i po. Osoba, która scala zmianę, widzi ją bez instalowania czegokolwiek.
+#
+# Nie blokuje scalania i nie dotyka opublikowanej strony. Zrzuty leżą na osobnej gałęzi „podglady”
+# (tylko obrazki do komentarzy; sprząta się sama, zostają zrzuty otwartych pull requestów).
+#
+# Dwa zadania, celowo osobno:
+# - „zrzuty” uruchamia kod z pull requestu (budowa strony), więc ma tylko prawo odczytu,
+# - „komentarz” ma prawo zapisu, ale nie uruchamia niczego z pull requestu: bierze gotowe obrazki
+#   i tekst, zapisuje je i wpisuje komentarz.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: podglad-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT: 1.65.2
+
+jobs:
+  zrzuty:
+    # Tylko pull requesty z tego repozytorium (Codex tworzy gałęzie tutaj, nie w forku).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      katalog: ${{ steps.gdzie.outputs.katalog }}
+    steps:
+      - name: Ustal miejsce na zrzuty
+        id: gdzie
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: echo "katalog=pr-$PR/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Pobierz wersję po zmianie
+        uses: actions/checkout@v7
+        with:
+          path: po
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Wyjmij wersję obecną (main dokładnie sprzed tej zmiany)
+        # „po” to zmiana nałożona na main; jej pierwszy rodzic to main, z którym ją porównujemy.
+        run: git -C po worktree add --detach ../przed HEAD^1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: po/.nvmrc
+          cache: npm
+          cache-dependency-path: po/package-lock.json
+      - name: Zbuduj obie wersje
+        run: |
+          (cd przed && npm ci && npm run build)
+          (cd po && npm ci && npm run build)
+      - name: Zainstaluj przeglądarkę do zrzutów
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" "playwright@$PLAYWRIGHT"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Zrób zrzuty i porównaj
+        env:
+          PW_KATALOG: ${{ runner.temp }}/pw
+          KATALOG: ${{ steps.gdzie.outputs.katalog }}
+        run: |
+          node po/scripts/podglad.mjs przed/dist po/dist zrzuty \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/podglady/$KATALOG"
+          cat zrzuty/komentarz.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Przekaż zrzuty do zadania „komentarz”
+        uses: actions/upload-artifact@v7
+        with:
+          name: podglad
+          path: zrzuty
+          retention-days: 1
+          if-no-files-found: error
+
+  komentarz:
+    needs: zrzuty
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # zapis zrzutów na gałęzi „podglady”
+      pull-requests: write # komentarz w pull requeście
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      KATALOG: ${{ needs.zrzuty.outputs.katalog }}
+    steps:
+      - name: Pobierz zrzuty
+        uses: actions/download-artifact@v8
+        with:
+          name: podglad
+          path: zrzuty
+      - name: Sprawdź, co przyszło
+        id: paczka
+        run: |
+          set -euo pipefail
+          # Zawartość paczki powstała z kodu pull requestu, więc traktujemy ją jak dane, nie jak polecenia.
+          [[ "$KATALOG" =~ ^pr-[0-9]+/[0-9]+-[0-9]+$ && "$KATALOG" == "pr-$PR/"* ]] || { echo "::error::Zła nazwa katalogu: $KATALOG"; exit 1; }
+          [ -s zrzuty/komentarz.md ] || { echo "::error::Brak tekstu komentarza."; exit 1; }
+          [ "$(wc -c < zrzuty/komentarz.md)" -le 60000 ] || { echo "::error::Komentarz jest za długi."; exit 1; }
+          head -n 1 zrzuty/komentarz.md | grep -qxF '<!-- podglad-zmian -->' || { echo "::error::Komentarz nie zaczyna się od znacznika."; exit 1; }
+          OBRAZY=$(find zrzuty -maxdepth 1 -type f -name '*.jpg' | wc -l | tr -d ' ')
+          ROZMIAR=$(find zrzuty -maxdepth 1 -type f -name '*.jpg' -exec cat {} + | wc -c | tr -d ' ')
+          [ "$ROZMIAR" -le 100000000 ] || { echo "::error::Zrzuty są za duże ($ROZMIAR bajtów)."; exit 1; }
+          echo "obrazy=$OBRAZY" >> "$GITHUB_OUTPUT"
+          echo "Obrazów: $OBRAZY, razem $ROZMIAR bajtów."
+      - name: Zapisz zrzuty na gałęzi „podglady”
+        if: steps.paczka.outputs.obrazy != '0'
+        run: |
+          set -euo pipefail
+          OTWARTE=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number --jq '.[].number')
+          ZDALNE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for proba in 1 2 3; do
+            rm -rf galaz && mkdir galaz && cd galaz
+            git init -q
+            STARY=""
+            if git fetch -q --depth 1 "$ZDALNE" podglady 2>/dev/null; then
+              STARY=$(git rev-parse FETCH_HEAD)
+              git checkout -q FETCH_HEAD -- .
+            fi
+            # Zostają tylko zrzuty otwartych pull requestów; stare zrzuty tego pull requestu zastępujemy nowymi.
+            for d in pr-*; do
+              [ -d "$d" ] || continue
+              echo "$OTWARTE" | grep -qx "${d#pr-}" || rm -rf "$d"
+            done
+            rm -rf "pr-$PR"
+            mkdir -p "$KATALOG"
+            find ../zrzuty -maxdepth 1 -type f -name '*.jpg' -exec cp {} "$KATALOG/" \;
+            printf 'Zrzuty do komentarzy „Podgląd zmian” w pull requestach. Tworzy je automat, nie edytuj.\n' > README.md
+            git add -A
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Podgląd zmian: PR #$PR"
+            if [ -n "$STARY" ]; then
+              WYNIK=$(git push -q --force-with-lease="refs/heads/podglady:$STARY" "$ZDALNE" HEAD:refs/heads/podglady 2>&1) && OK=1 || OK=0
+            else
+              WYNIK=$(git push -q "$ZDALNE" HEAD:refs/heads/podglady 2>&1) && OK=1 || OK=0
+            fi
+            cd ..
+            if [ "$OK" = 1 ]; then echo "Zapisano zrzuty: $KATALOG"; exit 0; fi
+            echo "Próba $proba nieudana, ponawiam. Odpowiedź gita:"
+            echo "$WYNIK"
+            sleep $((proba * 5))
+          done
+          echo "::error::Nie udało się zapisać zrzutów na gałęzi podglady."
+          exit 1
+      - name: Wpisz komentarz w pull requeście
+        run: |
+          set -euo pipefail
+          # Aktualizujemy tylko własny komentarz automatu, nigdy komentarz człowieka.
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- podglad-zmian -->"))) | .id' | tail -n 1)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$ID" -F body=@zrzuty/komentarz.md > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@zrzuty/komentarz.md > /dev/null
+          fi
+          echo "Komentarz z podglądem zapisany."
+      - name: Zgłoś strony, których nie udało się porównać
+        run: |
+          if ! grep -q '"bledy": \[\]' zrzuty/wynik.json; then
+            echo "::error::Podgląd nie objął wszystkich stron. Szczegóły są w komentarzu w pull requeście."
+            exit 1
+          fi

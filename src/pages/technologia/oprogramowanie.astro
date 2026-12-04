@@ -1,5 +1,7 @@
 ---
 import Uklad from "../../layouts/Uklad.astro";
+import WezwanieKoncowe from "../../components/bloki/WezwanieKoncowe.astro";
+import NaglowekTechnologii from "../../components/bloki/NaglowekTechnologii.astro";
 const strona = {
   tytul: "Oprogramowanie - AUREMA",
   opis: "Urządzenia, zlecenia i dane w jednym przepływie.",
@@ -13,45 +15,20 @@ const strona = {
 
 <Uklad {...strona}>
   <main id="main">
-    <section data-etch-element="section" class="tech-hero">
-      <div data-etch-element="container" class="tech-hero__inner">
-        <div class="tech-hero__text">
-          <nav aria-label="Okruszek" class="crumbs">
-            <ol class="crumbs__list">
-              <li class="crumbs__item">
-                <a href="/technologia/" class="crumbs__link">
-                  Technologia
-                </a>
-              </li>
-              <li class="crumbs__item crumbs__item--current">
-                <span aria-current="page">Oprogramowanie</span>
-              </li>
-            </ol>
-          </nav>
-          <h1 class="tech-hero__title">
-            <span class="tech-hero__line">Wiesz, gdzie jest każde zlecenie.</span>
-            <span class="tech-hero__line">Bez przepisywania danych.</span>
-          </h1>
-          <p class="tech-hero__lead">
-            Urządzenia, zlecenia i dane działają w jednym przepływie. Twój system zostaje.
-          </p>
-        </div>
-        <figure class="tech-hero__media">
-          <img
-            decoding="async"
-            sizes="(max-width: 1200px) 100vw, 1200px"
-            srcset="/media/2026/11/aurema-tech-oprogramowanie.webp 1200w, /media/2026/11/aurema-tech-oprogramowanie-300x224.webp 300w, /media/2026/11/aurema-tech-oprogramowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-oprogramowanie-150x150.webp 150w, /media/2026/11/aurema-tech-oprogramowanie-768x573.webp 768w"
-            src="/media/2026/11/aurema-tech-oprogramowanie.webp"
-            alt="Ekran systemu zarządzającego magazynem przy stanowisku pracy"
-            width="1200"
-            height="896"
-            loading="eager"
-            fetchpriority="high"
-            class="tech-hero__image"
-          />
-        </figure>
-      </div>
-    </section>
+    <NaglowekTechnologii
+      nazwa="Oprogramowanie"
+      tytul={["Wiesz, gdzie jest każde zlecenie.", "Bez przepisywania danych."]}
+      opis="Urządzenia, zlecenia i dane działają w jednym przepływie. Twój system zostaje."
+      zdjecie={{
+        src: "/media/2026/11/aurema-tech-oprogramowanie.webp",
+        srcset:
+          "/media/2026/11/aurema-tech-oprogramowanie.webp 1200w, /media/2026/11/aurema-tech-oprogramowanie-300x224.webp 300w, /media/2026/11/aurema-tech-oprogramowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-oprogramowanie-150x150.webp 150w, /media/2026/11/aurema-tech-oprogramowanie-768x573.webp 768w",
+        sizes: "(max-width: 1200px) 100vw, 1200px",
+        alt: "Ekran systemu zarządzającego magazynem przy stanowisku pracy",
+        width: "1200",
+        height: "896",
+      }}
+    />
     <section data-etch-element="section" class="tech-how">
       <div data-etch-element="container" class="tech-how__inner">
         <div class="tech-how__head">
@@ -432,46 +409,10 @@ const strona = {
         </div>
       </div>
     </section>
-    <section data-etch-element="section" class="final-cta final-cta--sub">
-      <div data-etch-element="container" class="final-cta__inner">
-        <div class="final-cta__content">
-          <h2 class="final-cta__title">Pokaż nam, jak dziś płynie zlecenie</h2>
-          <p class="final-cta__lead">
-            Napisz, z jakiego systemu korzystasz. Sprawdzimy, jak połączyć go z urządzeniami.
-          </p>
-          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
-            Porozmawiajmy o Twoim procesie
-          </a>
-        </div>
-      </div>
-      <div aria-hidden="true" class="final-cta__scene">
-        <svg
-          viewBox="0 -254 1440 464"
-          aria-hidden="true"
-          focusable="false"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMax meet"
-          data-scene="final"
-          class="final-cta__art"
-        >
-          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
-          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
-          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
-          <polyline
-            points="0 120 760 120 1040 92 1320 120 1440 120"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-          <polyline
-            points="0 146 710 146 1040 113 1370 146 1440 146"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-        </svg>
-      </div>
-    </section>
+    <WezwanieKoncowe
+      tytul="Pokaż nam, jak dziś płynie zlecenie"
+      opis="Napisz, z jakiego systemu korzystasz. Sprawdzimy, jak połączyć go z urządzeniami."
+      przycisk="Porozmawiajmy o Twoim procesie"
+    />
   </main>
 </Uklad>

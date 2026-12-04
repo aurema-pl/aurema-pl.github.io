@@ -1,5 +1,7 @@
 ---
 import Uklad from "../layouts/Uklad.astro";
+import WezwanieKoncowe from "../components/bloki/WezwanieKoncowe.astro";
+import NaglowekPodstrony from "../components/bloki/NaglowekPodstrony.astro";
 const strona = {
   tytul: "Branże - AUREMA",
   opis: "Automatyzacja magazynu dla produkcji, e-commerce i fulfilmentu.",
@@ -12,57 +14,22 @@ const strona = {
 
 <Uklad {...strona}>
   <main id="main">
-    <section data-etch-element="section" class="sub-hero sub-hero--industries">
-      <div data-etch-element="container" class="sub-hero__inner">
-        <div class="sub-hero__stage">
-          <h1 class="sub-hero__title">
-            <span class="tech-hero__line">Różne branże</span>
-            <span class="tech-hero__line">ten sam powód zakupu</span>
-          </h1>
-          <div aria-hidden="true" class="sub-hero__scene">
-            <svg
-              viewBox="0 -190 1440 330"
-              aria-hidden="true"
-              focusable="false"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="xMidYMax meet"
-              class="horizon sub-hero__art"
-            >
-              <circle cx="1140" cy="0" r="180" class="horizon__sun"></circle>
-              <polygon
-                points="-3000 10 1060 10 1140 2 1220 10 4440 10 4440 142 -3000 142"
-                class="horizon__cover"
-              ></polygon>
-              <polyline
-                points="-3000 10 1060 10 1140 2 1220 10 4440 10"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 34 1010 34 1140 21 1270 34 4440 34"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 58 960 58 1140 40 1320 58 4440 58"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 82 910 82 1140 59 1370 82 4440 82"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 106 860 106 1140 78 1420 106 4440 106"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
+    <NaglowekPodstrony
+      wariant="industries"
+      tytul={["Różne branże", "ten sam powód zakupu"]}
+      scena={{
+        widok: "0 -190 1440 330",
+        slonce: { cx: "1140", cy: "0", r: "180" },
+        pokrywa: "-3000 10 1060 10 1140 2 1220 10 4440 10 4440 142 -3000 142",
+        linie: [
+          "-3000 10 1060 10 1140 2 1220 10 4440 10",
+          "-3000 34 1010 34 1140 21 1270 34 4440 34",
+          "-3000 58 960 58 1140 40 1320 58 4440 58",
+          "-3000 82 910 82 1140 59 1370 82 4440 82",
+          "-3000 106 860 106 1140 78 1420 106 4440 106",
+        ],
+      }}
+    />
     <section data-etch-element="section" class="industries">
       <div data-etch-element="container" class="industries__inner">
         <h2 class="industries__title">Wybierz swoją</h2>
@@ -211,46 +178,9 @@ const strona = {
         </ul>
       </div>
     </section>
-    <section data-etch-element="section" class="final-cta final-cta--sub">
-      <div data-etch-element="container" class="final-cta__inner">
-        <div class="final-cta__content">
-          <h2 class="final-cta__title">Nie widzisz swojej branży?</h2>
-          <p class="final-cta__lead">
-            Kryterium nie jest branża, tylko to, gdzie Twój proces traci czas. Napisz, sprawdzimy razem.
-          </p>
-          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
-            Umów rozmowę
-          </a>
-        </div>
-      </div>
-      <div aria-hidden="true" class="final-cta__scene">
-        <svg
-          viewBox="0 -254 1440 464"
-          aria-hidden="true"
-          focusable="false"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMax meet"
-          data-scene="final"
-          class="final-cta__art"
-        >
-          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
-          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
-          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
-          <polyline
-            points="0 120 760 120 1040 92 1320 120 1440 120"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-          <polyline
-            points="0 146 710 146 1040 113 1370 146 1440 146"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-        </svg>
-      </div>
-    </section>
+    <WezwanieKoncowe
+      tytul="Nie widzisz swojej branży?"
+      opis="Kryterium nie jest branża, tylko to, gdzie Twój proces traci czas. Napisz, sprawdzimy razem."
+    />
   </main>
 </Uklad>

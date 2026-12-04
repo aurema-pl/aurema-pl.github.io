@@ -1,5 +1,7 @@
 ---
 import Uklad from "../../layouts/Uklad.astro";
+import WezwanieKoncowe from "../../components/bloki/WezwanieKoncowe.astro";
+import NaglowekPodstrony from "../../components/bloki/NaglowekPodstrony.astro";
 const strona = {
   tytul: "Technologie - AUREMA",
   opis: "",
@@ -13,79 +15,45 @@ const strona = {
 
 <Uklad {...strona}>
   <main id="main">
-    <section data-etch-element="section" class="sub-hero">
-      <div data-etch-element="container" class="sub-hero__inner">
-        <div class="sub-hero__stage">
-          <h1 class="sub-hero__title">Technologia dobrana do Twojego procesu</h1>
-          <div aria-hidden="true" class="sub-hero__scene">
-            <svg
-              viewBox="0 -230 1440 350"
-              aria-hidden="true"
-              focusable="false"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="xMidYMax meet"
-              class="horizon sub-hero__art"
-            >
-              <circle cx="1080" cy="-34" r="180" class="horizon__sun"></circle>
-              <polygon
-                points="-3000 10 1000 10 1080 2 1160 10 4440 10 4440 122 -3000 122"
-                class="horizon__cover"
-              ></polygon>
-              <polyline
-                points="-3000 10 1000 10 1080 2 1160 10 4440 10"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 34 950 34 1080 21 1210 34 4440 34"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 58 900 58 1080 40 1260 58 4440 58"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 82 850 82 1080 59 1310 82 4440 82"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-              <polyline
-                points="-3000 106 800 106 1080 78 1360 106 4440 106"
-                fill="none"
-                stroke="currentColor"
-              ></polyline>
-            </svg>
-          </div>
-        </div>
-        <div class="sub-hero__foot">
-          <p class="sub-hero__lead">Wybierz obszar, w którym dziś tracisz najwięcej czasu.</p>
-          <ul class="area-links">
-            <li>
-              <a href="/technologia/skladowanie/" class="area-links__link">
-                Składowanie
-              </a>
-            </li>
-            <li>
-              <a href="/technologia/transport/" class="area-links__link">
-                Transport
-              </a>
-            </li>
-            <li>
-              <a href="/technologia/kompletacja/" class="area-links__link">
-                Kompletacja
-              </a>
-            </li>
-            <li>
-              <a href="/technologia/oprogramowanie/" class="area-links__link">
-                Oprogramowanie
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <NaglowekPodstrony
+      tytul="Technologia dobrana do Twojego procesu"
+      opis="Wybierz obszar, w którym dziś tracisz najwięcej czasu."
+      scena={{
+        widok: "0 -230 1440 350",
+        slonce: { cx: "1080", cy: "-34", r: "180" },
+        pokrywa: "-3000 10 1000 10 1080 2 1160 10 4440 10 4440 122 -3000 122",
+        linie: [
+          "-3000 10 1000 10 1080 2 1160 10 4440 10",
+          "-3000 34 950 34 1080 21 1210 34 4440 34",
+          "-3000 58 900 58 1080 40 1260 58 4440 58",
+          "-3000 82 850 82 1080 59 1310 82 4440 82",
+          "-3000 106 800 106 1080 78 1360 106 4440 106",
+        ],
+      }}
+    >
+      <ul class="area-links">
+        <li>
+          <a href="/technologia/skladowanie/" class="area-links__link">
+            Składowanie
+          </a>
+        </li>
+        <li>
+          <a href="/technologia/transport/" class="area-links__link">
+            Transport
+          </a>
+        </li>
+        <li>
+          <a href="/technologia/kompletacja/" class="area-links__link">
+            Kompletacja
+          </a>
+        </li>
+        <li>
+          <a href="/technologia/oprogramowanie/" class="area-links__link">
+            Oprogramowanie
+          </a>
+        </li>
+      </ul>
+    </NaglowekPodstrony>
     <section data-etch-element="section" class="tech-areas">
       <div data-etch-element="container" class="tech-areas__inner">
         <ul class="areas">
@@ -441,44 +409,10 @@ const strona = {
         </div>
       </div>
     </section>
-    <section data-etch-element="section" class="final-cta final-cta--sub">
-      <div data-etch-element="container" class="final-cta__inner">
-        <div class="final-cta__content">
-          <h2 class="final-cta__title">Nie wiesz, od którego obszaru zacząć?</h2>
-          <p class="final-cta__lead">To normalne. Opisz, co Cię spowalnia, resztę ustalimy razem.</p>
-          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
-            Porozmawiajmy o Twoim procesie
-          </a>
-        </div>
-      </div>
-      <div aria-hidden="true" class="final-cta__scene">
-        <svg
-          viewBox="0 -254 1440 464"
-          aria-hidden="true"
-          focusable="false"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMax meet"
-          data-scene="final"
-          class="final-cta__art"
-        >
-          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
-          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
-          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
-          <polyline
-            points="0 120 760 120 1040 92 1320 120 1440 120"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-          <polyline
-            points="0 146 710 146 1040 113 1370 146 1440 146"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-        </svg>
-      </div>
-    </section>
+    <WezwanieKoncowe
+      tytul="Nie wiesz, od którego obszaru zacząć?"
+      opis="To normalne. Opisz, co Cię spowalnia, resztę ustalimy razem."
+      przycisk="Porozmawiajmy o Twoim procesie"
+    />
   </main>
 </Uklad>

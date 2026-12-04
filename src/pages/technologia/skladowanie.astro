@@ -1,5 +1,9 @@
 ---
 import Uklad from "../../layouts/Uklad.astro";
+import WezwanieKoncowe from "../../components/bloki/WezwanieKoncowe.astro";
+import NaglowekTechnologii from "../../components/bloki/NaglowekTechnologii.astro";
+import Rozwiazania from "../../components/bloki/Rozwiazania.astro";
+import Rozwiazanie from "../../components/bloki/Rozwiazanie.astro";
 const strona = {
   tytul: "Składowanie - AUREMA",
   opis: "Więcej miejsca i szybszy dostęp do części.",
@@ -13,40 +17,20 @@ const strona = {
 
 <Uklad {...strona}>
   <main id="main">
-    <section data-etch-element="section" class="tech-hero">
-      <div data-etch-element="container" class="tech-hero__inner">
-        <div class="tech-hero__text">
-          <nav aria-label="Okruszek" class="crumbs">
-            <ol class="crumbs__list">
-              <li class="crumbs__item">
-                <a href="/technologia/" class="crumbs__link">
-                  Technologia
-                </a>
-              </li>
-              <li class="crumbs__item crumbs__item--current">
-                <span aria-current="page">Składowanie</span>
-              </li>
-            </ol>
-          </nav>
-          <h1 class="tech-hero__title">Więcej miejsca i szybszy dostęp do części</h1>
-          <p class="tech-hero__lead">Towar przyjeżdża do pracownika, a nie pracownik do towaru.</p>
-        </div>
-        <figure class="tech-hero__media">
-          <img
-            decoding="async"
-            sizes="(max-width: 1200px) 100vw, 1200px"
-            srcset="/media/2026/11/aurema-tech-skladowanie.webp 1200w, /media/2026/11/aurema-tech-skladowanie-300x224.webp 300w, /media/2026/11/aurema-tech-skladowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-skladowanie-150x150.webp 150w, /media/2026/11/aurema-tech-skladowanie-768x573.webp 768w"
-            src="/media/2026/11/aurema-tech-skladowanie.webp"
-            alt="Automatyczny magazyn pionowy z wysuniętą półką pełną pojemników"
-            width="1200"
-            height="896"
-            loading="eager"
-            fetchpriority="high"
-            class="tech-hero__image"
-          />
-        </figure>
-      </div>
-    </section>
+    <NaglowekTechnologii
+      nazwa="Składowanie"
+      tytul="Więcej miejsca i szybszy dostęp do części"
+      opis="Towar przyjeżdża do pracownika, a nie pracownik do towaru."
+      zdjecie={{
+        src: "/media/2026/11/aurema-tech-skladowanie.webp",
+        srcset:
+          "/media/2026/11/aurema-tech-skladowanie.webp 1200w, /media/2026/11/aurema-tech-skladowanie-300x224.webp 300w, /media/2026/11/aurema-tech-skladowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-skladowanie-150x150.webp 150w, /media/2026/11/aurema-tech-skladowanie-768x573.webp 768w",
+        sizes: "(max-width: 1200px) 100vw, 1200px",
+        alt: "Automatyczny magazyn pionowy z wysuniętą półką pełną pojemników",
+        width: "1200",
+        height: "896",
+      }}
+    />
     <section data-etch-element="section" class="tech-approach">
       <div data-etch-element="container" class="tech-approach__inner">
         <div class="section-head tech-approach__head">
@@ -112,136 +96,46 @@ const strona = {
         </ul>
       </div>
     </section>
-    <section data-etch-element="section" class="tech-solutions">
-      <div data-etch-element="container" class="tech-solutions__inner">
-        <div class="section-head">
-          <h2 class="section-title tech-solutions__title">
-            Dobieramy sposób składowania do Twojego asortymentu
-          </h2>
-        </div>
-        <ul class="solutions">
-          <li class="solution">
-            <figure class="stripes solution__media">
-              <img
-                decoding="async"
-                sizes="auto, (max-width: 1600px) 100vw, 1600px"
-                srcset="/media/2026/12/aurema-skladowanie-effimat4-v3.webp 1600w, /media/2026/12/aurema-skladowanie-effimat4-v3-300x200.webp 300w, /media/2026/12/aurema-skladowanie-effimat4-v3-1024x683.webp 1024w, /media/2026/12/aurema-skladowanie-effimat4-v3-150x150.webp 150w, /media/2026/12/aurema-skladowanie-effimat4-v3-768x512.webp 768w, /media/2026/12/aurema-skladowanie-effimat4-v3-1536x1024.webp 1536w"
-                src="/media/2026/12/aurema-skladowanie-effimat4-v3.webp"
-                alt="Effimat 4: okno pobrania z pojemnikami i ekranem"
-                width="1600"
-                height="1067"
-                loading="lazy"
-                class="stripes__image"
-              />
-            </figure>
-            <div class="solution__body">
-              <h3 class="solution__name">EFFIMAT 4</h3>
-              <p class="solution__desc">
-                Automatyczny magazyn na pojemniki z drobnymi i średnimi częściami. Po wybraniu części
-                urządzenie samo podaje właściwy pojemnik do stanowiska, przy którym pracuje człowiek.
-              </p>
-              <div class="solution__notes">
-                <div class="solution__note solution__note--yes">
-                  <p class="solution__label">Kiedy ma sens</p>
-                  <p class="solution__text">
-                    Dużo pobrań części, chodzenie i szukanie ograniczają wydajność, brakuje miejsca.
-                  </p>
-                </div>
-                <div class="solution__note solution__note--care">
-                  <p class="solution__label">O czym pamiętać</p>
-                  <p class="solution__text">Towar musi mieścić się w pojemnikach.</p>
-                </div>
-              </div>
-              <a href="#porownanie" class="text-link">
-                Zobacz pełne dane
-              </a>
-            </div>
-          </li>
-          <li class="solution">
-            <figure class="stripes solution__media">
-              <video
-                src="/media/2026/12/aurema-petla-eclassic.mp4"
-                poster="/media/2026/12/aurema-poster-petla-eclassic.webp"
-                muted=""
-                loop=""
-                playsinline=""
-                preload="none"
-                aria-hidden="true"
-                tabindex="-1"
-                data-inview-play=""
-                class="stripes__image"
-              ></video>
-            </figure>
-            <div class="solution__body">
-              <h3 class="solution__name">E/Classic</h3>
-              <p class="solution__desc">
-                Automatyczny regał z tacami ułożonymi jedna nad drugą. Wewnętrzna winda pobiera wybraną tacę
-                i podaje ją do okna obsługowego, na wygodnej wysokości.
-              </p>
-              <div class="solution__notes">
-                <div class="solution__note solution__note--yes">
-                  <p class="solution__label">Kiedy ma sens</p>
-                  <p class="solution__text">
-                    Regały zajmują za dużo podłogi, a przechowujesz większe lub cięższe elementy, narzędzia,
-                    oprzyrządowanie.
-                  </p>
-                </div>
-                <div class="solution__note solution__note--care">
-                  <p class="solution__label">O czym pamiętać</p>
-                  <p class="solution__text">
-                    Trzeba sprawdzić wysokość hali i nośność posadzki. Przy bardzo wielu pobraniach drobnicy
-                    lepszy jest EFFIMAT 4.
-                  </p>
-                </div>
-              </div>
-              <a href="#porownanie" class="text-link">
-                Zobacz pełne dane
-              </a>
-            </div>
-          </li>
-          <li class="solution">
-            <figure class="stripes solution__media">
-              <video
-                src="/media/2026/12/aurema-petla-hybryda.mp4"
-                poster="/media/2026/12/aurema-poster-petla-hybryda.webp"
-                muted=""
-                loop=""
-                playsinline=""
-                preload="none"
-                aria-hidden="true"
-                tabindex="-1"
-                data-inview-play=""
-                class="stripes__image"
-              ></video>
-            </figure>
-            <div class="solution__body">
-              <h3 class="solution__name">Układ hybrydowy EFFIMAT 4 + E/Classic</h3>
-              <p class="solution__desc">
-                Dwa rodzaje automatycznych magazynów w jednym procesie. Drobnica i szybko rotujące części
-                trafiają do EFFIMAT 4, większe i cięższe elementy do E/Classic.
-              </p>
-              <div class="solution__notes">
-                <div class="solution__note solution__note--yes">
-                  <p class="solution__label">Kiedy ma sens</p>
-                  <p class="solution__text">
-                    Jeden magazyn obsługuje bardzo różne części, od drobnicy po duże elementy.
-                  </p>
-                </div>
-                <div class="solution__note solution__note--care">
-                  <p class="solution__label">O czym pamiętać</p>
-                  <p class="solution__text">
-                    To większy projekt. Wymaga wcześniejszej analizy asortymentu, rotacji i gabarytów.
-                  </p>
-                </div>
-              </div>
-              <a href="#porownanie" class="text-link">
-                Zobacz pełne dane
-              </a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <Rozwiazania tytul="Dobieramy sposób składowania do Twojego asortymentu">
+      <Rozwiazanie
+        zdjecie={{
+          src: "/media/2026/12/aurema-skladowanie-effimat4-v3.webp",
+          srcset:
+            "/media/2026/12/aurema-skladowanie-effimat4-v3.webp 1600w, /media/2026/12/aurema-skladowanie-effimat4-v3-300x200.webp 300w, /media/2026/12/aurema-skladowanie-effimat4-v3-1024x683.webp 1024w, /media/2026/12/aurema-skladowanie-effimat4-v3-150x150.webp 150w, /media/2026/12/aurema-skladowanie-effimat4-v3-768x512.webp 768w, /media/2026/12/aurema-skladowanie-effimat4-v3-1536x1024.webp 1536w",
+          sizes: "auto, (max-width: 1600px) 100vw, 1600px",
+          alt: "Effimat 4: okno pobrania z pojemnikami i ekranem",
+          width: "1600",
+          height: "1067",
+        }}
+        nazwa="EFFIMAT 4"
+        opis="Automatyczny magazyn na pojemniki z drobnymi i średnimi częściami. Po wybraniu części urządzenie samo podaje właściwy pojemnik do stanowiska, przy którym pracuje człowiek."
+        kiedy="Dużo pobrań części, chodzenie i szukanie ograniczają wydajność, brakuje miejsca."
+        uwaga="Towar musi mieścić się w pojemnikach."
+        link={{ tekst: "Zobacz pełne dane", adres: "#porownanie" }}
+      />
+      <Rozwiazanie
+        film={{
+          src: "/media/2026/12/aurema-petla-eclassic.mp4",
+          poster: "/media/2026/12/aurema-poster-petla-eclassic.webp",
+        }}
+        nazwa="E/Classic"
+        opis="Automatyczny regał z tacami ułożonymi jedna nad drugą. Wewnętrzna winda pobiera wybraną tacę i podaje ją do okna obsługowego, na wygodnej wysokości."
+        kiedy="Regały zajmują za dużo podłogi, a przechowujesz większe lub cięższe elementy, narzędzia, oprzyrządowanie."
+        uwaga="Trzeba sprawdzić wysokość hali i nośność posadzki. Przy bardzo wielu pobraniach drobnicy lepszy jest EFFIMAT 4."
+        link={{ tekst: "Zobacz pełne dane", adres: "#porownanie" }}
+      />
+      <Rozwiazanie
+        film={{
+          src: "/media/2026/12/aurema-petla-hybryda.mp4",
+          poster: "/media/2026/12/aurema-poster-petla-hybryda.webp",
+        }}
+        nazwa="Układ hybrydowy EFFIMAT 4 + E/Classic"
+        opis="Dwa rodzaje automatycznych magazynów w jednym procesie. Drobnica i szybko rotujące części trafiają do EFFIMAT 4, większe i cięższe elementy do E/Classic."
+        kiedy="Jeden magazyn obsługuje bardzo różne części, od drobnicy po duże elementy."
+        uwaga="To większy projekt. Wymaga wcześniejszej analizy asortymentu, rotacji i gabarytów."
+        link={{ tekst: "Zobacz pełne dane", adres: "#porownanie" }}
+      />
+    </Rozwiazania>
     <section data-etch-element="section" class="tech-box">
       <div data-etch-element="container" class="tech-box__inner">
         <div class="tech-box__text">
@@ -817,43 +711,9 @@ const strona = {
         </div>
       </div>
     </section>
-    <section data-etch-element="section" class="final-cta final-cta--sub">
-      <div data-etch-element="container" class="final-cta__inner">
-        <div class="final-cta__content">
-          <h2 class="final-cta__title">Sprawdźmy, które rozwiązanie pasuje do Twoich części</h2>
-          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
-            Porozmawiajmy o Twoim procesie
-          </a>
-        </div>
-      </div>
-      <div aria-hidden="true" class="final-cta__scene">
-        <svg
-          viewBox="0 -254 1440 464"
-          aria-hidden="true"
-          focusable="false"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMax meet"
-          data-scene="final"
-          class="final-cta__art"
-        >
-          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
-          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
-          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
-          <polyline
-            points="0 120 760 120 1040 92 1320 120 1440 120"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-          <polyline
-            points="0 146 710 146 1040 113 1370 146 1440 146"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-        </svg>
-      </div>
-    </section>
+    <WezwanieKoncowe
+      tytul="Sprawdźmy, które rozwiązanie pasuje do Twoich części"
+      przycisk="Porozmawiajmy o Twoim procesie"
+    />
   </main>
 </Uklad>

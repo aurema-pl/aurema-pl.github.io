@@ -1,0 +1,55 @@
+---
+// Blok „final-cta”: wezwanie do kontaktu na jasnym pomarańczowym tle ze słońcem i falami, na dole strony.
+// Propsy: tytul (nagłówek), opis (opcjonalny akapit pod nagłówkiem), przycisk (tekst przycisku,
+// domyślnie „Umów rozmowę”), adres (dokąd prowadzi przycisk, domyślnie /kontakt/),
+// id (opcjonalna kotwica sekcji), glowna (true tylko na stronie głównej: bez modyfikatora final-cta--sub).
+// Użyty na: strona główna, branże, materiały do pobrania, o nas, realizacje, społeczność, technologia
+// (i jej 4 podstrony), w czym możemy pomóc.
+// Wygląd: public/css/04-bloki.css. Scenę przelicza i animuje skrypt strony (podstrony.js, podstrony-wariant-b.js,
+// podstrony-o-nas.js, technologie.js, technologia-kompletacja.js; na głównej strona-glowna.js). Bez skryptu wygląda inaczej.
+interface Props {
+  tytul: string;
+  opis?: string;
+  przycisk?: string;
+  adres?: string;
+  id?: string;
+  glowna?: boolean;
+}
+const { tytul, opis, przycisk = "Umów rozmowę", adres = "/kontakt/", id, glowna = false } = Astro.props;
+---
+
+<section data-etch-element="section" id={id} class={glowna ? "final-cta" : "final-cta final-cta--sub"}>
+  <div data-etch-element="container" class="final-cta__inner">
+    <div class="final-cta__content">
+      <h2 class="final-cta__title">{tytul}</h2>
+      {opis && <p class="final-cta__lead">{opis}</p>}
+      <a href={adres} class="btn--primary btn--dark final-cta__button">
+        {przycisk}
+      </a>
+    </div>
+  </div>
+  <div aria-hidden="true" class="final-cta__scene">
+    <svg
+      viewBox="0 -254 1440 464"
+      aria-hidden="true"
+      focusable="false"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMax meet"
+      data-scene="final"
+      class="final-cta__art"
+    >
+      <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+      <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+      <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+      <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+      <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+      <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+      <polyline points="0 120 760 120 1040 92 1320 120 1440 120" fill="none" stroke="currentColor"></polyline>
+      <polyline
+        points="0 146 710 146 1040 113 1370 146 1440 146"
+        fill="none"
+        stroke="currentColor"
+      ></polyline>
+    </svg>
+  </div>
+</section>

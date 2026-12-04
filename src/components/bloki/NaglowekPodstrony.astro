@@ -1,0 +1,57 @@
+---
+// Blok „sub-hero”: nagłówek podstrony z dużym tytułem i sceną słońca nad liniami (Horyzont),
+// pod spodem opcjonalna stopka z wstępem i dalszą treścią.
+// Propsy: wariant (opcjonalny dopisek klasy sub-hero--<wariant>, np. "cases"; jego style są w pliku
+// strony), tytul (tekst albo lista linii w <span class="tech-hero__line">), opis (akapit
+// sub-hero__lead), opisPrzyTytule (true: opis stoi obok tytułu w sub-hero__copy, jak na materiałach;
+// domyślnie opis idzie do stopki), scena (dane dla Horyzont.astro: widok, slonce, pokrywa, linie).
+// Scena jest inna na każdej stronie (inny widok i położenie słońca) i idzie w parze z wariantem:
+// kopiuj scenę i wariant z tej samej strony, razem z regułami z jej pliku CSS.
+// Slot domyślny: dalsza treść stopki po opisie (np. lista linków). Stopka powstaje tylko,
+// gdy jest w niej opis albo treść slotu.
+// Użyty na: branże, materiały do pobrania, realizacje, społeczność, technologia.
+// Wygląd: public/css/04-bloki.css, ale .sub-hero__stage jest w pliku każdej strony z tym blokiem
+// (przeniesienie zmieniłoby odstęp na telefonie) - nowa strona musi ją skopiować. Reguła
+// .sub-hero--<wariant> musi stać w pliku strony nad .sub-hero__stage (jak w branze.css).
+// Skrypt strony: jeden ze skryptów podstron, nie strona-glowna.js (inaczej nagłówek czeka ukryty 2,5 s).
+import Horyzont from "./Horyzont.astro";
+
+interface Props {
+  wariant?: string;
+  tytul: string | string[];
+  opis?: string;
+  opisPrzyTytule?: boolean;
+  scena: { widok: string; slonce: { cx: string; cy: string; r: string }; pokrywa: string; linie: string[] };
+}
+const { wariant, tytul, opis, opisPrzyTytule = false, scena } = Astro.props;
+const linieTytulu = Array.isArray(tytul) ? tytul : null;
+const maStopke = (opis && !opisPrzyTytule) || Astro.slots.has("default");
+---
+
+<section data-etch-element="section" class={wariant ? `sub-hero sub-hero--${wariant}` : "sub-hero"}>
+  <div data-etch-element="container" class="sub-hero__inner">
+    <div class="sub-hero__stage">
+      {opisPrzyTytule ? (
+        <div class="sub-hero__copy">
+          <h1 class="sub-hero__title">
+            {linieTytulu ? linieTytulu.map((linia) => <span class="tech-hero__line">{linia}</span>) : tytul}
+          </h1>
+          {opis && <p class="sub-hero__lead">{opis}</p>}
+        </div>
+      ) : (
+        <h1 class="sub-hero__title">
+          {linieTytulu ? linieTytulu.map((linia) => <span class="tech-hero__line">{linia}</span>) : tytul}
+        </h1>
+      )}
+      <div aria-hidden="true" class="sub-hero__scene">
+        <Horyzont klasa="sub-hero__art" {...scena} />
+      </div>
+    </div>
+    {maStopke && (
+      <div class="sub-hero__foot">
+        {opis && !opisPrzyTytule && <p class="sub-hero__lead">{opis}</p>}
+        <slot />
+      </div>
+    )}
+  </div>
+</section>

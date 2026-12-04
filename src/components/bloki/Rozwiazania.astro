@@ -1,0 +1,23 @@
+---
+// Blok „tech-solutions”: sekcja z tytułem i pionową listą rozwiązań (ul.solutions).
+// Propsy: tytul (nagłówek sekcji).
+// Slot domyślny: kolejne <Rozwiazanie ... /> (każde to jeden wiersz listy).
+// Użyty na: technologia/skladowanie, technologia/transport.
+// Wygląd: public/css/04-bloki.css. Pojawianie się wierszy animuje skrypt podstron (/js/podstrony.js,
+// podstrony-wariant-b.js albo podstrony-o-nas.js; jeden z dwóch ostatnich jest potrzebny, gdy w wierszu jest film).
+interface Props {
+  tytul: string;
+}
+const { tytul } = Astro.props;
+---
+
+<section data-etch-element="section" class="tech-solutions">
+  <div data-etch-element="container" class="tech-solutions__inner">
+    <div class="section-head">
+      <h2 class="section-title tech-solutions__title">{tytul}</h2>
+    </div>
+    <ul class="solutions">
+      <slot />
+    </ul>
+  </div>
+</section>

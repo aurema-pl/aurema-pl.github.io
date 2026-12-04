@@ -1,5 +1,6 @@
 ---
 import Uklad from "../layouts/Uklad.astro";
+import WezwanieKoncowe from "../components/bloki/WezwanieKoncowe.astro";
 const strona = {
   tytul: "AUREMA – automatyzacja magazynowa",
   opis: "Automatyzacja magazynu zaczyna się od procesu. Analizujemy, projektujemy i wdrażamy.",
@@ -956,46 +957,11 @@ const strona = {
         </div>
       </div>
     </section>
-    <section data-etch-element="section" id="kontakt" class="final-cta">
-      <div data-etch-element="container" class="final-cta__inner">
-        <div class="final-cta__content">
-          <h2 class="final-cta__title">Sprawdźmy, czy to dobry ruch</h2>
-          <p class="final-cta__lead">
-            Odpowiemy uczciwie, także wtedy, gdy odpowiedź brzmi „to jeszcze nie ten moment”.
-          </p>
-          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
-            Umów rozmowę
-          </a>
-        </div>
-      </div>
-      <div aria-hidden="true" class="final-cta__scene">
-        <svg
-          viewBox="0 -254 1440 464"
-          aria-hidden="true"
-          focusable="false"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMax meet"
-          data-scene="final"
-          class="final-cta__art"
-        >
-          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
-          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
-          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
-          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
-          <polyline
-            points="0 120 760 120 1040 92 1320 120 1440 120"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-          <polyline
-            points="0 146 710 146 1040 113 1370 146 1440 146"
-            fill="none"
-            stroke="currentColor"
-          ></polyline>
-        </svg>
-      </div>
-    </section>
+    <WezwanieKoncowe
+      tytul="Sprawdźmy, czy to dobry ruch"
+      opis="Odpowiemy uczciwie, także wtedy, gdy odpowiedź brzmi „to jeszcze nie ten moment”."
+      id="kontakt"
+      glowna
+    />
   </main>
 </Uklad>
