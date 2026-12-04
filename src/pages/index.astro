@@ -9,12 +9,23 @@ const strona = {
   skrypty: ["/js/strona-glowna.js"],
   klasaBody: "home wp-singular page-template-default page page-id-12 wp-embed-responsive wp-theme-etch-theme",
 };
+
+// Logotypy w pasku pod przyciskami na górze strony. szer i wys to rozmiar pliku w pikselach.
+const firmy = [
+  { nazwa: "SkatePro", klasa: "skatepro", plik: "/media/2026/12/logo-skatepro.svg", szer: 147, wys: 64 },
+  { nazwa: "Sativa", klasa: "sativa", plik: "/media/2026/12/logo-sativa.png", szer: 629, wys: 240 },
+  { nazwa: "Sinful", klasa: "sinful", plik: "/media/2026/12/logo-sinful.svg", szer: 158, wys: 40 },
+  { nazwa: "Kamstrup", klasa: "kamstrup", plik: "/media/2026/12/logo-kamstrup.svg", szer: 544, wys: 123 },
+  { nazwa: "Bosch", klasa: "bosch", plik: "/media/2026/12/logo-bosch.svg", szer: 433, wys: 97 },
+  { nazwa: "Besko", klasa: "besko", plik: "/media/2026/12/logo-besko.png", szer: 786, wys: 200 },
+];
 ---
 
 <Uklad {...strona}>
   <main id="main">
     <section data-etch-element="section" id="start" class="hero">
       <div data-etch-element="container" class="hero__inner">
+        <p class="hero__tagline">Najpierw proces. Potem technologia.</p>
         <h1 class="hero__title">Automatyzacja magazynowa, która oddaje Ci czas</h1>
         <div aria-hidden="true" class="hero__horizon">
           <svg
@@ -64,23 +75,38 @@ const strona = {
           </svg>
         </div>
         <div class="hero__lower">
-          <p class="hero__tagline">
-            Najpierw proces.
-            <br />
-            Potem technologia.
+          <p class="hero__lead">
+            Projektujemy, dostarczamy i&nbsp;integrujemy automatykę magazynową. Pomagamy skrócić czas
+            kompletacji i&nbsp;transportu, lepiej wykorzystać przestrzeń oraz obsłużyć większy wolumen.
           </p>
-          <div class="hero__intro">
-            <p class="hero__lead">
-              Najpierw analizujemy Twój proces i przepływ materiału. Sprawdzamy, czy automatyzacja naprawdę
-              się opłaca. Dopiero potem projektujemy i wdrażamy właściwe rozwiązanie.
-            </p>
+          <div class="hero__bar">
             <div class="hero__actions">
               <a href="/kontakt/" class="btn--primary">
-                Porozmawiajmy
+                Porozmawiajmy o Twoim procesie
               </a>
               <a href="/realizacje/" class="btn--primary btn--ghost">
                 Sprawdź, jak zrobili to inni
               </a>
+            </div>
+            {/* Pasek logotypów przewija się sam. Lista jest wpisana dwa razy (druga kopia jest ukryta
+                 dla czytników ekranu), żeby ruch nie miał przerwy. Nową firmę dopisz w tablicy `firmy`
+                 na górze pliku, a plik logotypu wgraj do public/media/<rok>/<miesiąc>/. */}
+            <div role="group" aria-label="Firmy, które korzystają z tych rozwiązań" class="hero__logos">
+              {[false, true].map((kopia) => (
+                <ul aria-hidden={kopia ? "true" : undefined} class="hero__logos-track">
+                  {firmy.map((firma) => (
+                    <li class={`hero__logo hero__logo--${firma.klasa}`}>
+                      <img
+                        src={firma.plik}
+                        alt={kopia ? "" : firma.nazwa}
+                        width={firma.szer}
+                        height={firma.wys}
+                        decoding="async"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
         </div>

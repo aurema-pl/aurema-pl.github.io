@@ -130,7 +130,8 @@ for (const [adres, { plik, html }] of strony) {
   if (h1 !== 1 && !noindex) blad(plik, `strona ma ${h1} nagłówków <h1>, a powinna mieć jeden`);
   for (const [img] of bezKodu.matchAll(/<img\b[^>]*>/g)) {
     const src = img.match(/\ssrc="([^"]*)"/)?.[1] ?? "?";
-    if (!/\salt="/.test(img)) blad(plik, `zdjęcie ${src} nie ma atrybutu alt`);
+    // Sam „alt” bez wartości to to samo co alt="" (zdjęcie ozdobne), tak zapisuje go Astro.
+    if (!/\salt(?:=|\s|\/?>)/.test(img)) blad(plik, `zdjęcie ${src} nie ma atrybutu alt`);
     if (!/\swidth="/.test(img) || !/\sheight="/.test(img)) uwaga(plik, `zdjęcie ${src} bez width i height`);
   }
 
