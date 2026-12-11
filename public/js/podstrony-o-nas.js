@@ -349,20 +349,30 @@ for (const band of $$('.band')) {
   once(band, 0.4, (done) => startAll([a], done));
 }
 
-/* 8. Finał: słońce wschodzi spod pasów i zatrzymuje się pod przyciskiem (raz, na czas, nie scrollem);
-   nagłówek się pojawia, przycisk dopiero, gdy słońce stanie. Pasy stoją. */
-for (const finale of $$('.final-cta')) {
-  const art = $('.final-cta__art', finale);
-  const h = art && horizon(art);
-  if (!h) continue;
-  const head = $$('.final-cta__title, .final-cta__lead', finale);
-  const button = $('.final-cta__button', finale);
-  const anims = [
-    anim(h.sun, [{ transform: `translateY(${(0.45 * h.d).toFixed(1)}px)` }, { transform: 'none' }], { duration: 1400, easing: RISE_EASE }),
-    ...head.map((el) => anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600 })),
-    anim(button, [{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 1300 }),
-  ];
-  once(finale, 0.4, (done) => startAll(anims, done));
+/* 8. Finał — ten sam ruch sterowany przewijaniem co na stronie głównej. */
+{
+  const smooth = (t) => t * t * (3 - 2 * t);
+  for (const finale of $$('.final-cta')) {
+    const finaleArt = $('.final-cta__art', finale);
+    const h = finaleArt && horizon(finaleArt);
+    if (!h) continue;
+    h.layout();
+    const button = $('.final-cta__button', finale);
+    if (!reduce) {
+      finale.classList.add('is-animated');
+      tasks.push(() => {
+        /* Początek i koniec ruchu identyczne jak w działającym finale Home. */
+        const r = finaleArt.parentElement.getBoundingClientRect();
+        const startY = r.top + window.scrollY - vh();
+        const room = document.documentElement.scrollHeight - vh() - startY;
+        const p = clamp((vh() - r.top) / Math.max(1, Math.min(0.45 * vh(), room)));
+        h.sun.style.transform = `translateY(${(0.45 * h.d * (1 - smooth(p))).toFixed(1)}px)`;
+        const wave = Math.sin(p * Math.PI) * 6 * h.s;
+        h.lines.forEach((l, i) => { l.style.transform = `translateY(${((i % 2 ? 1 : -1) * wave).toFixed(2)}px)`; });
+        if (button) button.classList.toggle('is-visible', p >= 0.8);
+      });
+    }
+  }
 }
 
 /* 9. Kurtyna przed/po (Składowanie): sterowana tylko przez użytkownika. Uchwyt na środku, przeciąganie myszą/palcem,
@@ -516,7 +526,7 @@ for (const root of document.querySelectorAll('.carousel')) {
   };
   let opener = null;
   document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-film]');
+    const btn = e.target.closest('[data-film]') || e.target.closest('.case-tile__media, .story__media')?.querySelector('[data-film]');
     if (!btn) return;
     e.preventDefault();
     if (!dlg) build();

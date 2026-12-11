@@ -1,6 +1,5 @@
 ---
 import Uklad from "../layouts/Uklad.astro";
-import WezwanieKoncowe from "../components/bloki/WezwanieKoncowe.astro";
 const strona = {
   tytul: "O nas - AUREMA",
   opis: "Od kilkunastu lat wdrażamy automatykę magazynową. Partner technologiczny: Effimat.",
@@ -15,12 +14,13 @@ const strona = {
   <main id="main">
     <section data-etch-element="section" class="about-hero">
       <div data-etch-element="container" class="about-hero__inner">
-        <h1 class="about-hero__title">Ludzie, którzy to już robili</h1>
+        <h1 class="about-hero__title">Znamy automatykę od środka</h1>
         <div class="about-hero__aside">
           <span aria-hidden="true" class="about-hero__sun"></span>
           <p class="about-hero__lead">
-            Projektujemy i wdrażamy automatykę magazynową od kilkunastu lat. Technologia, którą przynosimy,
-            pracuje w europejskich magazynach w ponad 370 urządzeniach.
+            Łączymy doświadczenie w projektowaniu automatyki magazynowej, realizacji kontraktów i współpracy z
+            dostawcami oprogramowania. Pomagamy zaplanować rozwiązanie, dobrać urządzenia i przygotować ich
+            wdrożenie w Twoim magazynie.
           </p>
         </div>
       </div>
@@ -28,12 +28,12 @@ const strona = {
         <img
           fetchpriority="high"
           decoding="async"
-          sizes="(max-width: 1376px) 100vw, 1376px"
-          srcset="/media/2026/11/aurema-onas-zespol.webp 1376w, /media/2026/11/aurema-onas-zespol-300x167.webp 300w, /media/2026/11/aurema-onas-zespol-1024x572.webp 1024w, /media/2026/11/aurema-onas-zespol-150x150.webp 150w, /media/2026/11/aurema-onas-zespol-768x429.webp 768w"
-          src="/media/2026/11/aurema-onas-zespol.webp"
-          alt="Trzy osoby z zespołu w hali z automatycznymi magazynami"
-          width="1376"
-          height="768"
+          sizes="(max-width: 1519px) 100vw, 1519px"
+          srcset="/media/2026/12/Przyjazny-portret-zespolu-trzyosobowego.png 1519w, /media/2026/12/Przyjazny-portret-zespolu-trzyosobowego-300x204.png 300w, /media/2026/12/Przyjazny-portret-zespolu-trzyosobowego-1024x698.png 1024w, /media/2026/12/Przyjazny-portret-zespolu-trzyosobowego-150x150.png 150w, /media/2026/12/Przyjazny-portret-zespolu-trzyosobowego-768x523.png 768w"
+          src="/media/2026/12/Przyjazny-portret-zespolu-trzyosobowego.png"
+          alt=""
+          width="1519"
+          height="1035"
           loading="eager"
           class="stripes__image"
         />
@@ -44,19 +44,20 @@ const strona = {
         <div class="section-head about-partner__head">
           <h2 class="about-partner__title">Nasz partner technologiczny</h2>
           <p class="about-partner__lead">
-            Pracujemy z Effimat Storage Technology A/S z Odense w Danii. Nie jesteśmy producentem i nie
-            udajemy, że nim jesteśmy. Projektujemy proces i wdrażamy ich urządzenia w Polsce.
+            Współpracujemy z EFFIMAT — duńskim producentem automatycznych systemów magazynowych z siedzibą w
+            Odense. Dobieramy jego urządzenia do potrzeb magazynów w Polsce, przygotowujemy wdrożenia i
+            zapewniamy wsparcie po uruchomieniu.
           </p>
         </div>
         <div class="partner-photos">
           <figure class="partner-photos__big">
             <img
               decoding="async"
-              sizes="auto, (max-width: 1600px) 100vw, 1600px"
-              srcset="/media/2026/12/aurema-onas-odense-v2.webp 1600w, /media/2026/12/aurema-onas-odense-v2-300x225.webp 300w, /media/2026/12/aurema-onas-odense-v2-1024x768.webp 1024w, /media/2026/12/aurema-onas-odense-v2-150x150.webp 150w, /media/2026/12/aurema-onas-odense-v2-768x576.webp 768w, /media/2026/12/aurema-onas-odense-v2-1536x1152.webp 1536w"
-              src="/media/2026/12/aurema-onas-odense-v2.webp"
-              alt="Siedziba EFFIMAT w Odense, Dania"
-              width="1600"
+              sizes="auto, (max-width: 1200px) 100vw, 1200px"
+              srcset="/media/2026/12/aurema-onas-effimat-ludzie.webp 1200w, /media/2026/12/aurema-onas-effimat-ludzie-300x300.webp 300w, /media/2026/12/aurema-onas-effimat-ludzie-1024x1024.webp 1024w, /media/2026/12/aurema-onas-effimat-ludzie-150x150.webp 150w, /media/2026/12/aurema-onas-effimat-ludzie-768x768.webp 768w"
+              src="/media/2026/12/aurema-onas-effimat-ludzie.webp"
+              alt="Effimat 4 i E/Classic, obok dwie osoby dla skali"
+              width="1200"
               height="1200"
               loading="lazy"
               class="partner-photos__image"
@@ -80,11 +81,11 @@ const strona = {
             <figure class="partner-photos__small">
               <img
                 decoding="async"
-                sizes="auto, (max-width: 1200px) 100vw, 1200px"
-                srcset="/media/2026/12/aurema-onas-effimat-ludzie.webp 1200w, /media/2026/12/aurema-onas-effimat-ludzie-300x300.webp 300w, /media/2026/12/aurema-onas-effimat-ludzie-1024x1024.webp 1024w, /media/2026/12/aurema-onas-effimat-ludzie-150x150.webp 150w, /media/2026/12/aurema-onas-effimat-ludzie-768x768.webp 768w"
-                src="/media/2026/12/aurema-onas-effimat-ludzie.webp"
-                alt="Effimat 4 i E/Classic, obok dwie osoby dla skali"
-                width="1200"
+                sizes="auto, (max-width: 1600px) 100vw, 1600px"
+                srcset="/media/2026/12/aurema-onas-odense-v2.webp 1600w, /media/2026/12/aurema-onas-odense-v2-300x225.webp 300w, /media/2026/12/aurema-onas-odense-v2-1024x768.webp 1024w, /media/2026/12/aurema-onas-odense-v2-150x150.webp 150w, /media/2026/12/aurema-onas-odense-v2-768x576.webp 768w, /media/2026/12/aurema-onas-odense-v2-1536x1152.webp 1536w"
+                src="/media/2026/12/aurema-onas-odense-v2.webp"
+                alt="Siedziba EFFIMAT w Odense, Dania"
+                width="1600"
                 height="1200"
                 loading="lazy"
                 class="partner-photos__image"
@@ -94,12 +95,12 @@ const strona = {
         </div>
         <ul class="stats">
           <li class="stat">
-            <p class="stat__value">120+</p>
-            <p class="stat__text">automatycznych magazynów buforowych Effimat 4 w pracy na świecie</p>
+            <p class="stat__value">400+</p>
+            <p class="stat__text">rozwiązań EFFIMAT pracujących na świecie w pracy na świecie</p>
           </li>
           <li class="stat">
-            <p class="stat__value">250+</p>
-            <p class="stat__text">klasycznych wind magazynowych E/Classic</p>
+            <p class="stat__value">50+</p>
+            <p class="stat__text">krajów, w których reprezentowany jest producent E/Classic</p>
           </li>
           <li class="stat stat--accent">
             <p class="stat__value">
@@ -120,24 +121,24 @@ const strona = {
           <div class="who__body">
             <div class="who__cols">
               <div class="who__col who__col--maker">
-                <p class="who__label">Producent</p>
-                <p class="who__text">Producent odpowiada za konstrukcję, części i rozwój oprogramowania.</p>
+                <p class="who__label">Effimat</p>
+                <p class="who__text">
+                  Projektuje i produkuje urządzenia, rozwija ich sterowanie oraz zapewnia części zamienne i
+                  wsparcie techniczne producenta.
+                </p>
               </div>
               <div class="who__col who__col--us">
                 <p class="who__label">Aurema</p>
                 <p class="who__text">
-                  My odpowiadamy za to, czy w Twoim magazynie ma to sens, jak zaprojektować wokół tego proces
-                  i co się dzieje po montażu.
+                  Analizujemy potrzeby magazynu, dobieramy rozwiązanie i uzgadniamy zakres wdrożenia.
+                  Zajmujemy się montażem, szkoleniem operatorów i serwisem urządzeń.
                 </p>
               </div>
             </div>
-            <div class="who__note">
-              <p class="who__note-text">
-                Dlatego nie jesteśmy jedynym punktem podparcia. Za konstrukcją stoi producent z własnym
-                zapleczem serwisowym.
-              </p>
-              <a href="/realizacje/" class="text-link">
-                Zobacz wdrożenia
+            <div style="display: flex; justify-content: flex-end;">
+              <a href="/realizacje/" class="btn--primary">
+                {" "}
+                Zobacz wdrożenia{" "}
               </a>
             </div>
           </div>
@@ -146,13 +147,6 @@ const strona = {
     </section>
     <section data-etch-element="section" class="about-cases">
       <div data-etch-element="container" class="about-cases__inner">
-        <div class="section-head">
-          <h2 class="about-cases__title">Magazyny, w których to działa</h2>
-          <p class="about-cases__lead">
-            Wdrożenia Effimat w Europie, opisane liczbami ich klientów. Każdą z nich możesz sprawdzić
-            u źródła.
-          </p>
-        </div>
         <div
           role="region"
           aria-roledescription="karuzela"
@@ -164,127 +158,133 @@ const strona = {
               <figure class="stripes case-tile__media">
                 <img
                   decoding="async"
-                  sizes="auto, (max-width: 1376px) 100vw, 1376px"
-                  srcset="/media/2026/11/aurema-realizacja-besko.webp 1376w, /media/2026/11/aurema-realizacja-besko-300x167.webp 300w, /media/2026/11/aurema-realizacja-besko-1024x572.webp 1024w, /media/2026/11/aurema-realizacja-besko-150x150.webp 150w, /media/2026/11/aurema-realizacja-besko-768x429.webp 768w"
-                  src="/media/2026/11/aurema-realizacja-besko.webp"
-                  alt="Automatyczny magazyn części w centrum dystrybucji BESKO w Danii"
-                  width="1376"
-                  height="768"
+                  sizes="auto, (max-width: 2016px) 100vw, 2016px"
+                  srcset="/media/2026/12/E-Classic.jpg 2016w, /media/2026/12/E-Classic-300x169.jpg 300w, /media/2026/12/E-Classic-1024x576.jpg 1024w, /media/2026/12/E-Classic-150x150.jpg 150w, /media/2026/12/E-Classic-768x432.jpg 768w, /media/2026/12/E-Classic-1536x864.jpg 1536w"
+                  src="/media/2026/12/E-Classic.jpg"
+                  alt=""
+                  width="2016"
+                  height="1134"
                   loading="lazy"
                   class="stripes__image"
                 />
               </figure>
               <p class="case-tile__name">BESKO</p>
               <p class="case-tile__value">79% ↓</p>
-              <p class="case-tile__text">obniżenie kosztu kompletacji jednej linii zamówienia</p>
+              <p class="case-tile__text">niższy koszt kompletacji jednej pozycji zamówienia</p>
             </li>
             <li class="carousel__slide case-tile">
               <figure class="stripes case-tile__media">
                 <img
                   decoding="async"
-                  sizes="auto, (max-width: 1920px) 100vw, 1920px"
-                  srcset="/media/2026/12/aurema-klatka-sinful.webp 1920w, /media/2026/12/aurema-klatka-sinful-300x169.webp 300w, /media/2026/12/aurema-klatka-sinful-1024x576.webp 1024w, /media/2026/12/aurema-klatka-sinful-150x150.webp 150w, /media/2026/12/aurema-klatka-sinful-768x432.webp 768w, /media/2026/12/aurema-klatka-sinful-1536x864.webp 1536w"
-                  src="/media/2026/12/aurema-klatka-sinful.webp"
-                  alt="Ibrahim Kara, dyrektor logistyki Sinful, przy magazynie Effimat"
-                  width="1920"
-                  height="1080"
+                  sizes="auto, (max-width: 1600px) 100vw, 1600px"
+                  srcset="/media/2026/12/sinful-realizacja-16x9-1.jpg 1600w, /media/2026/12/sinful-realizacja-16x9-1-300x169.jpg 300w, /media/2026/12/sinful-realizacja-16x9-1-1024x576.jpg 1024w, /media/2026/12/sinful-realizacja-16x9-1-150x150.jpg 150w, /media/2026/12/sinful-realizacja-16x9-1-768x432.jpg 768w, /media/2026/12/sinful-realizacja-16x9-1-1536x864.jpg 1536w"
+                  src="/media/2026/12/sinful-realizacja-16x9-1.jpg"
+                  alt=""
+                  width="1600"
+                  height="900"
                   loading="lazy"
                   class="stripes__image"
                 />
+                <button
+                  type="button"
+                  data-film="/media/2026/12/Sinful_PL.mp4"
+                  aria-label="Obejrzyj film: Sinful"
+                  class="film-btn"
+                >
+                  <span aria-hidden="true" class="film-btn__icon"></span>Obejrzyj film
+                </button>
               </figure>
               <p class="case-tile__name">Sinful</p>
               <p class="case-tile__value">2500 m² → 100 m²</p>
-              <p class="case-tile__text">zmniejszenie strefy pickingu</p>
+              <p class="case-tile__text">powierzchnia strefy kompletacji</p>
+            </li>
+            <li class="carousel__slide case-tile">
+              <figure class="stripes case-tile__media">
+                <img
+                  decoding="async"
+                  sizes="auto, (max-width: 1672px) 100vw, 1672px"
+                  srcset="/media/2026/12/Magazyn-SkatePro-z-systemem-Effimat.png 1672w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-300x169.png 300w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-1024x576.png 1024w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-150x150.png 150w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-768x432.png 768w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-1536x864.png 1536w"
+                  src="/media/2026/12/Magazyn-SkatePro-z-systemem-Effimat.png"
+                  alt=""
+                  width="1672"
+                  height="941"
+                  loading="lazy"
+                  class="stripes__image"
+                />
+                <button
+                  type="button"
+                  data-film="/media/2026/12/SkatePro_PL.mp4"
+                  aria-label="Obejrzyj film: SkatePro"
+                  class="film-btn"
+                >
+                  <span aria-hidden="true" class="film-btn__icon"></span>Obejrzyj film
+                </button>
+              </figure>
+              <p class="case-tile__name">SkatePro</p>
+              <p class="case-tile__value">3×</p>
+              <p class="case-tile__text">szybsza kompletacja</p>
+            </li>
+            <li class="carousel__slide case-tile">
+              <figure class="stripes case-tile__media">
+                <img
+                  decoding="async"
+                  sizes="auto, (max-width: 1600px) 100vw, 1600px"
+                  srcset="/media/2026/12/kvik-realizacja-16x9-1.jpg 1600w, /media/2026/12/kvik-realizacja-16x9-1-300x169.jpg 300w, /media/2026/12/kvik-realizacja-16x9-1-1024x576.jpg 1024w, /media/2026/12/kvik-realizacja-16x9-1-150x150.jpg 150w, /media/2026/12/kvik-realizacja-16x9-1-768x432.jpg 768w, /media/2026/12/kvik-realizacja-16x9-1-1536x864.jpg 1536w"
+                  src="/media/2026/12/kvik-realizacja-16x9-1.jpg"
+                  alt=""
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  class="stripes__image"
+                />
+                <button
+                  type="button"
+                  data-film="/media/2026/12/Kvik_PL.mp4"
+                  aria-label="Obejrzyj film: Kvik"
+                  class="film-btn"
+                >
+                  <span aria-hidden="true" class="film-btn__icon"></span>Obejrzyj film
+                </button>
+              </figure>
+              <p class="case-tile__name">Kvik</p>
+              <p class="case-tile__value">3×</p>
+              <p class="case-tile__text">szybsza kompletacja</p>
             </li>
             <li class="carousel__slide case-tile">
               <figure class="stripes case-tile__media">
                 <img
                   decoding="async"
                   sizes="auto, (max-width: 1920px) 100vw, 1920px"
-                  srcset="/media/2026/12/aurema-klatka-skatepro.webp 1920w, /media/2026/12/aurema-klatka-skatepro-300x169.webp 300w, /media/2026/12/aurema-klatka-skatepro-1024x576.webp 1024w, /media/2026/12/aurema-klatka-skatepro-150x150.webp 150w, /media/2026/12/aurema-klatka-skatepro-768x432.webp 768w, /media/2026/12/aurema-klatka-skatepro-1536x864.webp 1536w"
-                  src="/media/2026/12/aurema-klatka-skatepro.webp"
-                  alt="Carsten, CEO SkatePro, przy magazynach Effimat"
+                  srcset="/media/2026/11/cykelpartner-scaled.jpg 1920w, /media/2026/11/cykelpartner-225x300.jpg 225w, /media/2026/11/cykelpartner-768x1024.jpg 768w, /media/2026/11/cykelpartner-150x150.jpg 150w, /media/2026/11/cykelpartner-768x1024.jpg 768w, /media/2026/11/cykelpartner-1152x1536.jpg 1152w, /media/2026/11/cykelpartner-1536x2048.jpg 1536w"
+                  src="/media/2026/11/cykelpartner-scaled.jpg"
+                  alt=""
                   width="1920"
-                  height="1080"
-                  loading="lazy"
-                  class="stripes__image"
-                />
-              </figure>
-              <p class="case-tile__name">SkatePro</p>
-              <p class="case-tile__value">3×</p>
-              <p class="case-tile__text">szybszy picking</p>
-            </li>
-            <li class="carousel__slide case-tile">
-              <figure class="stripes case-tile__media">
-                <img
-                  decoding="async"
-                  sizes="auto, (max-width: 2560px) 100vw, 2560px"
-                  srcset="/media/2026/12/aurema-klatka-kvik.webp 2560w, /media/2026/12/aurema-klatka-kvik-300x169.webp 300w, /media/2026/12/aurema-klatka-kvik-1024x576.webp 1024w, /media/2026/12/aurema-klatka-kvik-150x150.webp 150w, /media/2026/12/aurema-klatka-kvik-768x432.webp 768w, /media/2026/12/aurema-klatka-kvik-1536x864.webp 1536w, /media/2026/12/aurema-klatka-kvik-2048x1152.webp 2048w"
-                  src="/media/2026/12/aurema-klatka-kvik.webp"
-                  alt="Mathias z Kvik przy magazynie Effimat"
-                  width="2560"
-                  height="1440"
-                  loading="lazy"
-                  class="stripes__image"
-                />
-              </figure>
-              <p class="case-tile__name">Kvik</p>
-              <p class="case-tile__value">3×</p>
-              <p class="case-tile__text">szybszy picking</p>
-            </li>
-            <li class="carousel__slide case-tile">
-              <figure class="stripes case-tile__media">
-                <img
-                  decoding="async"
-                  sizes="auto, (max-width: 896px) 100vw, 896px"
-                  srcset="/media/2026/11/aurema-realizacja-cykelpartner.webp 896w, /media/2026/11/aurema-realizacja-cykelpartner-224x300.webp 224w, /media/2026/11/aurema-realizacja-cykelpartner-765x1024.webp 765w, /media/2026/11/aurema-realizacja-cykelpartner-150x150.webp 150w, /media/2026/11/aurema-realizacja-cykelpartner-768x1029.webp 768w"
-                  src="/media/2026/11/aurema-realizacja-cykelpartner.webp"
-                  alt="Automatyczne magazyny pionowe w centrum e-commerce Cykelpartner"
-                  width="896"
-                  height="1200"
+                  height="2560"
                   loading="lazy"
                   class="stripes__image"
                 />
               </figure>
               <p class="case-tile__name">Cykelpartner</p>
               <p class="case-tile__value">3 lata</p>
-              <p class="case-tile__text">zakładany zwrot, nie potwierdzony po wdrożeniu</p>
+              <p class="case-tile__text">zakładany okres zwrotu z inwestycji</p>
             </li>
             <li class="carousel__slide case-tile">
               <figure class="stripes case-tile__media">
                 <img
                   decoding="async"
-                  sizes="auto, (max-width: 1920px) 100vw, 1920px"
-                  srcset="/media/2026/12/aurema-klatka-godstrup.webp 1920w, /media/2026/12/aurema-klatka-godstrup-300x169.webp 300w, /media/2026/12/aurema-klatka-godstrup-1024x576.webp 1024w, /media/2026/12/aurema-klatka-godstrup-150x150.webp 150w, /media/2026/12/aurema-klatka-godstrup-768x432.webp 768w, /media/2026/12/aurema-klatka-godstrup-1536x864.webp 1536w"
-                  src="/media/2026/12/aurema-klatka-godstrup.webp"
-                  alt="Claus Dam, technik szpitala w Gødstrup, przy urządzeniu Effimat"
-                  width="1920"
-                  height="1080"
-                  loading="lazy"
-                  class="stripes__image"
-                />
-              </figure>
-              <p class="case-tile__name">Szpital Gødstrup</p>
-              <p class="case-tile__value">4</p>
-              <p class="case-tile__text">wieże E/Porter przy oddziałach</p>
-            </li>
-            <li class="carousel__slide case-tile">
-              <figure class="stripes case-tile__media">
-                <img
-                  decoding="async"
-                  sizes="auto, (max-width: 1376px) 100vw, 1376px"
-                  srcset="/media/2026/11/aurema-realizacja-ofite.webp 1376w, /media/2026/11/aurema-realizacja-ofite-300x167.webp 300w, /media/2026/11/aurema-realizacja-ofite-1024x572.webp 1024w, /media/2026/11/aurema-realizacja-ofite-150x150.webp 150w, /media/2026/11/aurema-realizacja-ofite-768x429.webp 768w"
-                  src="/media/2026/11/aurema-realizacja-ofite.webp"
-                  alt="Operator przy automatycznym magazynie w zakładzie produkcyjnym OFITE"
-                  width="1376"
-                  height="768"
+                  sizes="auto, (max-width: 1463px) 100vw, 1463px"
+                  srcset="/media/2026/11/ROD560-OFITE_Effimat-scaled-1.jpg 1463w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-214x300.jpg 214w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-732x1024.jpg 732w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-150x150.jpg 150w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-768x1075.jpg 768w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-1097x1536.jpg 1097w"
+                  src="/media/2026/11/ROD560-OFITE_Effimat-scaled-1.jpg"
+                  alt=""
+                  width="1463"
+                  height="2048"
                   loading="lazy"
                   class="stripes__image"
                 />
               </figure>
               <p class="case-tile__name">OFITE</p>
               <p class="case-tile__value">3 000+</p>
-              <p class="case-tile__text">numerów części w systemie</p>
+              <p class="case-tile__text">indeksów części obsługiwanych przez system</p>
             </li>
           </ul>
           <div class="carousel__controls">
@@ -300,16 +300,16 @@ const strona = {
                 class="carousel__btn carousel__btn--next"
               ></button>
             </div>
-            <div aria-hidden="true" class="carousel__progress">
-              <span class="carousel__bar"></span>
-            </div>
-            <p aria-live="polite" class="carousel__count">
-              przesuwane też palcem
-            </p>
             <a href="/realizacje/" class="text-link">
               Wszystkie realizacje
             </a>
           </div>
+        </div>
+        <div class="section-head">
+          <h2 class="about-cases__title">Magazyny, w których to działa</h2>
+          <p class="about-cases__lead">
+            Wdrożenia Effimat, opisane liczbami ich klientów. Każdą z nich możesz sprawdzić u źródła.
+          </p>
         </div>
       </div>
     </section>
@@ -320,7 +320,19 @@ const strona = {
         </h2>
         <ul class="people">
           <li class="person">
-            <div aria-hidden="true" class="placeholder person__ph"></div>
+            <div class="person__photo-frame">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 380px) 100vw, 380px"
+                srcset="/media/2026/12/MM_DP.jpg 380w, /media/2026/12/MM_DP-238x300.jpg 238w, /media/2026/12/MM_DP-150x150.jpg 150w"
+                src="/media/2026/12/MM_DP.jpg"
+                width="380"
+                height="480"
+                class="person__photo"
+                loading="lazy"
+                alt="Marcin Maj"
+              />
+            </div>
             <div class="person__body">
               <div class="person__head">
                 <p class="person__role">Projektowanie i technika</p>
@@ -328,46 +340,82 @@ const strona = {
               </div>
               <p class="person__bio">
                 <span class="person__lead">
-                  Odpowiada za to, czy proponowany układ w ogóle zadziała w Twojej hali.
+                  {" "}
+                  Odpowiada za techniczną stronę projektu: dobór urządzeń, układ instalacji i przygotowanie
+                  wdrożenia.{" "}
                 </span>{" "}
-                Projektował automatyczne regały wysokiego składowania i układnicę magazynową, prowadził zespół
-                inżynierów od koncepcji do wdrożenia produkcyjnego.
+                Ma ponad 12 lat doświadczenia w mechanice i automatyce. Projektował systemy składowania i
+                transportu oraz prowadził zespół inżynierów od koncepcji do wdrożenia produkcyjnego.
               </p>
             </div>
           </li>
           <li class="person">
-            <div aria-hidden="true" class="placeholder person__ph"></div>
+            <img
+              decoding="async"
+              src="/media/2026/12/EK_01-scaled.jpg"
+              alt="Ewa Kowalska"
+              style="display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center top;"
+            />
             <div class="person__body">
               <div class="person__head">
-                <p class="person__role">Klienci i wdrożenia</p>
+                <p class="person__role">Klienci i współpraca handlowa</p>
                 <h3 class="person__name">Ewa Kowalska</h3>
               </div>
               <p class="person__bio">
                 <span class="person__lead">
-                  Odpowiada za to, co dzieje się między podpisaniem umowy a dniem, w którym proces działa.
+                  {" "}
+                  Odpowiada za współpracę z klientami, przygotowanie ofert i uzgodnienia handlowe.{" "}
                 </span>{" "}
-                Dwanaście lat w tej samej branży, po stronie realizacji kontraktów i obsługi klienta. Jej
-                teza: decyzja o zakupie automatyki rzadko zależy od parametrów, decyduje to, ile ryzyka
-                bierzesz na siebie.
+                Ma 14 lat doświadczenia w branży automatyki magazynowej, w realizacji kontraktów i obsłudze
+                klientów. Dba o jasny zakres dostawy, warunki współpracy i przepływ informacji podczas
+                projektu.
               </p>
             </div>
           </li>
           <li class="person">
-            <div aria-hidden="true" class="placeholder person__ph"></div>
+            <div class="person__photo-frame">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 380px) 100vw, 380px"
+                srcset="/media/2026/12/PT_DP.jpg 380w, /media/2026/12/PT_DP-238x300.jpg 238w, /media/2026/12/PT_DP-150x150.jpg 150w"
+                src="/media/2026/12/PT_DP.jpg"
+                width="380"
+                height="480"
+                class="person__photo person__photo--pawel"
+                loading="lazy"
+                alt="Paweł Traczyński"
+              />
+            </div>
             <div class="person__body">
               <div class="person__head">
-                <p class="person__role">Integracje i warstwa techniczna</p>
+                <p class="person__role">Integracje i oprogramowanie</p>
                 <h3 class="person__name">Paweł Traczyński</h3>
               </div>
               <p class="person__bio">
                 <span class="person__lead">
-                  Odpowiada za rozmowę z Twoim działem IT i za to, żeby maszyna dogadała się z Twoim WMS.
+                  {" "}
+                  Odpowiada za uzgodnienia techniczne dotyczące wymiany danych między urządzeniami a systemami
+                  klienta.{" "}
                 </span>{" "}
-                Recenzuje każdą liczbę, która pojawia się na tej stronie.
+                Współpracuje z działami IT, producentem urządzeń i dostawcami oprogramowania. Zajmuje się
+                aplikacjami do obsługi stanowisk kompletacyjnych oraz wspiera testy komunikacji i uruchomienie
+                rozwiązania.
               </p>
             </div>
           </li>
         </ul>
+      </div>
+    </section>
+    <section data-etch-element="section" class="about-mission">
+      <div data-etch-element="container" class="about-mission__inner">
+        <div class="about-mission__head">
+          <p class="about-mission__eyebrow">Po co jesteśmy</p>
+          <h2 class="about-mission__title">Odzyskujemy czas, porządkujemy prace magazynu</h2>
+          <p class="about-mission__lead">
+            Chcemy, żeby mniej czasu zajmowało szukanie, przenoszenie i oczekiwanie na towar. Dlatego łączymy
+            organizację pracy z automatyką dopasowaną do potrzeb firmy.
+          </p>
+        </div>
         <div class="team-photos">
           <figure class="team-photos__a">
             <video
@@ -402,86 +450,78 @@ const strona = {
     </section>
     <section data-etch-element="section" class="about-rules">
       <div data-etch-element="container" class="about-rules__inner">
-        <h2 class="about-rules__title">Trzy rzeczy, których się trzymamy</h2>
+        <h2 class="about-rules__title">Trzy zasady, których się trzymamy</h2>
         <ul class="rules">
           <li class="rules__row">
             <span aria-hidden="true" class="rules__dot"></span>
             <div class="rules__body">
               <h3 class="rules__name">Najpierw Twój proces, potem propozycja</h3>
               <p class="rules__text">
-                Dlatego nie ma u nas szybkiej wyceny online. To decyzja, nie zaniedbanie.
+                Sprawdzamy, jaki towar obsługujesz, jak przebiega praca i co warto poprawić. Na tej podstawie
+                dobieramy rozwiązanie i określamy zakres wdrożenia.
               </p>
             </div>
           </li>
           <li class="rules__row">
             <span aria-hidden="true" class="rules__dot"></span>
             <div class="rules__body">
-              <h3 class="rules__name">Uczymy Cię obsługi</h3>
-              <p class="rules__text">Celem jest Twoja samodzielność, nie abonament na naszą wiedzę.</p>
+              <h3 class="rules__name">Uczymy pracy z urządzeniami</h3>
+              <p class="rules__text">
+                Szkolimy operatorów z codziennej obsługi, wyjaśniamy funkcje urządzeń i ćwiczymy postępowanie
+                w typowych sytuacjach.
+              </p>
             </div>
           </li>
           <li class="rules__row">
             <span aria-hidden="true" class="rules__dot"></span>
             <div class="rules__body">
-              <h3 class="rules__name">Mówimy „nie”, kiedy trzeba</h3>
-              <p class="rules__text">Także wtedy, gdy oznacza to brak sprzedaży.</p>
+              <h3 class="rules__name">Dbamy o sens Twojej inwestycji</h3>
+              <p class="rules__text">
+                Sprawdzamy, czy automatyzacja odpowiada na potrzeby Twojego procesu i ma uzasadnienie
+                ekonomiczne.
+              </p>
             </div>
           </li>
         </ul>
       </div>
     </section>
-    <section data-etch-element="section" class="about-mission">
-      <div data-etch-element="container" class="about-mission__inner">
-        <div class="about-mission__head">
-          <p class="about-mission__eyebrow">Po co jesteśmy</p>
-          <h2 class="about-mission__title">Odzyskujemy czas, porządkujemy proces, stabilizujemy biznes.</h2>
-        </div>
-        <div aria-hidden="true" class="about-mission__scene">
-          <svg
-            viewBox="0 -170 1440 270"
-            aria-hidden="true"
-            focusable="false"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMax meet"
-            class="sun-lines about-mission__art"
-          >
-            <circle cx="270" cy="-64" r="100" class="sun-lines__sun"></circle>
-            <polygon
-              points="-3000 20 160 20 270 6 380 20 4440 20 4440 100 -3000 100"
-              class="sun-lines__cover"
-            ></polygon>
-            <polyline
-              points="-3000 20 160 20 270 6 380 20 4440 20"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 50 100 50 270 28 440 50 4440 50"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 80 40 80 270 50 500 80 4440 80"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-          </svg>
-        </div>
-        <div class="about-mission__grid">
-          <div aria-hidden="true" class="placeholder about-mission__ph"></div>
-          <div class="about-mission__text">
-            <p class="about-mission__lead">
-              Można inaczej. Magazyn, który przez dziesięć lat działał tak samo, da się poukładać od nowa.
-            </p>
-            <ul class="about-mission__points">
-              <li>Krótsza droga do towaru</li>
-              <li>Powtarzalna praca na zmianie</li>
-              <li>Mniejsza zależność od rotacji</li>
-            </ul>
-          </div>
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Sprawdźmy, czy to dobry ruch</h2>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Umów rozmowę
+          </a>
         </div>
       </div>
+      <div aria-hidden="true" class="final-cta__scene software-scene-wide">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
     </section>
-    <WezwanieKoncowe tytul="Sprawdźmy, czy to dobry ruch" />
   </main>
 </Uklad>

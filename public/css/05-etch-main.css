@@ -1,1 +1,88 @@
 /* Add your global styles here */
+
+/* Realizacje: przyciski filmu i liczby BESKO na telefonie/tablecie. */
+.stories .story .story__media:has([data-film]) {
+  cursor: pointer;
+}
+@media (width < 1100px) {
+  .stories .story .story__media > .film-btn {
+    inset-block-start: auto;
+    inset-block-end: clamp(0.75rem, 4vw, 1.5rem);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    transform: none;
+    display: inline-flex;
+    max-inline-size: calc(100% - 1.5rem);
+    min-block-size: 44px;
+    z-index: 3;
+  }
+  .stories #besko.story .story__nums {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+    margin-block-start: 0;
+    padding-block-start: var(--space-l);
+  }
+  .stories #besko.story .story__num {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+    min-block-size: 0;
+  }
+  .stories #besko.story .story__value {
+    flex: none;
+    margin: 0;
+    font-size: min(var(--h1), 11vw);
+    line-height: 1.08;
+  }
+  .stories #besko.story .story__label {
+    flex: none;
+    margin: 0;
+  }
+}
+
+
+/* O nas: odtwarzanie filmów z kart i stany przycisków karuzeli. */
+.about-cases .carousel .case-tile__media:has([data-film]) {
+  cursor: pointer;
+}
+.about-cases .carousel .case-tile__media > .case-tile__film {
+  inset: auto;
+  inset-block-end: 1.25rem;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  transform: none;
+  min-block-size: 44px;
+  max-inline-size: calc(100% - 1.5rem);
+  z-index: 2;
+}
+.about-cases .carousel .carousel__btn {
+  border-color: var(--primary);
+  opacity: 1;
+}
+.about-cases .carousel .carousel__btn:not(:disabled) {
+  background: var(--primary);
+}
+.about-cases .carousel .carousel__btn:not(:disabled)::before {
+  background: var(--white, #fff);
+}
+.about-cases .carousel .carousel__btn:disabled {
+  background: transparent;
+  border-color: var(--primary);
+  opacity: 1;
+}
+.about-cases .carousel .carousel__btn:disabled::before {
+  background: var(--primary);
+}
+.about-cases .carousel .carousel__btn:hover:not(:disabled) {
+  background: var(--primary-semi-dark, var(--primary));
+  border-color: var(--primary-semi-dark, var(--primary));
+}
+
+
+/* Home: ukryj geometrię roboczą pasów, zanim rozpocznie się animacja. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero .hero__art:not([data-hero-ready]) {
+    visibility: hidden;
+  }
+}

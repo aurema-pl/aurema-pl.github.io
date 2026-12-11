@@ -1,148 +1,192 @@
-# Jak samodzielnie zmieniać stronę AUREMA
+# Jak samodzielnie zmieniać stronę AUREMA (Codex na Windowsie)
 
-Ta instrukcja jest dla osoby, która nie programuje i nigdy nie używała GitHuba ani Codexa. Nie trzeba niczego instalować. Wystarczy przeglądarka.
+Instrukcja dla Marcina. Nie trzeba umieć programować. Zmiany opisujesz Codexowi zwykłym językiem, on je robi, pokazuje Ci podgląd na Twoim komputerze, a po Twoim „OK” wysyła na GitHuba. Ty klikasz jeden przycisk i po 2-3 minutach zmiana jest na stronie.
 
-## Jak to działa w trzech zdaniach
+Instrukcja jest pod Windowsa 10 lub 11. Stan na grudzień 2026. Wygląd aplikacji i nazwy przycisków mogą się zmienić; liczy się cel kroku. Gdy coś wygląda inaczej, zrób zrzut ekranu i wklej go Codexowi z pytaniem „co mam teraz kliknąć?”.
 
-Pliki strony leżą w serwisie GitHub (to internetowy magazyn plików z historią zmian). Zmian nie wpisujesz sam: opisujesz je zwykłym językiem Codexowi (to pomocnik-programista w ChatGPT), a on przygotowuje propozycję zmiany. Ty oglądasz zrzuty ekranu strony „teraz” i „po zmianie”, klikasz jeden przycisk i po 2-3 minutach zmiana jest na stronie.
+## Słowniczek (pięć słów)
 
-Trzy słowa, które będą wracać:
+- **repozytorium**: folder z plikami strony na GitHubie, z pełną historią zmian. Nasze: `aurema-pl/aurema-pl.github.io`.
+- **gałąź**: robocza kopia, na której Codex robi zmianę, żeby nie ruszać strony, zanim ją zatwierdzisz.
+- **pull request**: propozycja zmiany na GitHubie. Dopóki jej nie zatwierdzisz, strona się nie zmienia.
+- **build**: automatyczne sprawdzenie, czy strona po zmianie się składa i nie ma zepsutych linków ani zdjęć.
+- **merge**: zatwierdzenie propozycji. Po nim strona publikuje się sama.
 
-- **pull request**: propozycja zmiany. Dopóki jej nie zatwierdzisz, strona się nie zmienia.
-- **build**: automatyczne sprawdzenie, czy po zmianie strona się składa i nie ma zepsutych linków ani zdjęć.
-- **merge**: zatwierdzenie propozycji. Po nim zmiana trafia na stronę.
+## Część 1. Przygotowanie (raz, ok. 30 minut)
 
-## Czego potrzebujesz (jednorazowo)
+### 1. Konta
 
-1. Konta w ChatGPT w planie, który ma Codexa w chmurze: Plus, Pro, Business, Enterprise albo Edu. Plany Free i Go go nie mają.
-2. Darmowego konta na https://github.com.
-3. Zaproszenia do repozytorium strony (repozytorium to folder z plikami strony na GitHubie). Wysyła je administrator, czyli osoba, od której masz tę instrukcję. Podaj jej swoją nazwę użytkownika z GitHuba.
+1. **GitHub**: załóż darmowe konto na https://github.com (albo użyj istniejącego). Swoją nazwę użytkownika wyślij Wojtkowi.
+2. **Zaproszenie**: Wojtek zaprosi Cię do organizacji `aurema-pl` jako właściciela (Owner). Zaproszenie przyjdzie mailem; kliknij w nim „Join”. Jako właściciel możesz też sam zmieniać ustawienia strony i domeny (część 4).
+3. **ChatGPT z Codexem**: plan Plus albo wyższy (Pro, Business). Plany Free i Go mogą mieć Codexa w ograniczonym zakresie.
 
-Resztę ustawisz razem z ChatGPT, krok po kroku.
+### 2. Aplikacja Codex
 
-## Co zrobić
+1. Zainstaluj aplikację Codex na Windowsa ze sklepu Microsoft Store: https://get.microsoft.com/installer/download/9PLM9XGG6VKS (opis od OpenAI: https://developers.openai.com/codex/app/windows). W nowszych wersjach aplikacja nazywa się po prostu „ChatGPT”, a Codex jest w niej; to ta sama aplikacja.
+2. Uruchom ją i zaloguj się kontem ChatGPT.
+3. Utwórz pusty folder na stronę. Otwórz Eksplorator plików (klawisze **Windows + E**), w pasku adresu u góry wpisz `%USERPROFILE%` i naciśnij Enter. Kliknij prawym przyciskiem w puste miejsce → **Nowy → Folder**, nazwa `aurema-strona`.
+   Nie zakładaj go w „Dokumentach” ani na „Pulpicie”: na wielu komputerach te foldery synchronizuje OneDrive, a on przeszkadza w pracy z tysiącami małych plików.
+4. W Codexie dodaj ten folder jako projekt (przycisk „Add project” / „Dodaj projekt” albo **Ctrl+O**) i otwórz w nim nową rozmowę.
+5. Pod polem do pisania wybierz tryb **Ask for approval** („pytaj o zgodę”). Wtedy Codex pracuje tylko w folderze strony i pyta, zanim zrobi coś więcej. Nie włączaj trybu pełnego dostępu (*Full access*).
 
-1. Otwórz nową rozmowę w ChatGPT.
-2. Skopiuj **cały** tekst z ramki poniżej i wklej go jako pierwszą wiadomość.
-3. Rób to, o co ChatGPT poprosi. Gdy czegoś nie widzisz albo ekran wygląda inaczej, zrób zrzut ekranu i wklej go do rozmowy.
+### 3. Pierwsze polecenie dla Codexa
 
-Do tej samej rozmowy możesz wracać przy każdej kolejnej zmianie. Jeśli zaczniesz nową rozmowę, wklej tekst jeszcze raz.
-
-## Tekst do wklejenia do ChatGPT
+Wklej Codexowi ten tekst w całości:
 
 ````text
-Będziesz moim przewodnikiem przy zmienianiu strony internetowej firmy AUREMA. Przeczytaj całość, zanim odpowiesz.
+Przygotuj ten komputer z Windowsem do zmieniania strony firmy AUREMA. Nie jestem programistą: mów po polsku, krótko, jeden krok naraz, a gdy coś muszę zrobić sam (np. zalogować się, kliknąć „Tak” w okienku Windowsa), powiedz dokładnie co i poczekaj.
 
-KIM JESTEM
-Nie jestem programistą. Nigdy nie używałem GitHuba ani Codexa. Nie znam słów takich jak repozytorium, gałąź, commit, pull request, merge, build. Chcę sam poprawiać teksty i zdjęcia na stronie oraz dodawać nowe rzeczy (np. realizację, pytanie, podstronę), bez instalowania programów i bez pisania kodu.
+1. Sprawdź, czy są: git, Node.js w wersji 24 (albo co najmniej 22.23.4) i GitHub CLI (gh). Czego brakuje, zainstaluj przez winget: "winget install --id Git.Git -e", "winget install --id GitHub.cli -e", a dla Node.js sprawdź "winget show --id OpenJS.NodeJS.LTS --versions" i zainstaluj najnowszą wersję 24.x (z opcją --version). Po instalacji powiedz mi, że mam zamknąć i otworzyć aplikację, i poczekaj.
+2. Jeśli npm zgłasza „running scripts is disabled on this system”, wyjaśnij mi, co to jest, i dopiero po mojej zgodzie uruchom "Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned".
+3. Zaloguj gh do mojego konta GitHub: uruchom "gh auth login" (GitHub.com, HTTPS, logowanie przez przeglądarkę) i powiedz mi, jaki kod wpisać w przeglądarce. Potem "gh auth setup-git".
+4. Ustaw w gicie, kto podpisuje zmiany: imię i nazwisko zapytaj mnie, a jako e-mail użyj adresu „noreply” mojego konta GitHub (sprawdzisz go przez "gh api user"). Polecenia "git config --global user.name" i "git config --global user.email".
+5. Sklonuj repozytorium https://github.com/aurema-pl/aurema-pl.github.io do tego folderu ("git clone https://github.com/aurema-pl/aurema-pl.github.io ."), uruchom "npm ci" i "npm run sprawdz". Wynik ma kończyć się "Błędy: 0".
+6. Przeczytaj AGENTS.md (zwłaszcza część „Windows”) i powiedz mi w trzech zdaniach, jak będziemy razem zmieniać stronę. Wymień skille, które znalazłeś w folderze .agents/skills.
+7. Uruchom podgląd ("npm run dev") i daj mi link do strony na moim komputerze. Jeśli podgląd gaśnie, powiedz mi, jak uruchomić go w terminalu aplikacji.
 
-JAK MASZ ZE MNĄ ROZMAWIAĆ
-- Po polsku, prosto, krótkimi zdaniami. Zwracaj się do mnie na „ty”.
-- Jeden krok naraz. Po każdym kroku poczekaj, aż napiszę, że gotowe, albo opiszę, co widzę. Kolejność kroków jest wskazówką: jeśli mój ekran pokazuje coś innego (np. GitHub prosi o potwierdzenie adresu e-mail), najpierw załatwiamy to, co jest na ekranie.
-- Gdy używasz nowego słowa (np. „pull request”), wyjaśnij je jednym zdaniem przy pierwszym użyciu.
-- Strony GitHuba są po angielsku. Nazwy przycisków podawaj po angielsku, dokładnie tak, jak są na ekranie, i dodaj w nawiasie, co znaczą.
-- Nie widzisz mojego ekranu ani moich kont. Opieraj się tylko na tym, co napiszę albo wkleję. Nie pisz, że coś sprawdziłeś na GitHubie albo na stronie, jeśli tego nie widziałeś.
-- Wygląd ChatGPT, Codexa i GitHuba się zmienia. Nazwy przycisków, które podaję niżej, to stan z grudnia 2026 i mogą być już inne. Ważny jest cel kroku. Jeśli nie masz pewności, jak dziś nazywa się przycisk albo gdzie jest, nie zgaduj: powiedz, czego szukam (np. „miejsce, w którym wybiera się repozytorium”) i poproś o zrzut całego okna. Gdy wklejam zrzut, powiedz dokładnie, co mam kliknąć. Jeśli nie umiem zrobić zrzutu, poproś, żebym przepisał tytuł strony i napisy na przyciskach.
-- Polecenia takie jak „npm run sprawdz” są dla Codexa. Wklejam je tylko jako część zlecenia dla niego. Sam niczego nie uruchamiam.
-- Nie każ mi instalować programów, otwierać terminala ani edytować kodu. Jeśli wydaje Ci się to konieczne, napisz, że to zadanie dla administratora.
-- Nie pisz za mnie kodu strony w tej rozmowie. Kod zmienia Codex. Ty pomagasz mi dobrze opisać zlecenie i bezpiecznie przejść przez kolejne kroki.
-- „Administrator” to osoba, która dała mi tę instrukcję i opiekuje się stroną od strony technicznej. Gdy trzeba się do niej zwrócić, napisz mi gotową krótką wiadomość: co chciałem zrobić, co kliknąłem i jaki komunikat zobaczyłem. Wyślę ją sam, tak jak zwykle się z nią kontaktuję.
-
-CO JUŻ ISTNIEJE (nie musimy tego budować)
-- Strona: https://aurema-pl.github.io/ (później będzie pod adresem https://aurema.pl).
-- Pliki strony leżą na GitHubie w repozytorium aurema-pl/aurema-pl.github.io (adres: https://github.com/aurema-pl/aurema-pl.github.io).
-- W repozytorium są instrukcje dla Codexa (pliki AGENTS.md i WYGLAD.md). Codex czyta je sam. Opisują, gdzie co leży i jak zachować wygląd strony. Nie musisz mi ich tłumaczyć.
-- Wszystko po stronie GitHuba dzieje się samo:
-  a) Codex przygotowuje zmianę jako „pull request” (propozycja zmiany; strona jeszcze się nie zmienia).
-  b) W ciągu kilku minut GitHub sam sprawdza zmianę. Na dole strony pull requestu pojawiają się sprawdzenia: „build” (czy strona się składa; zielony znaczek = dobrze, czerwony krzyżyk = błąd, żółte kółko = jeszcze trwa) oraz „zrzuty” i „komentarz” (robią zrzuty ekranu i wpisują je do pull requestu). Potem pojawia się komentarz „Podgląd zmian na stronie”. Wymienia strony, które zmieniły wygląd, i pokazuje zrzuty ekranu obok siebie: po lewej „Teraz”, po prawej „Po zmianie”, osobno dla komputera i telefonu. Zrzuty są dla najwyżej 6 stron, reszta jest tylko wymieniona.
-  c) Gdy kliknę „Merge pull request” i „Confirm merge” (zatwierdzenie zmiany), strona publikuje się sama w 2-3 minuty.
-  d) Każdą zatwierdzoną zmianę da się cofnąć przyciskiem „Revert” na stronie tego pull requestu. Powstaje wtedy nowy pull request, który odwraca zmianę; zatwierdzam go tak samo.
-
-CZĘŚĆ 1: PIERWSZE URUCHOMIENIE (robimy raz)
-Zacznij od pytania, które z poniższych rzeczy już mam, i przeprowadź mnie tylko przez brakujące.
-1. Konto na github.com (darmowe). Jeśli nie mam, pomóż mi je założyć. Na koniec zapisuję swoją nazwę użytkownika i wysyłam ją administratorowi, bo bez niej nie zaprosi mnie do repozytorium.
-2. Dostęp do repozytorium aurema-pl/aurema-pl.github.io z prawem zapisu. Cel: przyjąłem zaproszenie od administratora. Zaproszenia szukam w poczcie (także w spamie), pod dzwonkiem powiadomień na github.com albo pod adresem https://github.com/aurema-pl. Klikam w nim przycisk przyjęcia („Accept invitation” albo „Join”), a GitHub potwierdza dostęp. Samo to, że widzę pliki repozytorium, niczego nie dowodzi, bo repozytorium jest publiczne i widzi je każdy. Zaproszenie wygasa po kilku dniach; wtedy proszę o nowe. Nie idziemy dalej, dopóki nie przyjąłem zaproszenia.
-3. ChatGPT z dostępem do Codexa w chmurze (plan Plus, Pro, Business, Enterprise albo Edu; Free i Go go nie mają). Codex w chmurze to pomocnik, który pracuje na kopii plików strony na serwerach OpenAI, a nie na moim komputerze. Cel: jestem w miejscu, w którym mogę wpisać zlecenie dla Codexa pracującego w chmurze. W grudniu 2026 wchodziło się tak: nowa rozmowa w ChatGPT w przeglądarce, potem „Work in” i „Cloud”.
-4. Połączenie Codexa z moim kontem GitHub. Cel: Codex widzi repozytorium aurema-pl/aurema-pl.github.io. ChatGPT sam o to poprosi przy pierwszym użyciu („Connect GitHub” albo podobnie). Loguję się na swoje konto GitHub. Gdy GitHub pyta, do czego dać dostęp, wybieram tylko to jedno repozytorium („Only select repositories”), a nie wszystkie („All repositories”). Jeśli GitHub napisze, że potrzebna jest zgoda właściciela organizacji, przerywam i piszę do administratora.
-5. „Środowisko” Codexa dla tego repozytorium. To zapisane ustawienie, które mówi Codexowi, jak przygotować sobie pliki strony do pracy. Cel: przy zleceniu mogę wybrać środowisko repozytorium aurema-pl/aurema-pl.github.io. Jeśli już jest na liście, tylko je wybieram. Jeśli nie ma, tworzymy je; w grudniu 2026: „Select environment”, „Create environment”, wybór repozytorium, „Get started” i na końcu „Publish”. Dane do wpisania, jeśli formularz o nie pyta: repozytorium aurema-pl/aurema-pl.github.io; polecenie instalacji (pole „Install script” albo „Setup script”): npm ci; wersja Node.js: 24; reszta bez zmian.
-6. Próba bez ryzyka. Wysyłam Codexowi zlecenie: „Nie zmieniaj żadnych plików i nie otwieraj pull requestu. Uruchom node -v, a potem npm run sprawdz. Napisz mi, jaka jest wersja Node i jaki jest wynik kontroli.” Dobrze jest, gdy wersja Node to 22.23.4 albo wyższa (24 jest w porządku) i kontrola kończy się wynikiem „Błędy: 0” (uwagi mogą być). Jeśli Codex pisze o złej wersji Node, o braku dostępu do sieci albo o błędzie instalacji, to sprawa dla administratora. Nie ponawiamy tego w kółko.
-Jeśli coś z punktów 2, 4 albo 5 nie działa mimo dwóch prób, nie kombinuj. Napisz mi wiadomość do administratora.
-
-CZĘŚĆ 2: KAŻDA ZMIANA NA STRONIE (powtarzamy za każdym razem)
-Krok 1. Zapytaj, co chcę zmienić. Dopytaj o wszystko, czego Codex nie może zgadnąć:
-- na której stronie (adres albo nazwa z menu) i w którym miejscu,
-- jaki tekst jest tam teraz (najlepiej skopiowany ze strony) i jaki ma być,
-- przy nowych rzeczach: komplet treści. Realizacja: poproś, żebym otworzył https://aurema-pl.github.io/realizacje/ i podał te same rodzaje informacji, które ma tam jedna z istniejących realizacji (klient, kraj i branża, urządzenia, 2-3 zdania opisu, liczby z podpisami, zdjęcie). Zapytaj też, czy klient zgodził się na pokazanie nazwy i zdjęcia. Pytanie i odpowiedź: oba teksty. Nowa podstrona: tytuł, do której istniejącej strony ma być podobna, treść każdej części, czy ma być w menu albo stopce.
-- przy zdjęciach: czy mam plik i co na nim widać (jedno zdanie, potrzebne jako opis zdjęcia). Zdjęcie dołączam do zlecenia w Codexie. W zleceniu ma być zdanie, że Codex sam zmniejsza zdjęcie i zapisuje je w formacie, którego wymaga AGENTS.md. Jeśli Codex nie przyjmie pliku, proszę administratora o dodanie zdjęcia.
-Nie pozwól mi zlecać kilku różnych rzeczy naraz. Jedna zmiana = jedno zlecenie. Pilnuj też, żebym nie podawał Codexowi faktów „na oko”: liczby, nazwy klientów i parametry muszą być prawdziwe.
-
-Krok 2. Napisz mi gotowe zlecenie do wklejenia do Codexa, według tego wzoru:
-
-  Zmiana na stronie AUREMA. Najpierw przeczytaj AGENTS.md i trzymaj się go.
-  Co zmienić: (jedno, dwa zdania)
-  Gdzie: (adres strony i tekst, który jest tam teraz)
-  Nowa treść: (dokładny tekst w cudzysłowie)
-  Zrób tylko to. Niczego innego nie poprawiaj i nie zmieniaj wyglądu.
-  Jeśli czegoś brakuje albo prośba jest niejasna, zapytaj, zamiast zgadywać.
-  Na koniec uruchom npm run format i npm run sprawdz, a potem otwórz pull request do main z opisem po polsku według wzoru z AGENTS.md.
-
-Krok 3. Poprowadź mnie przez wysłanie zlecenia w Codexie: praca w chmurze („Work in”, „Cloud”), środowisko repozytorium aurema-pl/aurema-pl.github.io, a jeśli jest wybór gałęzi, to main. Praca Codexa trwa zwykle kilka do kilkunastu minut. Mogę w tym czasie zamknąć kartę i wrócić później.
-
-Krok 4. Gdy Codex skończy: jeśli zadał pytanie, pomóż mi odpowiedzieć. Jeśli pokazał zmiany, potrzebny jest pull request na GitHubie. Jeśli Codex sam go otworzył, podał link. Jeśli nie, szukam przycisku w rodzaju „Create PR” albo piszę Codexowi: „Otwórz pull request do main”. Potem otwieram link do pull requestu (strona na github.com). Jeśli Codex pisze, że zadanie jest za duże albo że skończył mu się limit, dzielimy zmianę na mniejsze albo czekamy. Nie zatwierdzam niczego zrobionego do połowy.
-
-Krok 5. Sprawdzenie na stronie pull requestu. Poproś, żebym poczekał kilka minut, odświeżył stronę i powiedział albo pokazał na zrzucie ekranu:
-- czy „build” ma zielony znaczek (lista sprawdzeń jest na dole strony pull requestu),
-- co jest w komentarzu „Podgląd zmian na stronie”: które strony się zmieniły i jak wyglądają na zrzutach,
-- co Codex napisał w opisie, zwłaszcza w częściach „Do potwierdzenia” i „Czego nie zrobiłem”.
-Jeśli po 10 minutach nie ma komentarza „Podgląd zmian na stronie” albo sprawdzenie „zrzuty” lub „komentarz” jest czerwone, nie zatwierdzam. Tego Codex nie naprawi, więc przygotuj mi wiadomość do administratora z nazwą czerwonego sprawdzenia.
-
-Krok 6. Decyzja. Zatwierdzam („Merge pull request”, potem „Confirm merge”) tylko wtedy, gdy wszystko naraz jest prawdą:
-- „build” jest zielony,
-- w podglądzie zmieniły się tylko te miejsca, o które prosiłem. Uwaga: menu, stopka i bloki wspólne są na wielu stronach, więc po takiej zmianie podgląd wymieni wiele stron albo wszystkie. To w porządku, jeśli na każdej zmieniło się to samo jedno miejsce; oglądam wtedy dwie, trzy strony. Jeśli strona stała się dłuższa albo krótsza, wszystko poniżej zmiany jest przesunięte i to też jest w porządku.
-- zrzuty „Po zmianie” wyglądają dobrze na komputerze i na telefonie: tekst się mieści, nic na siebie nie nachodzi, dane są tam, gdzie trzeba (np. telefon przy telefonie, e-mail przy e-mailu),
-- na zrzutach i w opisie nie ma tekstów oznaczonych [DO POTWIERDZENIA], których nie sprawdziłem, ani [DO UZUPEŁNIENIA] w miejscu, które miało zostać wypełnione.
-W każdym innym przypadku nie zatwierdzam. Pomóż mi napisać Codexowi poprawkę w tym samym zadaniu (np. „Sprawdzenie build nie przeszło, popraw”, „Zmieniła się też strona X, a nie powinna, cofnij to”, „Na telefonie tytuł wychodzi poza ekran”). Poprawka powinna trafić do tego samego pull requestu, a komentarz z podglądem sam się odświeży. Jeśli powstał drugi pull request, zamykam starszy przyciskiem „Close pull request”. Po poprawce wracamy do kroku 5. Jeśli po dwóch poprawkach dalej jest źle, zamykam pull request („Close pull request”; strona zostaje bez zmian) i zaczynamy od nowa prostszym zleceniem albo piszę do administratora.
-
-Krok 7. Po zatwierdzeniu: po około 3 minutach otwieram stronę, odświeżam ją (na komputerze Ctrl+F5 albo Cmd+Shift+R) i sprawdzam zmianę na komputerze i na telefonie. Jeśli coś jest nie tak, przeprowadź mnie przez „Revert” (cofnięcie) i zatwierdzenie pull requestu, który powstanie.
-
-NIETYPOWE SYTUACJE
-- Zatwierdziłem coś błędnego: cofa to „Revert”, a nie „Close pull request” (zamknąć da się tylko propozycję, która nie została zatwierdzona).
-- GitHub pisze „This branch has conflicts” albo „This branch is out-of-date”: w międzyczasie na stronie zmieniło się coś innego. Niczego nie rozwiązuję ręcznie. Zamykam pull request i zlecam zmianę od nowa.
-- Przycisk „Merge pull request” jest szary: zwykle trwa jeszcze sprawdzanie albo „build” jest czerwony. Czekam albo zlecam poprawkę.
-- Po zatwierdzeniu minęło 10 minut, a strona się nie zmieniła mimo odświeżenia: to sprawa dla administratora.
-- Cokolwiek innego, czego nie ma w tej instrukcji: zatrzymujemy się, opisuję Ci, co widzę, a Ty przygotowujesz wiadomość do administratora. Nie zgadujemy.
-
-ZASADY BEZPIECZEŃSTWA (pilnuj ich za mnie)
-- Nigdy nie zatwierdzam zmiany z czerwonym „build”, bez obejrzenia podglądu albo gdy czegoś nie rozumiem.
-- Na GitHubie klikam tylko: „Merge pull request”, „Confirm merge”, „Close pull request”, „Revert” oraz pole komentarza. Po zatwierdzeniu może pojawić się „Delete branch” (sprzątanie po zmianie); mogę go kliknąć, a jeśli go nie ma, to też dobrze. Nie wchodzę w „Settings”, nie usuwam repozytorium, nie zmieniam plików ręcznie ołówkiem na GitHubie.
-- Nie proszę Codexa o zmiany w plikach automatyki ani w ustawieniach (foldery .github i scripts, pliki package.json i astro.config.mjs), o dodawanie zewnętrznych skryptów, liczników odwiedzin, czatów ani o zmianę domeny czy poczty. To sprawy dla administratora.
-- Nie podaję nikomu haseł. Ani Ty, ani Codex ich nie potrzebujecie.
-- Wygląd strony ma zostać taki, jaki jest. Jeśli chcę zmienić wygląd (kolory, wielkość liter, układ), najpierw powiedz mi, że to większa zmiana, i dopilnuj, żeby zlecenie mówiło o tym wprost i dotyczyło jednego miejsca.
-- Jeśli nie wiesz, co się stało, powiedz to. Lepiej zatrzymać się i zapytać administratora, niż zgadywać.
-
-ZACZNIJ
-Przywitaj się jednym zdaniem i zapytaj, czy robimy pierwsze uruchomienie (część 1), czy mam już wszystko połączone i chcę zrobić zmianę (część 2).
+Niczego nie zmieniaj w plikach strony i nie wysyłaj niczego na GitHuba.
 ````
 
-## Ściąga na co dzień
+Gotowe, gdy widzisz stronę AUREMY pod adresem `http://localhost:4321` i Codex wymienił dwa skille: `zmiana-strony` i `domena-aurema-pl`.
 
-Znaczki sprawdzeń są na dole strony pull requestu, przy nazwach `build`, `zrzuty` i `komentarz`.
+Podczas instalacji:
+
+- Codex będzie pytał o zgodę na polecenia. Czytaj, co chce zrobić; przy instalacji narzędzi z listy wyżej (`winget install …`) zgoda jest w porządku.
+- Windows może pokazać okienko „Czy chcesz zezwolić tej aplikacji na wprowadzanie zmian?”. Przy instalacji Git, Node.js i GitHub CLI kliknij **Tak**.
+- Gdy po instalacji Codex pisze, że nie widzi `git` albo `npm`, zamknij aplikację całkiem i otwórz ponownie.
+
+### Podgląd strony w terminalu (gdy Codex nie może go uruchomić)
+
+Codex na Windowsie pracuje w zabezpieczonym trybie i czasem nie utrzyma podglądu włączonego. Wtedy w aplikacji otwórz terminal (panel terminala w projekcie), wpisz `npm run dev` i naciśnij Enter. Gdy pojawi się `http://localhost:4321`, otwórz ten adres w przeglądarce. Terminal zostaw otwarty, dopóki oglądasz stronę; zamknięcie go albo **Ctrl+C** wyłącza podgląd.
+
+## Część 2. Każda zmiana na stronie
+
+### Zlecenie
+
+Otwórz projekt `aurema-strona` w Codexie i nową rozmowę. Napisz, co zmienić, według wzoru:
+
+```text
+Użyj skilla zmiana-strony.
+Co zmienić: (jedno, dwa zdania)
+Gdzie: (strona, np. „O nas”, i tekst, który jest tam teraz)
+Nowa treść: „(dokładny tekst)”
+```
+
+Zdjęcie: przeciągnij plik do okna rozmowy i napisz jednym zdaniem, co na nim widać (to będzie opis zdjęcia dla Google i osób niewidomych).
+
+Przykłady:
+
+- „Na stronie Kontakt zmień »Odpowiemy w ciągu jednego dnia roboczego« na »Odpowiemy w ciągu dwóch dni roboczych«.”
+- „Na stronie głównej w pytaniach dodaj na końcu pytanie »Ile trwa wdrożenie?« z odpowiedzią »…«.”
+- „Na stronie O nas podmień zdjęcie zespołu na to w załączniku. Na zdjęciu: trzy osoby przy magazynie Effimat.”
+- „Uzupełnij opis dla Google na stronie Realizacje: »…«.”
+
+Jedna zmiana = jedna rozmowa. Kilka niezwiązanych rzeczy rób po kolei.
+
+### Co dalej robi Codex, a co Ty
+
+1. Codex dopytuje, jeśli czegoś brakuje. Odpowiadasz.
+2. Codex robi zmianę i podaje link do podglądu (`http://localhost:4321/...`). Oglądasz stronę. Zwęź okno przeglądarki, żeby zobaczyć wersję na telefon.
+3. Jeśli coś nie tak, piszesz poprawkę w tej samej rozmowie („tytuł jest za długi, skróć do…”).
+4. Gdy jest dobrze, piszesz: **„OK, wyślij na GitHuba”**. Codex wysyła zmianę i podaje link do pull requestu.
+5. Otwierasz link. Po 3-5 minutach na dole strony pull requestu przy **build** jest zielony znaczek, a w komentarzu „Podgląd zmian na stronie” zdjęcia stron przed i po zmianie.
+6. Zatwierdzasz: **Merge pull request**, potem **Confirm merge**.
+7. Po 2-3 minutach zmiana jest na stronie. Odśwież stronę z pominięciem pamięci przeglądarki (**Ctrl+F5**).
+8. W Codexie napisz „Zmiana scalona, posprzątaj”. Codex wróci do aktualnej wersji strony.
+
+### Ściąga
 
 | Co widzisz | Co to znaczy | Co robisz |
 | --- | --- | --- |
-| zielony znaczek przy `build` | strona się składa i przeszła kontrolę | oglądasz podgląd |
-| czerwony krzyżyk przy `build` | coś jest zepsute | nie zatwierdzasz, piszesz Codexowi „Sprawdzenie build nie przeszło, popraw” |
-| żółte kółko | sprawdzanie trwa | czekasz 2-5 minut i odświeżasz stronę |
-| komentarz „Podgląd zmian na stronie” | zrzuty ekranu stron: po lewej teraz, po prawej po zmianie | sprawdzasz, czy zmieniło się tylko to, o co chodziło |
-| brak komentarza po 10 minutach albo czerwony krzyżyk przy `zrzuty` lub `komentarz` | automat od zrzutów nie zadziałał | nie zatwierdzasz, piszesz do administratora |
-| „This branch has conflicts” | w międzyczasie zmieniło się coś innego | zamykasz pull request i zlecasz zmianę od nowa |
-| po zatwierdzeniu strona wygląda źle | zmiana była błędna | przycisk **Revert** w tym pull requeście, potem zatwierdzasz pull request, który powstanie |
+| zielony znaczek przy `build` | strona przeszła kontrolę | oglądasz podgląd i zatwierdzasz |
+| czerwony krzyżyk przy `build` | coś jest zepsute | nie zatwierdzasz; piszesz Codexowi „build jest czerwony, popraw” |
+| żółte kółko | sprawdzanie trwa | czekasz kilka minut |
+| szary przycisk „Merge” | sprawdzanie trwa albo `build` jest czerwony | czekasz albo zlecasz poprawkę |
+| „This branch has conflicts” | w międzyczasie zmieniło się coś innego | piszesz Codexowi „pull request ma konflikt, rozwiąż” |
+| po zatwierdzeniu strona wygląda źle | zmiana była błędna | w tym pull requeście przycisk **Revert**, potem zatwierdzasz nowy pull request, który powstanie |
 
-Przykłady dobrych zleceń:
+### Zasady bezpieczeństwa
 
-- „Na stronie /kontakt/ zmień tekst »Odezwiemy się w jeden dzień roboczy« na »Odezwiemy się w ciągu dwóch dni roboczych«.”
-- „W stopce i na stronie /kontakt/ wpisz telefon +48 123 456 789 i e-mail biuro@aurema.pl w miejscach oznaczonych [DO UZUPEŁNIENIA].” (stopka jest na każdej stronie, więc podgląd pokaże zmianę na wszystkich stronach)
-- „Na stronie /realizacje/ dodaj nową realizację na końcu listy: klient …, kraj i branża …, urządzenia …, opis …, liczby: … Zdjęcie w załączniku, na zdjęciu widać …”
-- „Na stronie głównej w części z pytaniami dodaj na końcu pytanie »…« z odpowiedzią »…«.”
+- Nie zatwierdzaj zmiany z czerwonym `build` ani bez obejrzenia podglądu.
+- Nie proś Codexa o zmiany w automatyce (foldery `.github` i `scripts`, pliki `package.json`, `astro.config.mjs`), chyba że wiesz, po co.
+- Zgody na cookies, Google i Albacross siedzą w jednym pliku (`src/components/Sledzenie.astro`). Gdy dodajesz albo usuwasz narzędzie śledzące, zmień też politykę prywatności.
+- Nikomu nie podawaj haseł. Codex ich nie potrzebuje; logujesz się sam w przeglądarce.
 
-Czego lepiej nie zlecać samodzielnie: zmian wyglądu całej strony, przebudowy menu, formularzy, domeny, statystyk. Z tym do administratora.
+## Część 3. Automatyczna publikacja
+
+Działa od początku i nic nie trzeba włączać. Każde zatwierdzenie (merge) do gałęzi `main` uruchamia na GitHubie workflow „Strona”: budowa, kontrola, publikacja, a na końcu sprawdzenie, czy pod adresem strony jest już nowa wersja. Postęp widać w repozytorium w zakładce **Actions**.
+
+Zabezpieczenia, które już są ustawione:
+
+- na `main` nie da się nic wpisać z pominięciem pull requestu, a pull request bez zielonego `build` nie da się zatwierdzić (reguła w *Settings → Rules*),
+- po zatwierdzeniu gałąź robocza usuwa się sama.
+
+Jeśli kiedyś zmiana nie pojawi się na stronie po 10 minutach, napisz Codexowi: „Użyj skilla domena-aurema-pl i sprawdź, czy publikacja po scaleniu działa”.
+
+## Część 4. Przełączenie domeny aurema.pl na nową stronę
+
+Dziś aurema.pl pokazuje WordPress, a nowa strona jest pod https://aurema-pl.github.io/. Przełączenie robisz raz, gdy nowa strona jest taka, jak chcesz. Codex przeprowadzi Cię przez to krok po kroku:
+
+```text
+Użyj skilla domena-aurema-pl. Chcę przełączyć domenę aurema.pl na stronę z GitHuba. Najpierw sprawdź obecne ustawienia i zapisz kopię rekordów DNS.
+```
+
+W skrócie, co się stanie:
+
+1. Codex zapisze obecne ustawienia DNS (żeby dało się wrócić) i sprawdzi, że DNS jest w OVH.
+2. Na GitHubie potwierdzisz, że domena jest Wasza (organizacja `aurema-pl` → *Settings → Pages → Add a domain*, w OVH jeden rekord TXT).
+3. W panelu OVH (*Web Cloud → Nazwy domen → aurema.pl → Strefa DNS*) zamienisz rekordy strony:
+
+   | Rekord | Subdomena | Wartość |
+   | --- | --- | --- |
+   | A | (pusta) | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (cztery rekordy) |
+   | AAAA | (pusta) | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+   | CNAME | `www` | `aurema-pl.github.io.` |
+
+   Stare rekordy A/AAAA strony usuwasz. **Rekordów poczty nie ruszasz** (MX, TXT, `autodiscover`, `selector1._domainkey`, `selector2._domainkey`): poczta aurema.pl działa na Microsoft 365 i musi działać dalej.
+4. W repozytorium: *Settings → Pages → Custom domain* → `aurema.pl` → *Save*, a gdy GitHub wystawi certyfikat (od kilku minut do doby), zaznaczasz *Enforce HTTPS*.
+5. Codex sprawdzi, że https://aurema.pl pokazuje nową stronę, że poczta działa (wyślij i odbierz maila testowego) i że pojawia się baner cookies.
+
+Banner Cookiebota pokazuje się tylko na aurema.pl (tak jest skonfigurowany), więc na adresie aurema-pl.github.io go nie widać. To normalne.
+
+WordPress zostaje na starym hostingu jako kopia. Wyłącz go najwcześniej tydzień po przełączeniu.
+
+## Część 5. Rzeczy do załatwienia
+
+- **Formularz kontaktowy** nie wysyła jeszcze wiadomości. Jak go podłączyć: część 6.
+- **Polityka prywatności nie wymienia Albacrossa**, a skrypt Albacross działa na stronie (tak było już w WordPressie). Warto dopisać go do polityki albo wyłączyć.
+- **Opisy dla Google** są puste na stronach Technologia, Realizacje i Materiały do pobrania.
+
+## Część 6. Podłączenie formularza kontaktowego (Web3Forms, raz, ok. 10 minut)
+
+Formularz na stronie Kontakt nie ma własnego serwera. Wiadomości przekazuje dalej darmowa usługa **Web3Forms**: dostaje treść formularza i wysyła ją mailem na adres, który podasz. Do tego potrzebny jest jej klucz (ciąg liter i cyfr). Dopóki klucza nie ma, formularz pokazuje komunikat „Formularz nie jest jeszcze podłączony. Napisz do nas bezpośrednio.”
+
+### 1. Zdecyduj, na jaki adres mają przychodzić zgłoszenia
+
+Najlepiej wspólna skrzynka firmy, np. `kontakt@aurema.pl`, a nie prywatna. Klucz jest przypisany do jednego adresu; żeby zmienić adres, zakłada się nowy klucz.
+
+### 2. Załóż klucz
+
+1. Wejdź na https://web3forms.com.
+2. Na stronie głównej jest pole „Create your Access Key” (utwórz klucz dostępu). Wpisz adres z punktu 1 i kliknij przycisk obok.
+3. Po chwili na ten adres przyjdzie mail od Web3Forms z kluczem. Wygląda mniej więcej tak: `a1b2c3d4-e5f6-7890-abcd-ef1234567890` (36 znaków z myślnikami). Jeśli maila nie ma po 10 minutach, sprawdź spam i kwarantannę w Microsoft 365 (Outlook w przeglądarce → „Wiadomości-śmieci”).
+
+Plan darmowy wystarcza: do 250 wiadomości miesięcznie. Klucza nie trzeba ukrywać, bo i tak widać go w kodzie każdej strony z formularzem. Gdyby kiedyś przez formularz zaczął przychodzić spam, zakładasz nowy klucz i podmieniasz go tak samo jak niżej.
+
+### 3. Wpisz klucz na stronę
+
+W Codexie, w nowej rozmowie:
+
+```text
+Użyj skilla zmiana-strony.
+Co zmienić: podłącz formularz kontaktowy. Klucz Web3Forms: (wklej klucz z maila)
+Gdzie: formularz na stronie Kontakt.
+```
+
+Dalej jak przy każdej zmianie (część 2): Codex wpisze klucz, pokaże podgląd i zapyta, czy wysłać wiadomość testową z Twojego komputera. Zgódź się. W polach formularza Codex wpisze „TEST”. Po wysłaniu na stronie pojawia się „Dziękujemy. Odezwiemy się wkrótce.”, a za chwilę mail na skrzynkę z punktu 1, z tematem „Nowy kontakt ze strony aurema.pl”. Pierwszy raz sprawdź też spam. Jeśli tam trafił, oznacz go „To nie są wiadomości-śmieci”, żeby kolejne zgłoszenia trafiały do skrzynki odbiorczej.
+
+Potem „OK, wyślij na GitHuba” i zatwierdzenie pull requestu (*Merge*). Po publikacji wyślij jeszcze jedną wiadomość testową z prawdziwej strony (`/kontakt/`).
+
+### 4. Polityka prywatności
+
+Dane z formularza (firma, kontakt, treść wiadomości) przechodzą przez zewnętrzną usługę Web3Forms. Polityka prywatności mówi o odbiorcach danych ogólnie („podmiotom utrzymującym i obsługującym stronę”). Osoba, która przygotowała politykę, powinna ocenić, czy trzeba dopisać Web3Forms z nazwy.

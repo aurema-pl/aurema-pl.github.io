@@ -5,21 +5,20 @@ Strona firmy AUREMA. Statyczna, bez CMS, zbudowana w Astro i publikowana na GitH
 - Adres dziś: https://aurema-pl.github.io/ (docelowo https://aurema.pl, patrz „Domena”).
 - Cała treść jest w plikach tego repozytorium. Nie ma panelu ani bazy danych.
 
-## Jak zmienić coś na stronie (bez instalowania czegokolwiek)
+## Jak zmienić coś na stronie
 
-Zmiany robi Codex, czyli agent w ChatGPT podłączony do tego repozytorium. Opisujesz zwykłym językiem, co ma się zmienić, a on przygotowuje zmianę.
-
-Instrukcja krok po kroku dla osoby, która nigdy nie używała GitHuba ani Codexa, jest w pliku [JAK-ZMIENIAC-STRONE.md](JAK-ZMIENIAC-STRONE.md). W środku jest gotowy tekst do wklejenia do ChatGPT, który przeprowadzi Cię przez wszystko.
+Zmiany robi Codex (aplikacja na komputerze) według instrukcji w repozytorium: [AGENTS.md](AGENTS.md) i skille w `.agents/skills/` (`zmiana-strony`, `domena-aurema-pl`). Instrukcja krok po kroku dla Marcina, od instalacji po przełączenie domeny: [JAK-ZMIENIAC-STRONE.md](JAK-ZMIENIAC-STRONE.md).
 
 W skrócie każda zmiana wygląda tak:
 
-1. Opisujesz Codexowi, co zmienić.
-2. Codex otwiera na GitHubie „pull request”, czyli propozycję zmiany. Strona jeszcze się nie zmienia.
-3. Po kilku minutach w pull requeście pojawia się komentarz **„Podgląd zmian na stronie”** ze zdjęciami stron przed zmianą i po zmianie oraz zielony znaczek przy sprawdzeniu `build`.
-4. Jeśli wszystko wygląda dobrze, klikasz **Merge pull request**, potem **Confirm merge**.
-5. Po 2-3 minutach zmiana jest na stronie.
+1. Opisujesz Codexowi, co zmienić. Codex robi zmianę i pokazuje podgląd na Twoim komputerze (`npm run dev`).
+2. Po Twoim „OK” Codex otwiera na GitHubie pull request, czyli propozycję zmiany. Strona jeszcze się nie zmienia.
+3. Po kilku minutach w pull requeście jest komentarz **„Podgląd zmian na stronie”** (zrzuty przed i po) oraz zielony znaczek przy `build`.
+4. Klikasz **Merge pull request**, potem **Confirm merge**. Po 2-3 minutach zmiana jest na stronie.
 
-Cofnięcie zmiany: w scalonym pull requeście przycisk **Revert** tworzy nowy pull request, który ją odwraca. Scalasz go tak samo.
+Cofnięcie zmiany: w scalonym pull requeście przycisk **Revert** tworzy nowy pull request, który ją odwraca.
+
+Skąd się wzięła ta strona: 11.12.2026 przeniesiona 1:1 z WordPressa (Etch) aurema.pl, 12 stron, z tymi samymi skryptami zgód i analityki (Cookiebot, Google Tag Manager, Albacross; `src/components/Sledzenie.astro`).
 
 ## Co dzieje się automatycznie
 
@@ -33,7 +32,7 @@ Jeśli `build` jest czerwony, nie scalaj. Napisz Codexowi: „Sprawdzenie build 
 
 ## Dla osób technicznych
 
-Instrukcja dla agentów: [AGENTS.md](AGENTS.md). Zasady wyglądu i katalog bloków: [WYGLAD.md](WYGLAD.md), podgląd bloków na stronie `/wzornik/`.
+Instrukcja dla agentów: [AGENTS.md](AGENTS.md). Zasady wyglądu: [WYGLAD.md](WYGLAD.md).
 
 Podgląd na swoim komputerze (Node.js 24, patrz `.nvmrc`):
 

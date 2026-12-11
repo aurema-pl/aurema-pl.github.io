@@ -1,37 +1,70 @@
 ---
 import Uklad from "../layouts/Uklad.astro";
-import WezwanieKoncowe from "../components/bloki/WezwanieKoncowe.astro";
-import NaglowekPodstrony from "../components/bloki/NaglowekPodstrony.astro";
 const strona = {
   tytul: "Materiały do pobrania - AUREMA",
   opis: "",
   adres: "/materialy-do-pobrania/",
   css: "/css/strony/materialy-do-pobrania.css",
-  skrypty: ["/js/podstrony.js"],
+  skrypty: ["/js/podstrony-transport.js"],
   klasaBody: "archive post-type-archive post-type-archive-materialy wp-embed-responsive wp-theme-etch-theme",
 };
 ---
 
 <Uklad {...strona}>
   <main id="main">
-    <NaglowekPodstrony
-      wariant="files"
-      tytul="Materiały do pobrania"
-      opis="Katalog, przykładowe układy hali, karta danych i lista pytań do audytu. W jednym miejscu."
-      opisPrzyTytule
-      scena={{
-        widok: "0 -210 1440 350",
-        slonce: { cx: "1070", cy: "-30", r: "170" },
-        pokrywa: "-3000 10 980 10 1070 2 1160 10 4440 10 4440 142 -3000 142",
-        linie: [
-          "-3000 10 980 10 1070 2 1160 10 4440 10",
-          "-3000 34 930 34 1070 21 1210 34 4440 34",
-          "-3000 58 880 58 1070 40 1260 58 4440 58",
-          "-3000 82 830 82 1070 59 1310 82 4440 82",
-          "-3000 106 780 106 1070 78 1360 106 4440 106",
-        ],
-      }}
-    />
+    <section data-etch-element="section" class="sub-hero sub-hero--files">
+      <div data-etch-element="container" class="sub-hero__inner">
+        <div class="sub-hero__stage">
+          <div class="sub-hero__copy">
+            <h1 class="sub-hero__title">Materiały do pobrania</h1>
+            <p class="sub-hero__lead">
+              Broszury EFFIMAT 4 i E/Classic. Najważniejsze informacje o urządzeniach w plikach PDF.
+            </p>
+          </div>
+          <div aria-hidden="true" class="sub-hero__scene">
+            <svg
+              viewBox="0 -210 1440 350"
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMax meet"
+              class="horizon sub-hero__art"
+            >
+              <circle cx="1070" cy="-30" r="170" class="horizon__sun"></circle>
+              <polygon
+                points="-3000 10 980 10 1070 2 1160 10 4440 10 4440 142 -3000 142"
+                class="horizon__cover"
+              ></polygon>
+              <polyline
+                points="-3000 10 980 10 1070 2 1160 10 4440 10"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 34 930 34 1070 21 1210 34 4440 34"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 58 880 58 1070 40 1260 58 4440 58"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 82 830 82 1070 59 1310 82 4440 82"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+              <polyline
+                points="-3000 106 780 106 1070 78 1360 106 4440 106"
+                fill="none"
+                stroke="currentColor"
+              ></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
     <section data-etch-element="section" class="tech-files">
       <div data-etch-element="container" class="tech-files__inner">
         <div class="section-head">
@@ -67,57 +100,10 @@ const strona = {
               </span>
             </a>
           </li>
-          <li>
-            <a href="/kontakt/" class="file-row file-row--ask">
-              <span aria-hidden="true" class="file-row__dot"></span>
-              <span class="file-row__title">Katalog produktu</span>
-              <span class="file-row__desc">
-                [DO POTWIERDZENIA: czy mamy prawo publikować katalog producenta i czy istnieje wersja polska]
-              </span>
-              <span class="file-row__meta">
-                <span class="file-row__type">PDF</span>
-                <span class="file-row__cta">Poproś o plik</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/kontakt/" class="file-row file-row--ask">
-              <span aria-hidden="true" class="file-row__dot"></span>
-              <span class="file-row__title">Przykładowe układy hali</span>
-              <span class="file-row__desc">[DO POTWIERDZENIA: prawo do publikacji layoutów]</span>
-              <span class="file-row__meta">
-                <span class="file-row__type">PDF</span>
-                <span class="file-row__cta">Poproś o plik</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/kontakt/" class="file-row file-row--ask">
-              <span aria-hidden="true" class="file-row__dot"></span>
-              <span class="file-row__title">Karta danych technicznych</span>
-              <span class="file-row__desc">[DO PRZYGOTOWANIA, po uzupełnieniu tabel na /produkt]</span>
-              <span class="file-row__meta">
-                <span class="file-row__type">PDF</span>
-                <span class="file-row__cta">Poproś o plik</span>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/kontakt/" class="file-row file-row--ask">
-              <span aria-hidden="true" class="file-row__dot"></span>
-              <span class="file-row__title">Lista pytań do audytu</span>
-              <span class="file-row__desc">
-                Pytania i liczby, które warto zebrać przed rozmową o automatyzacji magazynu.
-              </span>
-              <span class="file-row__meta">
-                <span class="file-row__type">PDF</span>
-                <span class="file-row__cta">Poproś o plik</span>
-              </span>
-            </a>
-          </li>
         </ul>
         <p class="tech-files__note">
-          Jeśli czegoś tu brakuje, napisz i wyślemy. Także wtedy, gdy tego jeszcze nie opublikowaliśmy.
+          Potrzebujesz dodatkowych informacji? Skontaktuj się z nami — dobierzemy materiały do Twojego
+          zapytania.
         </p>
       </div>
     </section>
@@ -129,19 +115,49 @@ const strona = {
             <span aria-hidden="true" class="missing__dot"></span>
             <div class="missing__body">
               <h3 class="missing__name">Cennika</h3>
-              <p class="missing__text">Nie kotwiczymy ceny bez znajomości Twojego procesu.</p>
-            </div>
-          </li>
-          <li class="missing__row missing__row--todo">
-            <span aria-hidden="true" class="missing__dot"></span>
-            <div class="missing__body">
-              <h3 class="missing__name">[DO UZUPEŁNIENIA]</h3>
-              <p class="missing__text">[DO UZUPEŁNIENIA: drugi brak i jedno zdanie, dlaczego go tu nie ma]</p>
+              <p class="missing__text">Wyceniamy każdy projekt indywidualnie.</p>
             </div>
           </li>
         </ul>
       </div>
     </section>
-    <WezwanieKoncowe tytul="Przeczytałeś i chcesz porozmawiać?" />
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Przeczytałeś i chcesz porozmawiać?</h2>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Umów rozmowę
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
   </main>
 </Uklad>

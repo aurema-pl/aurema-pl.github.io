@@ -25,37 +25,72 @@ const horizon = (svg) => {
   const sun = svg.querySelector('circle');
   const cover = svg.querySelector('.waves__cover');
   const lines = [...svg.querySelectorAll('polyline')];
-  const st = { k: 1, W: 0, s: 1, x: 0, d: 0, lines, sun };
+  const st = { k: 1, W: 0, s: 1, verticalScale: 1, bandHeight: 0, x: 0, d: 0, lines, sun };
   const linePoints = (i) => {
     const [y0, rise0, hw0] = cfg.lines[i];
-    const y = y0 * st.s, rise = rise0 * st.s * st.k, hw = hw0 * st.s;
+    const y = y0 * st.verticalScale, rise = rise0 * st.verticalScale * st.k, hw = hw0 * st.s;
     return `0 ${y} ${Math.max(0, st.x - hw)} ${y} ${st.x} ${y - rise} ${Math.min(st.W, st.x + hw)} ${y} ${st.W} ${y}`;
   };
   st.shape = () => {
     lines.forEach((l, i) => l.setAttribute('points', linePoints(i)));
-    if (cover) cover.setAttribute('points', `${linePoints(0)} ${st.W} ${cfg.height * st.s + 2} 0 ${cfg.height * st.s + 2}`);
+    if (cover) cover.setAttribute('points', `${linePoints(0)} ${st.W} ${st.bandHeight + 2} 0 ${st.bandHeight + 2}`);
   };
   st.layout = () => {
-    const W = Math.min(svg.parentElement.clientWidth, document.documentElement.clientWidth);
+    const parent = svg.parentElement;
+    const W = Math.min(parent.clientWidth, document.documentElement.clientWidth);
     if (!W) return;
+
     st.W = W;
     st.s = clamp(W / 1440, 0.3, 1);
+    st.bandHeight = svg.dataset.scene === 'hero'
+      ? parent.getBoundingClientRect().height
+      : cfg.height * st.s;
+    st.verticalScale = st.bandHeight / cfg.height;
+    st.d = cfg.sun.d * st.s * (
+  svg.dataset.scene === 'hero' && desktop.matches ? 0.9 : 1
+);
     st.x = Math.max(0, (W - 1440) / 2) + cfg.peakX * Math.min(W, 1440) / 1440;
-    /* słońce (i szczyt fali) nad środkiem wskazanego elementu, np. zdjęcia w sekcji efektu */
+    let sunTop = cfg.sun.top * st.s;
+
     const anchor = cfg.anchor && desktop.matches && document.querySelector(cfg.anchor);
     if (anchor) {
-      const ar = anchor.getBoundingClientRect(), pr = svg.parentElement.getBoundingClientRect();
+      const ar = anchor.getBoundingClientRect();
+      const pr = parent.getBoundingClientRect();
       if (ar.width) st.x = ar.left + ar.width / 2 - pr.left;
     }
-    st.d = cfg.sun.d * st.s;
-    const top = cfg.room * st.s;
-    const H = top + cfg.height * st.s;
+
+    if (svg.dataset.scene === 'hero') {
+      const section = svg.closest('.hero');
+      const inner = section && section.querySelector('.hero__inner');
+      const title = section && section.querySelector('.hero__title');
+      const partner = section && section.querySelector('.hero__partner');
+      const pr = parent.getBoundingClientRect();
+      const partnerRect = partner && partner.getBoundingClientRect();
+
+      // Wspolna pionowa os srodka slonca i bloku partnera.
+      if (partnerRect && partnerRect.width > 0) {
+        st.x = partnerRect.left + partnerRect.width / 2 - pr.left;
+      } else if (inner && desktop.matches) {
+        st.x = inner.getBoundingClientRect().right - pr.left - st.d / 2;
+      }
+
+      // Na komputerze gorna krawedz slonca jest na poziomie hasla.
+      if (title && desktop.matches) {
+        const diameter = parseFloat(getComputedStyle(title).minBlockSize);
+        if (Number.isFinite(diameter) && diameter > 0) st.d = diameter;
+        sunTop = title.getBoundingClientRect().top - pr.top;
+      }
+    }
+
+    st.sunTop = sunTop;
+    const top = Math.max(cfg.room * st.s, -sunTop + 2);
+    const H = top + st.bandHeight;
     svg.setAttribute('viewBox', `0 ${-top} ${W} ${H}`);
     svg.setAttribute('preserveAspectRatio', 'none');
     svg.style.width = `${W}px`;
     svg.style.height = `${H}px`;
     sun.setAttribute('cx', st.x.toFixed(1));
-    sun.setAttribute('cy', (cfg.sun.top * st.s + st.d / 2).toFixed(1));
+    sun.setAttribute('cy', (sunTop + st.d / 2).toFixed(1));
     sun.setAttribute('r', (st.d / 2).toFixed(1));
     st.shape();
   };
@@ -85,21 +120,99 @@ const heroArt = hero && $('.hero__art', hero);
 if (heroArt) {
   const h = horizon(heroArt);
   h.layout();
+
   if (!reduce) {
-    const DELAY = 1300, RISE = 1600;
-    h.k = 0.6; h.shape();
-    drawLines(h.lines, 60);
-    const hidden = h.d + 24 * h.s;
-    h.sun.animate([{ transform: `translateY(${hidden.toFixed(1)}px)` }, { transform: 'translateY(0px)' }],
-      { duration: RISE, delay: DELAY, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
-    const t0 = performance.now();
-    const peak = (now) => {
-      const t = clamp((now - t0 - DELAY) / RISE);
-      h.k = 0.6 + 0.4 * smooth(t); h.shape();
-      if (t < 1) requestAnimationFrame(peak);
-    };
-    requestAnimationFrame(peak);
+    h.sun.style.visibility = 'hidden';
+
+    const pageReady = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise(resolve => {
+          window.addEventListener('load', resolve, { once: true });
+        });
+
+    // Czytaj fonts.ready po load: przy zimnym cache fonty mogą być zarejestrowane później.
+    const fontsReady = pageReady.then(() => document.fonts
+      ? document.fonts.ready
+      : Promise.resolve());
+
+    Promise.all([pageReady, fontsReady]).then(() => {
+      h.layout();
+      h.k = 0.6;
+      h.shape();
+      drawLines(h.lines, 60);
+
+const DELAY = 500;
+const RISE = 1000;
+      const start = performance.now() + DELAY;
+
+      h.sun.style.transform = 'none';
+
+      const render = now => {
+        const t = clamp((now - start) / RISE);
+        const hidden = Math.max(h.d, -h.sunTop) + 24 * h.s;
+        const finalY = h.sunTop + h.d / 2;
+        const y = finalY + hidden * (1 - smooth(t));
+
+        h.sun.setAttribute('cy', y.toFixed(2));
+
+        h.k = 0.6 + 0.4 * smooth(t);
+        h.shape();
+
+        if (t < 1) requestAnimationFrame(render);
+      };
+
+      render(performance.now());
+      h.sun.style.visibility = 'visible';
+      heroArt.setAttribute('data-hero-ready', '');
+    });
   }
+}
+
+/* HERO: przyciski wypelniaja szerokosc opisu; tekst dopasowuje sie do miejsca. */
+const heroActions = hero && $('.hero__actions', hero);
+if (heroActions) {
+  const buttons = [...heroActions.querySelectorAll(':scope > a, :scope > button')];
+
+  const buttonsFit = () => buttons.every(button => {
+    if (!button.getClientRects().length) return true;
+    const css = getComputedStyle(button);
+    const available = button.clientWidth - parseFloat(css.paddingLeft || 0) - parseFloat(css.paddingRight || 0);
+    const range = document.createRange();
+    range.selectNodeContents(button);
+    return range.getBoundingClientRect().width <= available + 0.5;
+  });
+
+  const fitHeroButtons = () => {
+    if (!buttons.length || heroActions.clientWidth < 1) return;
+
+    heroActions.classList.remove('is-stacked');
+    heroActions.style.fontSize = 'var(--text-m)';
+    const maxSize = parseFloat(getComputedStyle(heroActions).fontSize);
+    heroActions.style.fontSize = 'var(--text-xs)';
+    const resolvedMin = parseFloat(getComputedStyle(heroActions).fontSize);
+    const minSize = Math.min(maxSize, Number.isFinite(resolvedMin) ? resolvedMin : maxSize);
+    if (!Number.isFinite(maxSize) || maxSize <= 0) return;
+
+    let size = maxSize;
+    heroActions.style.fontSize = `${size}px`;
+    while (size > minSize && !buttonsFit()) {
+      size = Math.max(minSize, size - 0.5);
+      heroActions.style.fontSize = `${size}px`;
+    }
+
+    // Gdy nawet najmniejszy globalny rozmiar nie wystarcza, ukladamy przyciski pionowo.
+    if (!buttonsFit()) {
+      heroActions.classList.add('is-stacked');
+      size = maxSize;
+      heroActions.style.fontSize = `${size}px`;
+      while (size > minSize && !buttonsFit()) {
+        size = Math.max(minSize, size - 0.5);
+        heroActions.style.fontSize = `${size}px`;
+      }
+    }
+  };
+
+  layouts.unshift(fitHeroButtons);
 }
 
 /* 2. Problemy — duży akordeon: pierwszy otwarty, jeden naraz (bez przypinania i scrolla) */
