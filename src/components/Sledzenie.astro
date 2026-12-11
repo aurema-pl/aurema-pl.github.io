@@ -1,0 +1,78 @@
+---
+// Zgody na cookies i narzędzia pomiaru. Skopiowane 1:1 z WordPressa (11.12.2026).
+// Opisuje je strona /polityka-prywatnosci/. Kto zmienia narzędzie, zmienia też politykę.
+//
+// - Cookiebot: baner zgód. Działa tylko na domenie dopisanej w panelu Cookiebota (dziś aurema.pl),
+//   więc na aurema-pl.github.io banera nie widać.
+// - Google Tag Manager: przez niego idą Google Analytics 4 i Google Ads. Domyślnie wszystko „denied”,
+//   dopóki odwiedzający nie zgodzi się w banerze.
+// - Albacross: rozpoznawanie firm odwiedzających stronę (skrypt w public/js/albacross-loader.js).
+//
+// miejsce="glowa" wstawia się na samej górze <head>, miejsce="koniec" na końcu <body>.
+interface Props {
+  miejsce: "glowa" | "koniec";
+}
+const { miejsce } = Astro.props;
+
+const COOKIEBOT_ID = "d4270a3a-0cc8-483f-8e05-dbf35a59adc1";
+const GTM_ID = "GTM-TJLML2CB";
+const ALBACROSS_ID = "89550255";
+---
+
+{miejsce === "glowa" && (
+  <>
+    <script is:inline type="text/javascript" data-cookieconsent="ignore">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("consent", "default", {
+        ad_personalization: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "granted",
+        wait_for_update: 500,
+      });
+      gtag("set", "ads_data_redaction", true);
+    </script>
+    <script is:inline type="text/javascript" data-cookieconsent="ignore" define:vars={{ GTM_ID }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l !== "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", GTM_ID);
+    </script>
+    <script
+      is:inline
+      type="text/javascript"
+      id="Cookiebot"
+      src="https://consent.cookiebot.com/uc.js"
+      data-implementation="wp"
+      data-cbid={COOKIEBOT_ID}
+      data-blockingmode="auto"
+    />
+  </>
+)}
+{miejsce === "koniec" && (
+  <>
+    <script is:inline id="albacross-tracker-js-before" data-cfasync="false" define:vars={{ ALBACROSS_ID }}>
+      window._nQc = ALBACROSS_ID;
+      window._nQs = "WordPress-Plugin";
+      window._nQsv = "1.6.3";
+    </script>
+    <script
+      is:inline
+      id="albacross-tracker-js"
+      async
+      src={`/js/albacross-loader.js?client_id=${ALBACROSS_ID}&plugin_version=1.6.3`}
+    />
+  </>
+)}

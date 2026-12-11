@@ -1,17 +1,188 @@
-/* Stopka strony (dawniej na końcu każdego pliku w strony/). Ładuje się zaraz po stylu strony. */
-.site-footer { --section-padding-block: clamp(5rem, 8.34vw, 7.5rem) 3rem; background: var(--base-ultra-dark); color: var(--base-light); }
-.site-footer__inner { display: flex; flex-direction: column; gap: clamp(4rem, 6.67vw, 6rem); }
-.site-footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-xl); @media (width < 1100px) { & { flex-direction: column; gap: 4rem; } } }
+.site-footer { --section-padding-block: clamp(5rem, 8.34vw, 7.5rem) 3rem;
+
+  padding-block: clamp(5rem, 8.34vw, 7.5rem) 3rem;
+  background: var(--base-ultra-dark);
+  color: var(--base-light);
+
+  & .site-footer__inner {
+    gap: 24px;
+  }
+
+  & .site-footer__top {
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  /* Logo, hasło i przycisk */
+  & .site-footer__brand {
+    flex: 0 1 18rem;
+    gap: 1.75rem;
+  }
+
+  & .site-footer__logo-svg {
+    inline-size: 8.5rem;
+    block-size: auto;
+  }
+
+  & .site-footer__claim {
+    font-size: 1.75rem;
+    line-height: 1.2857;
+  }
+
+  & .site-footer__cta {
+    font-size: 1.125rem;
+    line-height: 1.556;
+    gap: 8px;
+  }
+
+  /* Kolumny po prawej */
+  & .site-footer__cols {
+    grid-template-columns:
+      max-content
+      max-content
+      minmax(0, 13rem);
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+    gap: 12px 20px;
+  }
+
+  & .site-footer__col {
+    min-inline-size: 0;
+    gap: 0.87rem;
+  }
+
+  & .site-footer__label {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  & .site-footer__list {
+    gap: 0;
+  }
+
+  & .site-footer__list > li {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  & .site-footer__link,
+  & .site-footer__text {
+    font-size: 1rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* Dane firmy i odnośniki prawne */
+  & .site-footer__bottom {
+    padding-block-start: 1.75rem;
+    gap: 8px 16px;
+  }
+
+  & .site-footer__company {
+    gap: 2px;
+  }
+
+  & .site-footer__copy {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  & .site-footer__reg {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  & .site-footer__legal {
+    gap: 6px 16px;
+  }
+
+  & .site-footer__legal > li,
+  & .site-footer__legal-link {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  /* Mniejsze ekrany */
+  @media (width < 1100px) {
+    & .site-footer__top {
+      gap: 20px;
+    }
+
+    & .site-footer__brand {
+      flex: 0 0 auto;
+    }
+  }
+
+  /* Telefony */
+  @media (width < 768px) {
+    & .site-footer__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      inline-size: 100%;
+      margin-inline-start: 0;
+      gap: 16px 20px;
+    }
+
+    & .site-footer__cols > :last-child {
+      grid-column: 1 / -1;
+    }
+  } }
+.site-footer__inner { display: flex;
+  flex-direction: column;
+  gap: 24px; }
+.site-footer__top { display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-l);
+  @media (width < 1100px) {
+    & {
+      flex-direction: column;
+      gap: 4rem;
+    }
+  } }
 .site-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1.75rem; flex: 0 1 26.25rem; @media (width < 1100px) { & { flex: none; } } }
 .site-footer__logo { display: inline-flex; color: var(--neutral-ultra-light); &:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; } }
 .site-footer__logo-svg { display: block; inline-size: 8.5rem; block-size: auto; }
 .site-footer__claim { margin: 0; font-size: 1.75rem; letter-spacing: -0.01em; line-height: 1.2857; color: var(--neutral-ultra-light); }
 .site-footer__cta { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 1.125rem; font-weight: 600; line-height: 1.556; color: var(--primary-light); text-decoration: none; transition: color .25s; &:hover { color: var(--neutral-ultra-light); } &:hover .site-footer__cta-icon { translate: 0.25rem 0; } &:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; } white-space: nowrap; @media (width < 768px) { & { padding-block: 0.75rem; margin-block: -0.75rem; } } }
 .site-footer__cta-icon { flex: none; inline-size: 0.5625rem; block-size: 0.625rem; transition: translate .25s cubic-bezier(0.25, 1, 0.5, 1); }
-.site-footer__cols { display: grid; grid-template-columns: 12.5rem 12.5rem 13.75rem; column-gap: 4.5rem; row-gap: 2.5rem; @media (width < 1100px) { & { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-l); inline-size: 100%; } } @media (width < 768px) { & { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-m); } & > :last-child { grid-column: 1 / -1; } } }
-.site-footer__col { display: flex; flex-direction: column; gap: 0.875rem; }
+.site-footer__cols { display: grid;
+  grid-template-columns: 12.5rem 12.5rem 13.75rem;
+  column-gap: 2rem;
+  row-gap: 1rem;
+
+  @media (width < 1100px) {
+    & {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 1.5rem;
+      inline-size: 100%;
+    }
+  }
+
+  @media (width < 768px) {
+    & {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+
+    & > :last-child {
+      grid-column: 1 / -1;
+    }
+  } }
+.site-footer__col { display: flex;
+  flex-direction: column;
+  gap: 0.87rem; }
 .site-footer__label { margin: 0; font-size: 0.875rem; line-height: 1.4286; color: var(--base-semi-light); }
-.site-footer__list { display: flex; flex-direction: column; gap: 0.875rem; margin: 0; padding: 0; list-style: none; }
+.site-footer__list { display: flex;
+  flex-direction: column;
+  gap: gap: 8px;;
+  margin: 0;
+  padding: 0;
+  list-style: none; }
 .site-footer__link { font-size: 1rem; line-height: 1.5; color: var(--base-light); text-decoration: none; transition: color .2s; &:hover { color: var(--neutral-ultra-light); } &:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; } @media (width < 768px) { & { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; } } }
 .site-footer__text { font-size: 1rem; line-height: 1.5; color: var(--base-light); }
 .site-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-s) var(--space-m); flex-wrap: wrap; padding-block-start: 1.75rem; border-block-start: 1px solid var(--base); }

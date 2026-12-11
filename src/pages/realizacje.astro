@@ -1,267 +1,343 @@
 ---
 import Uklad from "../layouts/Uklad.astro";
-import WezwanieKoncowe from "../components/bloki/WezwanieKoncowe.astro";
-import NaglowekPodstrony from "../components/bloki/NaglowekPodstrony.astro";
-import Realizacja from "../components/bloki/Realizacja.astro";
 const strona = {
   tytul: "Realizacje - AUREMA",
   opis: "",
   adres: "/realizacje/",
   css: "/css/strony/realizacje.css",
-  skrypty: ["/js/podstrony-wariant-b.js"],
+  skrypty: ["/js/podstrony-realizacje.js"],
   klasaBody: "archive post-type-archive post-type-archive-realizacje wp-embed-responsive wp-theme-etch-theme",
 };
 ---
 
 <Uklad {...strona}>
   <main id="main">
-    <NaglowekPodstrony
-      wariant="cases"
-      tytul={["Rozwiązania", "w praktyce"]}
-      opis="Realizacje w liczbach"
-      scena={{
-        widok: "0 -210 1440 310",
-        slonce: { cx: "1190", cy: "-70", r: "130" },
-        pokrywa: "-3000 20 1080 20 1190 6 1300 20 4440 20 4440 102 -3000 102",
-        linie: [
-          "-3000 20 1080 20 1190 6 1300 20 4440 20",
-          "-3000 48 1020 48 1190 28 1360 48 4440 48",
-          "-3000 76 960 76 1190 50 1420 76 4440 76",
-        ],
-      }}
-    >
-      <div class="sub-hero__aside">
-        <p class="sub-hero__intro">
-          Każde z nich rozwiązywało inny problem. Sprawdź, które jest najbliżej Twojego.
-        </p>
-        <ul class="case-links">
-          <li>
-            <a href="#besko" class="case-links__link">
-              BESKO
-            </a>
-          </li>
-          <li>
-            <a href="#sinful" class="case-links__link">
-              Sinful
-            </a>
-          </li>
-          <li>
-            <a href="#skatepro" class="case-links__link">
-              SkatePro
-            </a>
-          </li>
-          <li>
-            <a href="#kvik" class="case-links__link">
-              Kvik
-            </a>
-          </li>
-          <li>
-            <a href="#cykelpartner" class="case-links__link">
-              Cykelpartner
-            </a>
-          </li>
-          <li>
-            <a href="#szpital-godstrup" class="case-links__link">
-              Szpital Gødstrup
-            </a>
-          </li>
-          <li>
-            <a href="#ofite" class="case-links__link">
-              OFITE
-            </a>
-          </li>
-        </ul>
+    <section data-etch-element="section" class="sub-hero sub-hero--cases">
+      <div data-etch-element="container" class="sub-hero__inner">
+        <h1 class="sub-hero__title">Rozwiązania w praktyce</h1>
+        <div class="sub-hero__foot">
+          <p class="sub-hero__lead">Zobacz, jak zrobili to inni</p>
+          <p class="sub-hero__intro">
+            Przykłady wdrożeń u klientów EFFIMAT — różne potrzeby, zastosowane rozwiązania i efekty.
+          </p>
+        </div>
       </div>
-    </NaglowekPodstrony>
+    </section>
     <section data-etch-element="section" class="cases">
       <div data-etch-element="container" class="cases__inner">
         <ul class="stories">
-          <Realizacja
-            id="besko"
-            zdjecie={{
-              src: "/media/2026/11/aurema-realizacja-besko.webp",
-              srcset:
-                "/media/2026/11/aurema-realizacja-besko.webp 1376w, /media/2026/11/aurema-realizacja-besko-300x167.webp 300w, /media/2026/11/aurema-realizacja-besko-1024x572.webp 1024w, /media/2026/11/aurema-realizacja-besko-150x150.webp 150w, /media/2026/11/aurema-realizacja-besko-768x429.webp 768w",
-              sizes: "(max-width: 1376px) 100vw, 1376px",
-              alt: "Automatyczny magazyn części w centrum dystrybucji BESKO w Danii",
-              width: "1376",
-              height: "768",
-            }}
-            meta="Dania · Dystrybucja części zamiennych"
-            nazwa="BESKO"
-            zestaw="6 × EffiMat, 10 × ClassicMat, WMS LOGIA, przenośniki, batch picking"
-            tekst="BESKO nie kupiło szesnastu maszyn, tylko inny koszt obsługi jednej linii. Jedyny case w tym zestawie, który podaje koszt na linię, czyli dokładnie tę liczbę, którą liczymy w audycie."
-            liczby={[
-              { wartosc: "79% ↓", opis: "obniżenie kosztu kompletacji jednej linii zamówienia" },
-              { wartosc: "~60%", opis: "linii kompletuje jeden operator" },
-              { wartosc: "~20 000", opis: "SKU, ponad 260 000 operacji rocznie" },
-            ]}
-          />
-          <Realizacja
-            id="sinful"
-            zdjecie={{
-              src: "/media/2026/12/aurema-klatka-sinful.webp",
-              srcset:
-                "/media/2026/12/aurema-klatka-sinful.webp 1920w, /media/2026/12/aurema-klatka-sinful-300x169.webp 300w, /media/2026/12/aurema-klatka-sinful-1024x576.webp 1024w, /media/2026/12/aurema-klatka-sinful-150x150.webp 150w, /media/2026/12/aurema-klatka-sinful-768x432.webp 768w, /media/2026/12/aurema-klatka-sinful-1536x864.webp 1536w",
-              sizes: "(max-width: 1920px) 100vw, 1920px",
-              alt: "Ibrahim Kara, dyrektor logistyki Sinful, przy magazynie Effimat",
-              width: "1920",
-              height: "1080",
-            }}
-            film={{ adres: "/media/2026/12/aurema-film-sinful.mp4", etykieta: "Obejrzyj film: Sinful" }}
-            meta="Skandynawia · E-commerce"
-            nazwa="Sinful"
-            zestaw="6 × Effimat 4, 4 × E/Classic. Około 6 000 SKU, 45 osób w magazynie na dwie zmiany"
-            tekst="Magazyn nie urósł, urosła firma. Odzyskana powierzchnia poszła na inne funkcje operacyjne. Osobno podawane jest 25× lepsze wykorzystanie przestrzeni, to inna miara niż redukcja strefy pickingu."
-            liczby={[
-              { wartosc: "2500 m² → 100 m²", opis: "zmniejszenie strefy pickingu" },
-              { wartosc: "5×", opis: "szybszy picking" },
-              { wartosc: "6,5–7,5 tys.", opis: "linii zamówień dziennie" },
-            ]}
-          />
-          <Realizacja
-            id="skatepro"
-            zdjecie={{
-              src: "/media/2026/12/aurema-klatka-skatepro.webp",
-              srcset:
-                "/media/2026/12/aurema-klatka-skatepro.webp 1920w, /media/2026/12/aurema-klatka-skatepro-300x169.webp 300w, /media/2026/12/aurema-klatka-skatepro-1024x576.webp 1024w, /media/2026/12/aurema-klatka-skatepro-150x150.webp 150w, /media/2026/12/aurema-klatka-skatepro-768x432.webp 768w, /media/2026/12/aurema-klatka-skatepro-1536x864.webp 1536w",
-              sizes: "(max-width: 1920px) 100vw, 1920px",
-              alt: "Carsten, CEO SkatePro, przy magazynach Effimat",
-              width: "1920",
-              height: "1080",
-            }}
-            film={{ adres: "/media/2026/12/aurema-film-skatepro.mp4", etykieta: "Obejrzyj film: SkatePro" }}
-            meta="E-commerce · Sporty akcji"
-            nazwa="SkatePro"
-            zestaw="4 × Effimat 4, 5 × E/Classic. Wykorzystane około 6 metrów wysokości hali. Ponad 100 osób, w tym 40 w magazynie"
-            tekst="Zamiast wynajmować większą halę, firma wykorzystała wysokość tej, którą już miała. Dziś przez system idzie 27% zamówień, docelowo 40%."
-            liczby={[
-              { wartosc: "3×", opis: "szybszy picking" },
-              { wartosc: "300%", opis: "lepsze wykorzystanie przestrzeni" },
-              { wartosc: "2,5 roku", opis: "oczekiwany zwrot z inwestycji" },
-            ]}
-          />
-          <Realizacja
-            id="kvik"
-            zdjecie={{
-              src: "/media/2026/12/aurema-klatka-kvik.webp",
-              srcset:
-                "/media/2026/12/aurema-klatka-kvik.webp 2560w, /media/2026/12/aurema-klatka-kvik-300x169.webp 300w, /media/2026/12/aurema-klatka-kvik-1024x576.webp 1024w, /media/2026/12/aurema-klatka-kvik-150x150.webp 150w, /media/2026/12/aurema-klatka-kvik-768x432.webp 768w, /media/2026/12/aurema-klatka-kvik-1536x864.webp 1536w, /media/2026/12/aurema-klatka-kvik-2048x1152.webp 2048w",
-              sizes: "(max-width: 2560px) 100vw, 2560px",
-              alt: "Mathias z Kvik przy magazynie Effimat",
-              width: "2560",
-              height: "1440",
-            }}
-            film={{ adres: "/media/2026/12/aurema-film-kvik.mp4", etykieta: "Obejrzyj film: Kvik" }}
-            meta="Dania · Produkcja i dystrybucja"
-            nazwa="Kvik"
-            zestaw="2 × Effimat 4, 2 × E/Classic. Producent kuchni, łazienek i garderób, około 180 sklepów na 12 rynkach"
-            tekst="Jedyny case spoza e-commerce. Dobry punkt odniesienia dla firm produkcyjnych, które nie widzą siebie w historiach o fulfilmencie. Picking skoncentrowany w jednej ergonomicznej stacji."
-            liczby={[
-              { wartosc: "3×", opis: "szybszy picking" },
-              { wartosc: "230 → 220", opis: "lokalizacji na podłodze, tyle uwolnionych" },
-              { wartosc: "↓", opis: "mniejszy margines błędów" },
-            ]}
-          />
-          <Realizacja
-            id="cykelpartner"
-            zdjecie={{
-              src: "/media/2026/11/aurema-realizacja-cykelpartner.webp",
-              srcset:
-                "/media/2026/11/aurema-realizacja-cykelpartner.webp 896w, /media/2026/11/aurema-realizacja-cykelpartner-224x300.webp 224w, /media/2026/11/aurema-realizacja-cykelpartner-765x1024.webp 765w, /media/2026/11/aurema-realizacja-cykelpartner-150x150.webp 150w, /media/2026/11/aurema-realizacja-cykelpartner-768x1029.webp 768w",
-              sizes: "(max-width: 896px) 100vw, 896px",
-              alt: "Automatyczne magazyny pionowe w centrum e-commerce Cykelpartner",
-              width: "896",
-              height: "1200",
-            }}
-            meta="Dania · E-commerce rowerowy"
-            nazwa="Cykelpartner"
-            zestaw="4 automatyczne magazyny pionowe Effimat plus LOGIA WMS zintegrowane ze sklepem internetowym. Około 50 osób"
-            tekst="Nie wszystko musi trafić do automatu. WMS decyduje o ścieżce zamówienia: szybko rotujący asortyment idzie do automatyki, reszta zostaje w części manualnej. Magazyn hybrydowy, który rośnie etapami."
-            liczby={[
-              { wartosc: "3 lata", opis: "zakładany zwrot, nie potwierdzony po wdrożeniu" },
-              { wartosc: "15 000", opis: "indeksów w asortymencie" },
-              { wartosc: "6 000 m²", opis: "powierzchni magazynu" },
-            ]}
-          />
-          <Realizacja
-            id="szpital-godstrup"
-            zdjecie={{
-              src: "/media/2026/12/aurema-klatka-godstrup.webp",
-              srcset:
-                "/media/2026/12/aurema-klatka-godstrup.webp 1920w, /media/2026/12/aurema-klatka-godstrup-300x169.webp 300w, /media/2026/12/aurema-klatka-godstrup-1024x576.webp 1024w, /media/2026/12/aurema-klatka-godstrup-150x150.webp 150w, /media/2026/12/aurema-klatka-godstrup-768x432.webp 768w, /media/2026/12/aurema-klatka-godstrup-1536x864.webp 1536w",
-              sizes: "(max-width: 1920px) 100vw, 1920px",
-              alt: "Claus Dam, technik szpitala w Gødstrup, przy urządzeniu Effimat",
-              width: "1920",
-              height: "1080",
-            }}
-            film={{
-              adres: "/media/2026/12/aurema-film-godstrup.mp4",
-              etykieta: "Obejrzyj film: Szpital Gødstrup",
-            }}
-            meta="Szpitalnictwo · Dania"
-            nazwa="Szpital Gødstrup"
-            zestaw="4 × E/Porter – wieże na czyste i brudne łóżka szpitalne przy oddziałach, z podglądem stanu wszystkich wież w myjni łóżek"
-            tekst="Łóżka przestały stać na korytarzach. Czyste i brudne czekają w czterech wieżach przy oddziałach, a personel zamawia czyste łóżko z ekranu i od razu odstawia brudne. Krótsza droga z łóżkiem, mniej dźwigania i lepsza higiena, bo każde brudne łóżko trafia do myjni."
-            liczby={[
-              { wartosc: "4", opis: "wieże E/Porter przy oddziałach" },
-              { wartosc: "1 ekran", opis: "podgląd czystych i brudnych łóżek we wszystkich wieżach" },
-              { wartosc: "100%", opis: "brudnych łóżek trafia do myjni" },
-            ]}
-          />
+          <li id="besko" class="story">
+            <figure class="stripes story__media">
+              <img
+                sizes="(max-width: 2016px) 100vw, 2016px"
+                srcset="/media/2026/12/E-Classic.jpg 2016w, /media/2026/12/E-Classic-300x169.jpg 300w, /media/2026/12/E-Classic-1024x576.jpg 1024w, /media/2026/12/E-Classic-150x150.jpg 150w, /media/2026/12/E-Classic-768x432.jpg 768w, /media/2026/12/E-Classic-1536x864.jpg 1536w"
+                src="/media/2026/12/E-Classic.jpg"
+                alt=""
+                width="2016"
+                height="1134"
+                loading="eager"
+                decoding="async"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="story__head">
+              <p class="story__meta">Dania · Dystrybucja części zamiennych</p>
+              <h2 class="story__name">BESKO</h2>
+              <p class="story__kit">6 × EffiMat, 10 × ClassicMat, WMS LOGIA, przenośniki, batch picking</p>
+            </div>
+            <p class="story__text">
+              BESKO połączyło automatyczne magazyny z systemem WMS LOGIA, przenośnikami i kompletacją wielu
+              zamówień jednocześnie. Po wdrożeniu koszt skompletowania jednej pozycji zamówienia spadł z
+              równowartości około 8,30 zł do 1,80 zł. Według firmy jeden operator mógł realizować 60%
+              wszystkich pozycji zamówień.
+            </p>
+            <dl class="story__nums">
+              <div class="story__num">
+                <dt class="story__value">79% ↓</dt>
+                <dd class="story__label">niższy koszt kompletacji jednej pozycji zamówienia</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">~60%</dt>
+                <dd class="story__label">
+                  wszystkich pozycji zamówień realizowanych przez jednego operatora
+                </dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">~20 000</dt>
+                <dd class="story__label">indeksów towarowych w magazynie</dd>
+              </div>
+            </dl>
+          </li>
+          <li id="sinful" class="story">
+            <figure class="stripes story__media">
+              <img
+                sizes="(max-width: 1600px) 100vw, 1600px"
+                srcset="/media/2026/12/sinful-realizacja-16x9-1.jpg 1600w, /media/2026/12/sinful-realizacja-16x9-1-300x169.jpg 300w, /media/2026/12/sinful-realizacja-16x9-1-1024x576.jpg 1024w, /media/2026/12/sinful-realizacja-16x9-1-150x150.jpg 150w, /media/2026/12/sinful-realizacja-16x9-1-768x432.jpg 768w, /media/2026/12/sinful-realizacja-16x9-1-1536x864.jpg 1536w"
+                src="/media/2026/12/sinful-realizacja-16x9-1.jpg"
+                alt=""
+                width="1600"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="stripes__image"
+              />
+              <button
+                type="button"
+                data-film="/media/2026/12/Sinful_PL.mp4"
+                aria-label="Obejrzyj film: Sinful"
+                class="film-btn story__film"
+              >
+                <span aria-hidden="true" class="film-btn__icon"></span> Obejrzyj film
+              </button>
+            </figure>
+            <div class="story__head">
+              <p class="story__meta">Skandynawia · E-commerce</p>
+              <h2 class="story__name">Sinful</h2>
+              <p class="story__kit">
+                6 × Effimat 4, 4 × E/Classic. Około 6 000 SKU, 45 osób w magazynie na dwie zmiany
+              </p>
+            </div>
+            <p class="story__text">
+              Rosnąca liczba zamówień skłoniła Sinful do reorganizacji magazynu. Zastosowanie urządzeń EFFIMAT
+              i E/Classic pozwoliło zmniejszyć powierzchnię strefy kompletacji z 2500 m² do poniżej 100 m².
+              Uwolnione miejsce przeznaczono na inne funkcje, a według producenta szybkość kompletacji wzrosła
+              pięciokrotnie.
+            </p>
+            <dl class="story__nums">
+              <div class="story__num">
+                <dt class="story__value">2500 m² → 100 m²</dt>
+                <dd class="story__label">powierzchnia strefy kompletacji</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">5×</dt>
+                <dd class="story__label">szybsza kompletacja</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">6,5–7,5 tys.</dt>
+                <dd class="story__label">pozycji zamówień dziennie</dd>
+              </div>
+            </dl>
+          </li>
+          <li id="skatepro" class="story">
+            <figure class="stripes story__media">
+              <img
+                sizes="(max-width: 1672px) 100vw, 1672px"
+                srcset="/media/2026/12/Magazyn-SkatePro-z-systemem-Effimat.png 1672w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-300x169.png 300w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-1024x576.png 1024w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-150x150.png 150w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-768x432.png 768w, /media/2026/12/Magazyn-SkatePro-z-systemem-Effimat-1536x864.png 1536w"
+                src="/media/2026/12/Magazyn-SkatePro-z-systemem-Effimat.png"
+                alt=""
+                width="1672"
+                height="941"
+                loading="eager"
+                decoding="async"
+                class="stripes__image"
+              />
+              <button
+                type="button"
+                data-film="/media/2026/12/SkatePro_PL.mp4"
+                aria-label="Obejrzyj film: SkatePro"
+                class="film-btn story__film"
+              >
+                <span aria-hidden="true" class="film-btn__icon"></span> Obejrzyj film
+              </button>
+            </figure>
+            <div class="story__head">
+              <p class="story__meta">E-commerce · Sporty akcji</p>
+              <h2 class="story__name">SkatePro</h2>
+              <p class="story__kit">
+                4 × Effimat 4, 5 × E/Classic. Wykorzystane około 6 metrów wysokości hali. Ponad 100 osób, w
+                tym 40 w magazynie
+              </p>
+            </div>
+            <p class="story__text">
+              SkatePro potrzebowało więcej miejsca na rosnący asortyment. Urządzenia EFFIMAT i E/Classic
+              pozwoliły wykorzystać około 6 metrów wysokości istniejącej hali. Towar jest podawany do
+              stanowisk operatorów, co ogranicza schylanie i sięganie po produkty. Według producenta szybkość
+              kompletacji wzrosła trzykrotnie.
+            </p>
+            <dl class="story__nums">
+              <div class="story__num">
+                <dt class="story__value">3×</dt>
+                <dd class="story__label">szybsza kompletacja</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">27%</dt>
+                <dd class="story__label">zamówień obsługiwanych przez system w opisanym wdrożeniu</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">2,5 roku</dt>
+                <dd class="story__label">zakładany okres zwrotu z inwestycji</dd>
+              </div>
+            </dl>
+          </li>
+          <li id="kvik" class="story">
+            <figure class="stripes story__media">
+              <img
+                sizes="(max-width: 1600px) 100vw, 1600px"
+                srcset="/media/2026/12/kvik-realizacja-16x9-1.jpg 1600w, /media/2026/12/kvik-realizacja-16x9-1-300x169.jpg 300w, /media/2026/12/kvik-realizacja-16x9-1-1024x576.jpg 1024w, /media/2026/12/kvik-realizacja-16x9-1-150x150.jpg 150w, /media/2026/12/kvik-realizacja-16x9-1-768x432.jpg 768w, /media/2026/12/kvik-realizacja-16x9-1-1536x864.jpg 1536w"
+                src="/media/2026/12/kvik-realizacja-16x9-1.jpg"
+                alt=""
+                width="1600"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="stripes__image"
+              />
+              <button
+                type="button"
+                data-film="/media/2026/12/Kvik_PL.mp4"
+                aria-label="Obejrzyj film: Kvik"
+                class="film-btn story__film"
+              >
+                <span aria-hidden="true" class="film-btn__icon"></span> Obejrzyj film
+              </button>
+            </figure>
+            <div class="story__head">
+              <p class="story__meta">Dania · Produkcja i dystrybucja</p>
+              <h2 class="story__name">Kvik</h2>
+              <p class="story__kit">
+                2 × Effimat 4, 2 × E/Classic. Producent kuchni, łazienek i garderób, około 180 sklepów na 12
+                rynkach
+              </p>
+            </div>
+            <p class="story__text">
+              Kvik przeniósł kompletację z regałów paletowych do urządzeń EFFIMAT i E/Classic. Produkty są
+              podawane do ergonomicznego stanowiska, co ogranicza schylanie i sięganie po towar. Według
+              producenta szybkość kompletacji wzrosła trzykrotnie, a w magazynie paletowym uwolniono 220
+              miejsc kompletacyjnych.
+            </p>
+            <dl class="story__nums">
+              <div class="story__num">
+                <dt class="story__value">3×</dt>
+                <dd class="story__label">szybsza kompletacja</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">220</dt>
+                <dd class="story__label">uwolnionych miejsc kompletacyjnych w magazynie paletowym</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">↓</dt>
+                <dd class="story__label">mniej błędów przy kompletacji</dd>
+              </div>
+            </dl>
+          </li>
+          <li id="cykelpartner" class="story">
+            <figure class="stripes story__media">
+              <img
+                sizes="(max-width: 1920px) 100vw, 1920px"
+                srcset="/media/2026/11/cykelpartner-scaled.jpg 1920w, /media/2026/11/cykelpartner-225x300.jpg 225w, /media/2026/11/cykelpartner-768x1024.jpg 768w, /media/2026/11/cykelpartner-150x150.jpg 150w, /media/2026/11/cykelpartner-768x1024.jpg 768w, /media/2026/11/cykelpartner-1152x1536.jpg 1152w, /media/2026/11/cykelpartner-1536x2048.jpg 1536w"
+                src="/media/2026/11/cykelpartner-scaled.jpg"
+                alt=""
+                width="1920"
+                height="2560"
+                loading="eager"
+                decoding="async"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="story__head">
+              <p class="story__meta">Dania · E-commerce rowerowy</p>
+              <h2 class="story__name">Cykelpartner</h2>
+              <p class="story__kit">
+                4 automatyczne magazyny pionowe Effimat z systemem WMS LOGIA zintegrowane ze sklepem
+                internetowym. Około 50 osób
+              </p>
+            </div>
+            <p class="story__text">
+              W rozwiązaniu dla Cykelpartner automatyczne magazyny obsługują szybko rotujący asortyment, a
+              pozostałe produkty są kompletowane w części manualnej. System WMS LOGIA, zintegrowany ze sklepem
+              internetowym, koordynuje pracę obu obszarów. Zależnie od zawartości zamówienia kompletacja
+              odbywa się przy urządzeniach, na regałach lub w obu strefach.
+            </p>
+            <dl class="story__nums">
+              <div class="story__num">
+                <dt class="story__value">3 lata</dt>
+                <dd class="story__label">zakładany okres zwrotu z inwestycji</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">15 000</dt>
+                <dd class="story__label">indeksów w asortymencie</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">6 000 m²</dt>
+                <dd class="story__label">powierzchni magazynu</dd>
+              </div>
+            </dl>
+          </li>
         </ul>
       </div>
     </section>
     <section data-etch-element="section" class="cases cases--dark">
       <div data-etch-element="container" class="cases__inner">
         <ul class="stories stories--featured">
-          <Realizacja
-            id="ofite"
-            zdjecie={{
-              src: "/media/2026/11/aurema-realizacja-ofite.webp",
-              srcset:
-                "/media/2026/11/aurema-realizacja-ofite.webp 1376w, /media/2026/11/aurema-realizacja-ofite-300x167.webp 300w, /media/2026/11/aurema-realizacja-ofite-1024x572.webp 1024w, /media/2026/11/aurema-realizacja-ofite-150x150.webp 150w, /media/2026/11/aurema-realizacja-ofite-768x429.webp 768w",
-              sizes: "(max-width: 1376px) 100vw, 1376px",
-              alt: "Operator przy automatycznym magazynie w zakładzie produkcyjnym OFITE",
-              width: "1376",
-              height: "768",
-            }}
-            meta="USA · Produkcja aparatury testowej"
-            nazwa="OFITE"
-            zestaw="Effimat wybrany zamiast planowanego klasycznego VLM, zintegrowany z ERP"
-            tekst="Klient przyszedł po klasyczną windę magazynową i zmienił zdanie, gdy zobaczył, że operator dostaje kilka pojemników w jednym cyklu zamiast czekać na kolejną tacę. Najlepszy punkt odniesienia w rozmowie „czym to się różni od zwykłego VLM”."
-            liczby={[
-              { wartosc: "3 000+", opis: "numerów części w systemie" },
-              { wartosc: "do 250", opis: "pojemników na godzinę" },
-              { wartosc: "5", opis: "pojemników do operatora w jednym cyklu" },
-            ]}
-          />
+          <li id="ofite" class="story">
+            <figure class="stripes story__media">
+              <img
+                sizes="(max-width: 1463px) 100vw, 1463px"
+                srcset="/media/2026/11/ROD560-OFITE_Effimat-scaled-1.jpg 1463w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-214x300.jpg 214w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-732x1024.jpg 732w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-150x150.jpg 150w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-768x1075.jpg 768w, /media/2026/11/ROD560-OFITE_Effimat-scaled-1-1097x1536.jpg 1097w"
+                src="/media/2026/11/ROD560-OFITE_Effimat-scaled-1.jpg"
+                alt=""
+                width="1463"
+                height="2048"
+                loading="eager"
+                decoding="async"
+                class="stripes__image image--bottom"
+              />
+            </figure>
+            <div class="story__head">
+              <p class="story__meta">USA · Produkcja aparatury testowej</p>
+              <h2 class="story__name">OFITE</h2>
+              <p class="story__kit">
+                Effimat wybrany zamiast planowanego klasycznego VLM, zintegrowany z ERP
+              </p>
+            </div>
+            <p class="story__text">
+              OFITE szukało sposobu na usprawnienie kompletacji części do sprzedaży i produkcji. Początkowo
+              rozważano klasyczny regał windowy, ale wybrano EFFIMAT ze względu na możliwość podawania kilku
+              pojemników w jednym cyklu. Urządzenie połączono z systemem ERP i wykorzystano do obsługi ponad
+              3000 indeksów części. Uwolnioną powierzchnię przeznaczono na przygotowywanie dużych zamówień.
+            </p>
+            <dl class="story__nums">
+              <div class="story__num">
+                <dt class="story__value">3 000+</dt>
+                <dd class="story__label">indeksów części obsługiwanych przez system</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">3</dt>
+                <dd class="story__label">operatorów obsługujących urządzenie jednocześnie</dd>
+              </div>
+              <div class="story__num">
+                <dt class="story__value">do 5</dt>
+                <dd class="story__label">pojemników podawanych w jednym cyklu</dd>
+              </div>
+            </dl>
+          </li>
         </ul>
       </div>
     </section>
     <section data-etch-element="section" class="tech-patterns">
       <div data-etch-element="container" class="tech-patterns__inner">
-        <h2 class="tech-patterns__title">Trzy rzeczy, które powtarzają się przy każdym wdrożeniu</h2>
+        <h2 class="tech-patterns__title">Trzy wnioski z opisanych wdrożeń</h2>
         <ul class="patterns">
           <li class="patterns__row">
-            <h3 class="patterns__title">Wysokość zamiast powierzchni</h3>
+            <h3 class="patterns__title">Więcej miejsca w istniejącej hali</h3>
             <p class="patterns__text">
-              SkatePro i Sinful rozwiązały problem miejsca bez wynajmowania większej hali. To najczęstszy
-              motyw w tym zestawie.
+              Sinful i SkatePro wykorzystały wysokość magazynu, aby zmieścić towar na mniejszej powierzchni.
+              Uwolnione miejsce pozwoliło lepiej wykorzystać istniejący budynek.
             </p>
           </li>
           <li class="patterns__row">
-            <h3 class="patterns__title">Liczy się koszt linii, nie prędkość maszyny</h3>
+            <h3 class="patterns__title">Efekt mierzony kosztem kompletacji</h3>
             <p class="patterns__text">
-              BESKO mierzyło koszt kompletacji jednej linii zamówienia, nie tace na godzinę. Dokładnie tak
-              liczymy w audycie.
+              W BESKO połączenie urządzeń, oprogramowania i organizacji pracy obniżyło koszt przygotowania
+              jednej pozycji zamówienia. To pokazuje, dlaczego warto oceniać wynik całego procesu.
             </p>
           </li>
           <li class="patterns__row">
             <h3 class="patterns__title">Nie trzeba automatyzować wszystkiego naraz</h3>
             <p class="patterns__text">
-              Cykelpartner objął automatyką tylko szybko rotujący asortyment. BESKO zaczęło od jednego obszaru
-              i rozszerzało system dalej.
+              Cykelpartner połączył automatyczną obsługę szybko rotujących produktów z kompletacją ręczną.
+              BESKO rozszerzało zakres systemu WMS na kolejne obszary magazynu. Wdrożenie może więc obejmować
+              część operacji i rozwijać się etapami.
             </p>
           </li>
         </ul>
@@ -270,10 +346,47 @@ const strona = {
         </a>
       </div>
     </section>
-    <WezwanieKoncowe
-      tytul="Porozmawiajmy"
-      opis="Pierwsze wdrożenia dostają od nas nieproporcjonalnie dużo uwagi. To działa w obie strony i mówimy o tym otwarcie."
-      przycisk="Porozmawiajmy"
-    />
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Widzisz podobny problem u siebie?</h2>
+          <p class="final-cta__lead">
+            Opowiedz, co ogranicza pracę Twojego magazynu. Wspólnie sprawdzimy, czy rozwiązania pokazane w
+            tych wdrożeniach mogą odpowiedzieć również na Twoje potrzeby.
+          </p>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Umów rozmowę
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
   </main>
 </Uklad>

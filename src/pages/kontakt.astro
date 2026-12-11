@@ -6,7 +6,7 @@ const strona = {
   opis: "Porozmawiajmy o Twoim magazynie. Bez wyceny i danych technicznych na start.",
   adres: "/kontakt/",
   css: "/css/strony/kontakt.css",
-  skrypty: ["/js/podstrony.js"],
+  skrypty: ["/js/podstrony-kontakt.js"],
   klasaBody: "wp-singular page-template-default page page-id-163 wp-embed-responsive wp-theme-etch-theme",
 };
 ---
@@ -17,60 +17,15 @@ const strona = {
       <div data-etch-element="container" class="contact-hero__inner">
         <div class="contact-hero__grid">
           <div class="contact-hero__text">
-            <h1 class="contact-hero__title">Nie musisz być pewny, że to dla Ciebie</h1>
+            <h1 class="contact-hero__title">Porozmawiajmy o Twoim magazynie</h1>
             <p class="contact-hero__lead">
-              Zostaw kontakt i pogadajmy. Jeśli okaże się, że to jeszcze nie ten moment, powiemy Ci to wprost.
+              Zostaw numer telefonu lub adres e-mail. Porozmawiamy o tym, co chcesz usprawnić i czy
+              automatyzacja może w tym pomóc.
             </p>
           </div>
           <div id="formularz" class="contact-hero__card">
             <FormularzKontakt />
           </div>
-        </div>
-        <div aria-hidden="true" class="contact-hero__scene">
-          <svg
-            viewBox="0 -190 1440 330"
-            aria-hidden="true"
-            focusable="false"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="xMidYMax meet"
-            class="horizon contact-hero__art"
-          >
-            <circle cx="340" cy="20" r="200" class="horizon__sun"></circle>
-            <polygon
-              points="-3000 10 250 10 340 2 430 10 4440 10 4440 142 -3000 142"
-              class="horizon__cover"
-            ></polygon>
-            <polyline
-              points="-3000 10 250 10 340 2 430 10 4440 10"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 34 200 34 340 21 480 34 4440 34"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 58 150 58 340 40 530 58 4440 58"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 82 100 82 340 59 580 82 4440 82"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 106 50 106 340 78 630 106 4440 106"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-            <polyline
-              points="-3000 130 0 130 340 97 680 130 4440 130"
-              fill="none"
-              stroke="currentColor"
-            ></polyline>
-          </svg>
         </div>
       </div>
     </section>
@@ -79,30 +34,36 @@ const strona = {
         <h2 class="contact-next__title">Co się stanie dalej</h2>
         <div class="contact-next__body">
           <p class="contact-next__lead">
-            Wycena nie powstaje na tym etapie i nie prosimy Cię o żadne dane techniczne przed rozmową.
+            Zaczynamy od krótkiej rozmowy o tym, jak pracuje Twój magazyn i co chcesz usprawnić.
           </p>
           <ol class="vsteps contact-next__steps">
             <li class="vsteps__step">
               <span aria-hidden="true" class="vsteps__dot"></span>
               <div class="vsteps__body">
-                <h3 class="vsteps__title">Odezwiemy się w jeden dzień roboczy</h3>
+                <h3 class="vsteps__title">Skontaktujemy się z Tobą</h3>
                 <p class="vsteps__text">
-                  [DO POTWIERDZENIA: czy jeden dzień jest realny przy trzyosobowym zespole]
+                  Odpiszemy lub oddzwonimy, żeby poznać temat i uzgodnić dogodny termin rozmowy.
                 </p>
               </div>
             </li>
             <li class="vsteps__step">
               <span aria-hidden="true" class="vsteps__dot"></span>
               <div class="vsteps__body">
-                <h3 class="vsteps__title">Ustalamy 30 minut online</h3>
-                <p class="vsteps__text">Pytamy o Twój proces, Ty pytasz o nas.</p>
+                <h3 class="vsteps__title">Poznamy Twój proces</h3>
+                <p class="vsteps__text">
+                  Zapytamy o obsługiwany towar, organizację pracy i trudności, które chcesz rozwiązać. Będzie
+                  też czas na Twoje pytania.
+                </p>
               </div>
             </li>
             <li class="vsteps__step">
               <span aria-hidden="true" class="vsteps__dot"></span>
               <div class="vsteps__body">
-                <h3 class="vsteps__title">Dostajesz uczciwą odpowiedź</h3>
-                <p class="vsteps__text">Albo mówimy, co dalej, albo mówimy, że to jeszcze nie ten moment.</p>
+                <h3 class="vsteps__title">Ustalimy kolejny krok</h3>
+                <p class="vsteps__text">
+                  Wspólnie określimy, czy potrzebna jest analiza danych, spotkanie w magazynie czy
+                  przygotowanie propozycji rozwiązania.
+                </p>
               </div>
             </li>
           </ol>
@@ -111,18 +72,22 @@ const strona = {
     </section>
     <section data-etch-element="section" class="channels">
       <div data-etch-element="container" class="channels__inner">
-        <h2 class="channels__title">Wolisz inaczej</h2>
+        <h2 class="channels__title">Kontakt bezpośredni</h2>
         <ul class="channels__list">
           <li class="channels__row">
             <span class="channels__label">Telefon</span>
             <div class="channels__data">
-              <span class="channels__value">[DO UZUPEŁNIENIA]</span>
+              <a href="tel:+48601506969" class="channels__value channels__value--link">
+                +48 601 506 969 
+              </a>
             </div>
           </li>
           <li class="channels__row">
             <span class="channels__label">E-mail</span>
             <div class="channels__data">
-              <span class="channels__value">[DO UZUPEŁNIENIA]</span>
+              <a href="mailto:kontakt@aurema.pl" class="channels__value channels__value--link">
+                kontakt@aurema.pl
+              </a>
             </div>
           </li>
           <li class="channels__row">
@@ -152,7 +117,9 @@ const strona = {
             <span class="channels__label">Adres</span>
             <div class="channels__data">
               <span class="channels__value">
-                Książenice <span class="channels__muted">ul. Dereniowa 25, 05-825</span>
+                Książenice
+                <br />
+                <span class="channels__muted">ul. Dereniowa 25, 05-825</span>
               </span>
             </div>
           </li>
@@ -160,8 +127,14 @@ const strona = {
             <span class="channels__label">Dane spółki</span>
             <div class="channels__data">
               <span class="channels__value">
-                AUREMA sp. z o.o.{" "}
-                <span class="channels__muted">KRS 0001256028 · NIP 5291870670 · REGON 545317864</span>
+                AUREMA sp. z o.o.
+                <br />
+                <span class="channels__muted">
+                  {" "}
+                  KRS 0001256028
+                  <br /> NIP 5291870670
+                  <br /> REGON 545317864{" "}
+                </span>
               </span>
             </div>
           </li>
@@ -185,30 +158,10 @@ const strona = {
             </li>
             <li>
               <a href="/materialy-do-pobrania/" class="smaller__link">
-                Pobierz katalog i layouty
-              </a>
-            </li>
-            <li>
-              <a href="/spolecznosc/" class="smaller__link">
-                Zajrzyj do naszej społeczności
+                Pobierz broszury produktów
               </a>
             </li>
           </ul>
-          <div class="smaller__aside">
-            <p class="smaller__eyebrow">Nie musisz jeszcze dzwonić</p>
-            <h3 class="smaller__h">Dołącz do naszej społeczności</h3>
-            <p class="smaller__text">
-              Miejsce dla ludzi, którzy myślą o automatyzacji albo już z nią pracują. Bez handlowca w tle.
-            </p>
-            <ul class="smaller__bullets">
-              <li>Filmy szkoleniowe do systemu.</li>
-              <li>Pytania z hali i odpowiedzi na nie.</li>
-              <li>Kanał, w którym operatorzy pytają operatorów.</li>
-            </ul>
-            <a href="/spolecznosc/" class="btn--primary smaller__btn">
-              Wejdź do społeczności
-            </a>
-          </div>
         </div>
       </div>
     </section>

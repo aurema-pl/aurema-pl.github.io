@@ -1,15 +1,11 @@
 ---
 import Uklad from "../../layouts/Uklad.astro";
-import WezwanieKoncowe from "../../components/bloki/WezwanieKoncowe.astro";
-import NaglowekTechnologii from "../../components/bloki/NaglowekTechnologii.astro";
-import Rozwiazania from "../../components/bloki/Rozwiazania.astro";
-import Rozwiazanie from "../../components/bloki/Rozwiazanie.astro";
 const strona = {
   tytul: "Składowanie - AUREMA",
   opis: "Więcej miejsca i szybszy dostęp do części.",
   adres: "/technologia/skladowanie/",
   css: "/css/strony/technologia/skladowanie.css",
-  skrypty: ["/js/podstrony-wariant-b.js"],
+  skrypty: ["/js/podstrony-oferta.js"],
   klasaBody:
     "wp-singular technologie-template-default single single-technologie postid-80 wp-embed-responsive wp-theme-etch-theme",
 };
@@ -17,38 +13,72 @@ const strona = {
 
 <Uklad {...strona}>
   <main id="main">
-    <NaglowekTechnologii
-      nazwa="Składowanie"
-      tytul="Więcej miejsca i szybszy dostęp do części"
-      opis="Towar przyjeżdża do pracownika, a nie pracownik do towaru."
-      zdjecie={{
-        src: "/media/2026/11/aurema-tech-skladowanie.webp",
-        srcset:
-          "/media/2026/11/aurema-tech-skladowanie.webp 1200w, /media/2026/11/aurema-tech-skladowanie-300x224.webp 300w, /media/2026/11/aurema-tech-skladowanie-1024x765.webp 1024w, /media/2026/11/aurema-tech-skladowanie-150x150.webp 150w, /media/2026/11/aurema-tech-skladowanie-768x573.webp 768w",
-        sizes: "(max-width: 1200px) 100vw, 1200px",
-        alt: "Automatyczny magazyn pionowy z wysuniętą półką pełną pojemników",
-        width: "1200",
-        height: "896",
-      }}
-    />
+    <section data-etch-element="section" class="tech-hero">
+      <div data-etch-element="container" class="tech-hero__inner">
+        <div class="tech-hero__text">
+          <nav aria-label="Okruszek" class="crumbs">
+            <ol class="crumbs__list">
+              <li class="crumbs__item">
+                <a href="/technologia/" class="crumbs__link">
+                  Technologia
+                </a>
+              </li>
+              <li class="crumbs__item crumbs__item--current">
+                <span aria-current="page">Składowanie</span>
+              </li>
+            </ol>
+          </nav>
+          <h1 class="tech-hero__title">Więcej miejsca i szybszy dostęp do towaru</h1>
+          <p class="tech-hero__lead">
+            Automatyczne magazyny na pojemniki i półki. Mniej chodzenia po magazynie, lepsze wykorzystanie
+            wysokości hali.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+            <a href="#porownanie" class="btn--primary">
+              {" "}
+              Porównaj rozwiązania{" "}
+            </a>
+            <a href="/kontakt/" class="text-link" style="margin: 0; padding-block: 0; align-self: center;">
+              {" "}
+              Porozmawiajmy{" "}
+            </a>
+          </div>
+        </div>
+        <figure class="tech-hero__media">
+          <img
+            decoding="async"
+            sizes="(max-width: 1096px) 100vw, 1096px"
+            srcset="/media/2026/12/Effimat_4_3.png 1096w, /media/2026/12/Effimat_4_3-288x300.png 288w, /media/2026/12/Effimat_4_3-982x1024.png 982w, /media/2026/12/Effimat_4_3-150x150.png 150w, /media/2026/12/Effimat_4_3-768x801.png 768w"
+            src="/media/2026/12/Effimat_4_3.png"
+            alt=""
+            width="1096"
+            height="1143"
+            loading="eager"
+            fetchpriority="high"
+            class="tech-hero__image"
+          />
+        </figure>
+      </div>
+    </section>
     <section data-etch-element="section" class="tech-approach">
       <div data-etch-element="container" class="tech-approach__inner">
         <div class="section-head tech-approach__head">
           <h2 class="tech-approach__title">Towar do człowieka, nie człowiek do towaru</h2>
           <p class="tech-approach__lead">
-            Automat sam podaje właściwy pojemnik albo tacę na stanowisko, na wysokości ręki.
+            Urządzenie podaje wybrany pojemnik lub półkę do stanowiska, na wysokość wygodną do pobierania
+            towaru.
           </p>
         </div>
       </div>
       <figure class="before-after__figure before-after__figure--manual">
         <img
           decoding="async"
-          sizes="auto, (max-width: 1200px) 100vw, 1200px"
-          srcset="/media/2026/11/aurema-przed-po-kolor.webp 1200w, /media/2026/11/aurema-przed-po-kolor-300x224.webp 300w, /media/2026/11/aurema-przed-po-kolor-1024x765.webp 1024w, /media/2026/11/aurema-przed-po-kolor-150x150.webp 150w, /media/2026/11/aurema-przed-po-kolor-768x573.webp 768w"
-          src="/media/2026/11/aurema-przed-po-kolor.webp"
-          alt="Magazyn po automatyzacji: uporządkowany, zautomatyzowany przepływ towaru"
-          width="1200"
-          height="896"
+          sizes="auto, (max-width: 2000px) 100vw, 2000px"
+          srcset="/media/2026/12/effimat-skatepro-case-4.jpg 2000w, /media/2026/12/effimat-skatepro-case-4-300x225.jpg 300w, /media/2026/12/effimat-skatepro-case-4-1024x768.jpg 1024w, /media/2026/12/effimat-skatepro-case-4-150x150.jpg 150w, /media/2026/12/effimat-skatepro-case-4-768x576.jpg 768w, /media/2026/12/effimat-skatepro-case-4-1536x1152.jpg 1536w"
+          src="/media/2026/12/effimat-skatepro-case-4.jpg"
+          alt=""
+          width="2000"
+          height="1500"
           loading="lazy"
           class="before-after__image"
         />
@@ -74,78 +104,175 @@ const strona = {
         <ul class="features">
           <li class="features__item">
             <span aria-hidden="true" class="features__dot"></span>
-            <h3 class="features__title">Szybki dostęp do wybranego towaru</h3>
+            <h3 class="features__title">Mniej chodzenia po magazynie</h3>
             <p class="features__text">
-              System podaje właściwy pojemnik prosto na stanowisko, bez zbędnego czekania.
+              Urządzenie podaje pojemnik lub półkę do stanowiska. Operator pobiera towar bez przemieszczania
+              się między regałami.
             </p>
           </li>
           <li class="features__item">
             <span aria-hidden="true" class="features__dot"></span>
-            <h3 class="features__title">Wykorzystanie przestrzeni w pionie</h3>
+            <h3 class="features__title">Lepsze wykorzystanie wysokości</h3>
             <p class="features__text">
-              Więcej miejsca do składowania bez rozbudowy hali i zmian w infrastrukturze.
+              Przenosisz składowanie w pion i ograniczasz powierzchnię zajętą przez regały.
             </p>
           </li>
           <li class="features__item">
             <span aria-hidden="true" class="features__dot"></span>
-            <h3 class="features__title">Dokładna identyfikacja położenia</h3>
+            <h3 class="features__title">Wygodniejsze pobieranie</h3>
             <p class="features__text">
-              Każdy produkt ma przypisaną lokalizację, co ułatwia jego odnalezienie.
+              Towar trafia na wygodną wysokość. Ograniczasz schylanie oraz sięganie do wysokich półek.
             </p>
           </li>
         </ul>
       </div>
     </section>
-    <Rozwiazania tytul="Dobieramy sposób składowania do Twojego asortymentu">
-      <Rozwiazanie
-        zdjecie={{
-          src: "/media/2026/12/aurema-skladowanie-effimat4-v3.webp",
-          srcset:
-            "/media/2026/12/aurema-skladowanie-effimat4-v3.webp 1600w, /media/2026/12/aurema-skladowanie-effimat4-v3-300x200.webp 300w, /media/2026/12/aurema-skladowanie-effimat4-v3-1024x683.webp 1024w, /media/2026/12/aurema-skladowanie-effimat4-v3-150x150.webp 150w, /media/2026/12/aurema-skladowanie-effimat4-v3-768x512.webp 768w, /media/2026/12/aurema-skladowanie-effimat4-v3-1536x1024.webp 1536w",
-          sizes: "auto, (max-width: 1600px) 100vw, 1600px",
-          alt: "Effimat 4: okno pobrania z pojemnikami i ekranem",
-          width: "1600",
-          height: "1067",
-        }}
-        nazwa="EFFIMAT 4"
-        opis="Automatyczny magazyn na pojemniki z drobnymi i średnimi częściami. Po wybraniu części urządzenie samo podaje właściwy pojemnik do stanowiska, przy którym pracuje człowiek."
-        kiedy="Dużo pobrań części, chodzenie i szukanie ograniczają wydajność, brakuje miejsca."
-        uwaga="Towar musi mieścić się w pojemnikach."
-        link={{ tekst: "Zobacz pełne dane", adres: "#porownanie" }}
-      />
-      <Rozwiazanie
-        film={{
-          src: "/media/2026/12/aurema-petla-eclassic.mp4",
-          poster: "/media/2026/12/aurema-poster-petla-eclassic.webp",
-        }}
-        nazwa="E/Classic"
-        opis="Automatyczny regał z tacami ułożonymi jedna nad drugą. Wewnętrzna winda pobiera wybraną tacę i podaje ją do okna obsługowego, na wygodnej wysokości."
-        kiedy="Regały zajmują za dużo podłogi, a przechowujesz większe lub cięższe elementy, narzędzia, oprzyrządowanie."
-        uwaga="Trzeba sprawdzić wysokość hali i nośność posadzki. Przy bardzo wielu pobraniach drobnicy lepszy jest EFFIMAT 4."
-        link={{ tekst: "Zobacz pełne dane", adres: "#porownanie" }}
-      />
-      <Rozwiazanie
-        film={{
-          src: "/media/2026/12/aurema-petla-hybryda.mp4",
-          poster: "/media/2026/12/aurema-poster-petla-hybryda.webp",
-        }}
-        nazwa="Układ hybrydowy EFFIMAT 4 + E/Classic"
-        opis="Dwa rodzaje automatycznych magazynów w jednym procesie. Drobnica i szybko rotujące części trafiają do EFFIMAT 4, większe i cięższe elementy do E/Classic."
-        kiedy="Jeden magazyn obsługuje bardzo różne części, od drobnicy po duże elementy."
-        uwaga="To większy projekt. Wymaga wcześniejszej analizy asortymentu, rotacji i gabarytów."
-        link={{ tekst: "Zobacz pełne dane", adres: "#porownanie" }}
-      />
-    </Rozwiazania>
+    <section data-etch-element="section" class="tech-solutions">
+      <div data-etch-element="container" class="tech-solutions__inner">
+        <div class="section-head">
+          <h2 class="section-title tech-solutions__title">
+            Dobieramy sposób składowania do Twojego asortymentu
+          </h2>
+        </div>
+        <ul class="solutions">
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <img
+                decoding="async"
+                sizes="auto, (max-width: 1376px) 100vw, 1376px"
+                srcset="/media/2026/12/effimat-maskine.png 1376w, /media/2026/12/effimat-maskine-300x249.png 300w, /media/2026/12/effimat-maskine-1024x851.png 1024w, /media/2026/12/effimat-maskine-150x150.png 150w, /media/2026/12/effimat-maskine-768x638.png 768w"
+                src="/media/2026/12/effimat-maskine.png"
+                alt=""
+                width="1376"
+                height="1143"
+                loading="lazy"
+                class="stripes__image"
+              />
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">EFFIMAT 4</h3>
+              <p class="solution__desc">
+                Automatyczny magazyn na produkty i komponenty mieszczące się w pojemnikach. Urządzenie podaje
+                wybrane pojemniki bezpośrednio do stanowiska pobierania.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Gdy obsługujesz dużo pobrań, a chodzenie między regałami i szukanie towaru ograniczają
+                    wydajność.
+                  </p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    Dobór pojemników wymaga sprawdzenia wymiarów, masy i sposobu ułożenia towaru.
+                  </p>
+                </div>
+              </div>
+              <a href="#porownanie" class="text-link">
+                Porównaj parametry
+              </a>
+            </div>
+          </li>
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <video
+                src="/media/2026/12/Classic_VLM.mp4"
+                poster="/media/2026/12/Classic_VLM.mp4"
+                muted=""
+                loop=""
+                playsinline=""
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+                data-inview-play=""
+                class="stripes__image"
+              ></video>
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">E/Classic</h3>
+              <p class="solution__desc">
+                Automatyczny regał windowy z półkami na towary o różnych gabarytach. Urządzenie podaje wybraną
+                półkę do stanowiska pobierania.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Gdy przechowujesz większe lub cięższe produkty, narzędzia i oprzyrządowanie, a regały
+                    zajmują zbyt dużo powierzchni.
+                  </p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    Sprawdzamy, czy towar mieści się na półce i nie przekracza jej nośności, a hala spełnia
+                    wymagania montażowe.
+                  </p>
+                </div>
+              </div>
+              <a href="#porownanie" class="text-link">
+                Porównaj parametry
+              </a>
+            </div>
+          </li>
+          <li class="solution">
+            <figure class="stripes solution__media">
+              <video
+                src="/media/2026/12/aurema-petla-hybryda.mp4"
+                poster="/media/2026/12/aurema-poster-petla-hybryda.webp"
+                muted=""
+                loop=""
+                playsinline=""
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+                data-inview-play=""
+                class="stripes__image"
+              ></video>
+            </figure>
+            <div class="solution__body">
+              <h3 class="solution__name">Układ hybrydowy EFFIMAT 4 + E/Classic</h3>
+              <p class="solution__desc">
+                Dwa sposoby składowania w jednym procesie. Często pobierane produkty trafiają do pojemników w
+                EFFIMAT 4, a większe lub cięższe towary na półki E/Classic.
+              </p>
+              <div class="solution__notes">
+                <div class="solution__note solution__note--yes">
+                  <p class="solution__label">Kiedy ma sens</p>
+                  <p class="solution__text">
+                    Gdy potrzebujesz zarówno szybkiego dostępu do produktów w pojemnikach, jak i miejsca na
+                    większe towary.
+                  </p>
+                </div>
+                <div class="solution__note solution__note--care">
+                  <p class="solution__label">O czym pamiętać</p>
+                  <p class="solution__text">
+                    Podział asortymentu między urządzenia ustalamy na podstawie gabarytów, masy i
+                    częstotliwości pobrań.
+                  </p>
+                </div>
+              </div>
+              <a href="#porownanie" class="text-link">
+                Porównaj parametry
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
     <section data-etch-element="section" class="tech-box">
       <div data-etch-element="container" class="tech-box__inner">
         <div class="tech-box__text">
-          <h2 class="section-title">Co zmieści się w jednym pojemniku</h2>
+          <h2 class="section-title">Co zmieści się w pojemniku EFFIMAT 4</h2>
           <p class="section-lead">
-            Porównaj wymiary i ładowność z Twoim towarem. Jeśli się mieści, może trafić do systemu.
+            System korzysta ze standardowych pojemników dostępnych na rynku. Porównaj ich wymiary i
+            dopuszczalne obciążenie ze swoim towarem.
           </p>
           <dl class="spec">
             <div class="spec__row">
-              <dt class="spec__label">Wymiar podstawy</dt>
+              <dt class="spec__label">Wymiar podstawy pojemnika</dt>
               <dd class="spec__data">
                 <span class="spec__value">600 × 400 mm</span>
               </dd>
@@ -159,23 +286,20 @@ const strona = {
             <div class="spec__row">
               <dt class="spec__label">Ładowność</dt>
               <dd class="spec__data">
-                <span class="spec__value">maks. 25 kg na szufladę</span>
-                <span class="spec__note">[DO WERYFIKACJI]</span>
+                <span class="spec__value">maks. 25 kg na pojemnik</span>
               </dd>
             </div>
             <div class="spec__row">
               <dt class="spec__label">Podział wnętrza</dt>
               <dd class="spec__data">
-                <span class="spec__value">[DO POTWIERDZENIA]</span>
-              </dd>
-            </div>
-            <div class="spec__row">
-              <dt class="spec__label">Dostępność osobno</dt>
-              <dd class="spec__data">
-                <span class="spec__value">Pojemniki są dostępne na rynku niezależnie od urządzenia</span>
+                <span class="spec__value">Możliwość zastosowania przegród</span>
               </dd>
             </div>
           </dl>
+          <p class="section-lead">
+            Pojemniki kupujesz osobno — u nas lub u innego dostawcy. Przy samodzielnym zakupie przekazujemy
+            wymagania dotyczące ich doboru.
+          </p>
         </div>
         <figure class="box-art">
           <svg
@@ -292,7 +416,8 @@ const strona = {
             <thead>
               <tr class="compare__head">
                 <th scope="col" class="compare__legend">
-                  Rzut z góry w tej samej skali. Kółko oznacza miejsce pobrania.
+                  Obrysy urządzeń w tej samej skali. Pomarańczowy punkt oznacza miejsce pobrania. Przestrzeń
+                  do obsługi i serwisu wymaga osobnego uwzględnienia.
                 </th>
                 <th scope="col" class="compare__col">
                   <div class="compare__plan-wrap">
@@ -346,7 +471,7 @@ const strona = {
                     </svg>
                   </div>
                   <span class="compare__name">E/Classic</span>
-                  <span class="compare__sub">Winda magazynowa z tacami</span>
+                  <span class="compare__sub">Automatyczny regał na półki</span>
                 </th>
               </tr>
             </thead>
@@ -355,15 +480,29 @@ const strona = {
                 <th scope="row" class="compare__label">
                   Do czego
                 </th>
-                <td class="compare__cell">Dużo linii zamówień i drobne części</td>
-                <td class="compare__cell">Duże, ciężkie i nietypowe elementy</td>
+                <td class="compare__cell">Wiele pobrań produktów mieszczących się w pojemnikach</td>
+                <td class="compare__cell">Większe i cięższe towary, narzędzia i oprzyrządowanie</td>
               </tr>
               <tr class="compare__row">
                 <th scope="row" class="compare__label">
-                  Na czym składuje
+                  Sposób składowania
                 </th>
-                <td class="compare__cell">Pojemniki, do 5 naraz w oknie pobrania</td>
-                <td class="compare__cell">Tace do 500 kg, towar do 4 m</td>
+                <td class="compare__cell">Pojemniki</td>
+                <td class="compare__cell">Półki</td>
+              </tr>
+              <tr class="compare__row">
+                <th scope="row" class="compare__label">
+                  Maksymalne obciążenie
+                </th>
+                <td class="compare__cell">25 kg na pojemnik</td>
+                <td class="compare__cell">500 kg na półkę</td>
+              </tr>
+              <tr class="compare__row">
+                <th scope="row" class="compare__label">
+                  Podawanie towaru
+                </th>
+                <td class="compare__cell">Do 5 pojemników jednocześnie</td>
+                <td class="compare__cell">Wybrana półka do okna pobrania</td>
               </tr>
               <tr class="compare__row">
                 <th scope="row" class="compare__label">
@@ -376,15 +515,8 @@ const strona = {
                 <th scope="row" class="compare__label">
                   Wysokość urządzenia
                 </th>
-                <td class="compare__cell compare__cell--todo">[DO POTWIERDZENIA]</td>
-                <td class="compare__cell compare__cell--todo">[DO POTWIERDZENIA]</td>
-              </tr>
-              <tr class="compare__row">
-                <th scope="row" class="compare__label">
-                  Wysokość pobrania
-                </th>
-                <td class="compare__cell">Na wysokości ręki</td>
-                <td class="compare__cell">Na wysokości ręki</td>
+                <td class="compare__cell">do 12 metrów w standardzie</td>
+                <td class="compare__cell">do 12 metrów w standardzie</td>
               </tr>
               <tr class="compare__row">
                 <th scope="row" class="compare__label">
@@ -398,60 +530,27 @@ const strona = {
                   Oszczędność powierzchni
                 </th>
                 <td class="compare__cell">do 75% względem regałów</td>
-                <td class="compare__cell compare__cell--todo">[DO POTWIERDZENIA]</td>
+                <td class="compare__cell">do 90% powierzchni podłogi</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: #60738c;">
+          Wydajność podawania pojemników lub półek nie oznacza liczby pobranych produktów. Rzeczywista
+          wydajność kompletacji zależy od konfiguracji, asortymentu i pracy operatora.
+        </p>
       </div>
     </section>
     <section data-etch-element="section" class="tech-rule">
       <div data-etch-element="container" class="tech-rule__inner">
         <div class="tech-rule__head">
           <div class="tech-rule__intro">
-            <h2 class="section-title">Reguła 90%</h2>
-            <p class="tech-rule__lead">
-              Rozwiązanie ma sens, jeśli około 90% Twojego asortymentu wchodzi do pojemnika. Resztę
-              obsługujesz tak jak dziś.
-            </p>
+            <h2 class="section-title">Nie wszystko musi trafić do pojemników</h2>
           </div>
-          <figure class="ratio">
-            <div aria-hidden="true" class="ratio__bar">
-              <span class="ratio__fill"></span>
-              <span class="ratio__rest"></span>
-            </div>
-            <figcaption class="ratio__legend">
-              <span class="ratio__main">ok. 90% asortymentu: do pojemnika</span>
-              <span class="ratio__other">reszta: jak dziś</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="fit-cards">
-          <div class="fit-card fit-card--yes">
-            <span aria-hidden="true" class="fit-card__sun"></span>
-            <h3 class="fit-card__title">Wchodzi bez problemu</h3>
-            <div class="fit-card__cols">
-              <ul class="fit-card__list">
-                <li>Drobne części i komponenty.</li>
-                <li>Elektronika, akcesoria, drobne AGD.</li>
-                <li>Kosmetyki, farmacja, drobna chemia.</li>
-              </ul>
-              <ul class="fit-card__list">
-                <li>Odzież i tekstylia w opakowaniach.</li>
-                <li>Książki i wydawnictwa.</li>
-                <li>Części zamienne do serwisu maszyn.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="fit-card fit-card--no">
-            <span aria-hidden="true" class="fit-card__sun"></span>
-            <h3 class="fit-card__title">Nie wchodzi</h3>
-            <ul class="fit-card__list">
-              <li>Ładunki paletowe.</li>
-              <li>Elementy dłuższe niż podstawa pojemnika.</li>
-              <li>Towar wymagający warunków, których pojemnik nie zapewnia.</li>
-            </ul>
-          </div>
+          <p class="tech-rule__lead">
+            Do EFFIMAT 4 kierujemy asortyment pasujący do pojemników i sposobu pobierania. Większe lub cięższe
+            towary mogą trafić do E/Classic, a pozostałe zachować dotychczasowy sposób obsługi.
+          </p>
         </div>
         <ul class="thumbs">
           <li class="thumbs__item">
@@ -551,67 +650,73 @@ const strona = {
             </figure>
           </li>
         </ul>
+        <p class="tech-rule__note">
+          Dobór potwierdzamy na podstawie wymiarów, masy i wymagań dotyczących przechowywania towaru.
+        </p>
         <a href="/kontakt/" class="text-link">
-          Nie wiesz, czy Twój asortyment wchodzi? Wyślij zdjęcie
+          Chcesz sprawdzić swój towar? Wyślij zdjęcie i wymiary
         </a>
       </div>
     </section>
     <section data-etch-element="section" class="tech-req">
       <div data-etch-element="container" class="tech-req__inner">
         <div class="tech-req__text">
-          <h2 class="section-title">Co musisz mieć u siebie</h2>
+          <h2 class="section-title">Co sprawdzamy przed montażem?</h2>
           <p class="section-lead">
-            Tę tabelę przechodzimy z Tobą na wizycie, zanim powstanie wycena. Nie chcemy, żeby przyłącza
-            okazały się problemem po dostawie.
+            Weryfikujemy warunki w hali i wskazujemy, co trzeba przygotować przed dostawą urządzenia.
           </p>
         </div>
         <ul class="req">
           <li class="req__row">
-            <span class="req__label">Minimalna wysokość hali</span>
-            <span class="req__value req__value--todo">[DO POTWIERDZENIA]</span>
+            <span class="req__label">Wysokość hali i miejsce na urządzenie</span>
           </li>
           <li class="req__row">
-            <span class="req__label">Nośność i równość posadzki</span>
-            <span class="req__value req__value--todo">[DO POTWIERDZENIA]</span>
+            <span class="req__label">Nośność i równość posadzki</span>
           </li>
           <li class="req__row">
-            <span class="req__label">Zasilanie</span>
-            <span class="req__value req__value--todo">[DO POTWIERDZENIA]</span>
+            <span class="req__label">Przyłącze elektryczne</span>
           </li>
           <li class="req__row">
-            <span class="req__label">Sieć i dostęp zdalny do serwisu</span>
-            <span class="req__value req__value--todo">[DO POTWIERDZENIA]</span>
+            <span class="req__label">Połączenie sieciowe i dostęp do diagnostyki zdalnej</span>
           </li>
           <li class="req__row">
-            <span class="req__label">Strefa serwisowa wokół maszyny</span>
-            <span class="req__value req__value--todo">[DO POTWIERDZENIA]</span>
+            <span class="req__label">Przestrzeń do obsługi i serwisu</span>
           </li>
           <li class="req__row">
-            <span class="req__label">Warunki otoczenia, temperatura i wilgotność</span>
-            <span class="req__value req__value--todo">[DO POTWIERDZENIA]</span>
+            <span class="req__label">Temperaturę, wilgotność i zapylenie</span>
+          </li>
+          <li class="req__row">
+            <span class="req__label">Drogę transportu urządzenia do miejsca montażu</span>
+          </li>
+          <li class="tech-req__note">
+            Szczegółowe wymagania przekazujemy dla wybranego urządzenia i miejsca montażu.
           </li>
         </ul>
       </div>
     </section>
     <section data-etch-element="section" class="tech-dark">
       <div data-etch-element="container" class="tech-dark__inner">
-        <h2 class="tech-dark__title">Co jest po uruchomieniu</h2>
+        <h2 class="tech-dark__title">Wsparcie po uruchomieniu</h2>
         <ul class="features">
           <li class="features__item">
             <span aria-hidden="true" class="features__dot"></span>
             <h3 class="features__title">Jeden punkt kontaktu</h3>
-            <p class="features__text">Zgłoszenie prowadzimy do końca, producenta włączamy w tle.</p>
+            <p class="features__text">
+              Przyjmujemy zgłoszenie i koordynujemy jego obsługę, w razie potrzeby włączając producenta.
+            </p>
           </li>
           <li class="features__item">
             <span aria-hidden="true" class="features__dot"></span>
-            <h3 class="features__title">Zdalny podgląd pracy</h3>
-            <p class="features__text">Sygnały o zbliżającej się obsłudze, zanim urządzenie stanie.</p>
+            <h3 class="features__title">Diagnostyka zdalna</h3>
+            <p class="features__text">
+              Analizujemy komunikaty i dane z urządzenia, żeby ustalić przyczynę problemu i dalsze kroki.
+            </p>
           </li>
           <li class="features__item">
             <span aria-hidden="true" class="features__dot"></span>
             <h3 class="features__title">Szkolenie zespołu</h3>
             <p class="features__text">
-              Żeby Twoi ludzie czuli się pewnie z nowym systemem od pierwszej zmiany.
+              Przygotowujemy operatorów do obsługi systemu i reagowania na typowe komunikaty urządzenia.
             </p>
           </li>
         </ul>
@@ -620,7 +725,7 @@ const strona = {
     <section data-etch-element="section" class="tech-downloads">
       <div data-etch-element="container" class="tech-downloads__inner">
         <div class="section-head">
-          <h2 class="section-title">Dodatkowe materiały</h2>
+          <h2 class="section-title">Materiały do pobrania</h2>
         </div>
         <ul class="dl-list">
           <li class="dl-list__item">
@@ -645,42 +750,6 @@ const strona = {
               <span aria-hidden="true" class="dl-row__icon"></span>
             </a>
           </li>
-          <li class="dl-list__item">
-            <a href="/kontakt/" class="dl-row dl-row--ask">
-              <span class="dl-row__title">Katalog produktu</span>
-              <span class="dl-row__type">Na prośbę</span>
-              <span class="dl-row__desc">
-                [DO POTWIERDZENIA: czy mamy prawo publikować katalog producenta i czy istnieje wersja polska]
-              </span>
-              <span aria-hidden="true" class="dl-row__icon"></span>
-            </a>
-          </li>
-          <li class="dl-list__item">
-            <a href="/kontakt/" class="dl-row dl-row--ask">
-              <span class="dl-row__title">Przykładowe układy hali</span>
-              <span class="dl-row__type">Na prośbę</span>
-              <span class="dl-row__desc">[DO POTWIERDZENIA: prawo do publikacji layoutów]</span>
-              <span aria-hidden="true" class="dl-row__icon"></span>
-            </a>
-          </li>
-          <li class="dl-list__item">
-            <a href="/kontakt/" class="dl-row dl-row--ask">
-              <span class="dl-row__title">Karta danych technicznych</span>
-              <span class="dl-row__type">Na prośbę</span>
-              <span class="dl-row__desc">[DO PRZYGOTOWANIA, po uzupełnieniu tabel na /produkt]</span>
-              <span aria-hidden="true" class="dl-row__icon"></span>
-            </a>
-          </li>
-          <li class="dl-list__item">
-            <a href="/kontakt/" class="dl-row dl-row--ask">
-              <span class="dl-row__title">Lista pytań do audytu</span>
-              <span class="dl-row__type">Na prośbę</span>
-              <span class="dl-row__desc">
-                Pytania i liczby, które warto zebrać przed rozmową o automatyzacji magazynu.
-              </span>
-              <span aria-hidden="true" class="dl-row__icon"></span>
-            </a>
-          </li>
         </ul>
       </div>
     </section>
@@ -689,21 +758,21 @@ const strona = {
         <figure class="stripes tech-band__media">
           <img
             decoding="async"
-            sizes="auto, (max-width: 1200px) 100vw, 1200px"
-            srcset="/media/2026/11/aurema-tech-transport.webp 1200w, /media/2026/11/aurema-tech-transport-300x224.webp 300w, /media/2026/11/aurema-tech-transport-1024x765.webp 1024w, /media/2026/11/aurema-tech-transport-150x150.webp 150w, /media/2026/11/aurema-tech-transport-768x573.webp 768w"
-            src="/media/2026/11/aurema-tech-transport.webp"
-            alt="Autonomiczny wózek transportowy przewożący materiał w hali"
-            width="1200"
-            height="896"
+            sizes="auto, (max-width: 2560px) 100vw, 2560px"
+            srcset="/media/2026/11/Effimat-transport-kadr-scaled.png 2560w, /media/2026/11/Effimat-transport-kadr-300x300.png 300w, /media/2026/11/Effimat-transport-kadr-1024x1024.png 1024w, /media/2026/11/Effimat-transport-kadr-150x150.png 150w, /media/2026/11/Effimat-transport-kadr-768x768.png 768w, /media/2026/11/Effimat-transport-kadr-1536x1536.png 1536w, /media/2026/11/Effimat-transport-kadr-2048x2048.png 2048w"
+            src="/media/2026/11/Effimat-transport-kadr-scaled.png"
+            alt=""
+            width="2560"
+            height="2560"
             loading="lazy"
             class="stripes__image"
           />
         </figure>
         <div class="tech-band__body">
-          <h2 class="tech-band__title">Pojemnik może jechać dalej sam</h2>
+          <h2 class="tech-band__title">Z EFFIMAT 4 prosto na przenośnik lub robota</h2>
           <p class="tech-band__text">
-            EFFIMAT 4 można połączyć z przenośnikiem albo robotem mobilnym, żeby pojemnik trafiał do kolejnej
-            strefy bez ręcznego przenoszenia.
+            Urządzenie automatycznie przekazuje pojemniki do transportu i odbiera je z powrotem. Bez ręcznego
+            wyjmowania i przekładania przez operatora.
           </p>
           <a href="/technologia/transport/" class="text-link">
             Zobacz transport wewnętrzny
@@ -711,9 +780,43 @@ const strona = {
         </div>
       </div>
     </section>
-    <WezwanieKoncowe
-      tytul="Sprawdźmy, które rozwiązanie pasuje do Twoich części"
-      przycisk="Porozmawiajmy o Twoim procesie"
-    />
+    <section data-etch-element="section" class="final-cta final-cta--sub">
+      <div data-etch-element="container" class="final-cta__inner">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">Sprawdźmy, które rozwiązanie pasuje do Twojego magazynu</h2>
+          <a href="/kontakt/" class="btn--primary btn--dark final-cta__button">
+            Porozmawiajmy o Twoim procesie
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="final-cta__scene software-scene-wide">
+        <svg
+          viewBox="0 -254 1440 464"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMax meet"
+          data-scene="final"
+          class="final-cta__art"
+        >
+          <circle cx="1040" cy="6.0" r="240.0" class="final-cta__sun"></circle>
+          <polygon points="0 16 960 16 1040 8 1120 16 1440 16 1440 212 0 212" class="waves__cover"></polygon>
+          <polyline points="0 16 960 16 1040 8 1120 16 1440 16" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 42 910 42 1040 29 1170 42 1440 42" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 68 860 68 1040 50 1220 68 1440 68" fill="none" stroke="currentColor"></polyline>
+          <polyline points="0 94 810 94 1040 71 1270 94 1440 94" fill="none" stroke="currentColor"></polyline>
+          <polyline
+            points="0 120 760 120 1040 92 1320 120 1440 120"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+          <polyline
+            points="0 146 710 146 1040 113 1370 146 1440 146"
+            fill="none"
+            stroke="currentColor"
+          ></polyline>
+        </svg>
+      </div>
+    </section>
   </main>
 </Uklad>
