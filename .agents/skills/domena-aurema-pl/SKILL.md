@@ -7,6 +7,8 @@ description: Przełącza domenę aurema.pl z WordPressa na stronę z tego repozy
 
 To jest operacja na żywej stronie i poczcie firmy. Prowadź Marcina krok po kroku, po każdym kroku czekaj na potwierdzenie. Zmiany w panelach (OVH, GitHub) klika Marcin. Ty czytasz, sprawdzasz i mówisz, co kliknąć. Hasła wpisuje tylko on.
 
+Marcin pracuje na **Windowsie** (PowerShell). Polecenia niżej działają w PowerShellu: DNS sprawdzasz przez `nslookup` (pytając wprost serwer 1.1.1.1, żeby ominąć pamięć podręczną komputera), strony przez `curl.exe` (samo `curl` w Windows PowerShell 5.1 to inne polecenie). Każde polecenie uruchamiaj osobno. Na macOS i Linuksie zamiast `curl.exe` pisz `curl`.
+
 Najważniejsza zasada: **poczta aurema.pl działa na Microsoft 365**. W strefie DNS zmieniasz tylko rekordy strony (A i AAAA dla `aurema.pl`, rekord dla `www`). Rekordów MX, TXT (SPF, weryfikacje), `autodiscover`, `selector1._domainkey`, `selector2._domainkey` i innych nie ruszasz.
 
 ## Część 1: automatyczna publikacja po scaleniu do main (sprawdź najpierw)
@@ -15,10 +17,12 @@ Publikację robi `.github/workflows/strona.yml`: każdy pull request jest budowa
 
 Sprawdź po kolei (potrzebny zalogowany `gh`):
 
-```bash
+```powershell
 gh api repos/aurema-pl/aurema-pl.github.io/pages --jq '{build_type, cname: .cname, https: .https_enforced, url: .html_url}'
 gh run list --workflow strona.yml --branch main --limit 3
-curl -s https://aurema-pl.github.io/wersja.txt; echo; git rev-parse origin/main
+git fetch origin
+curl.exe -s https://aurema-pl.github.io/wersja.txt
+git rev-parse origin/main
 ```
 
 - `build_type` ma być `workflow`. Jeśli nie jest: Marcin wchodzi w GitHub → repozytorium → *Settings → Pages → Build and deployment → Source* i wybiera **GitHub Actions**.
@@ -33,18 +37,19 @@ Nic więcej nie trzeba włączać: autodeploy działa od razu po scaleniu, bez r
 ### 0. Zanim zaczniemy
 
 - Strona w repozytorium ma być taka, jak Marcin chce. Otwórz z nim https://aurema-pl.github.io/ i przejdźcie po menu.
-- Ustal, gdzie jest DNS: `dig +short NS aurema.pl` (oczekiwane: serwery OVH, np. `dns*.ovh.net`). Jeśli to nie OVH, zatrzymaj się i opisz, co widzisz.
-- Zapisz obecne rekordy, żeby dało się wrócić:
-  ```bash
-  for t in A AAAA MX TXT; do echo "== $t"; dig +short aurema.pl $t; done
-  echo "== www"; dig +short www.aurema.pl
+- Ustal, gdzie jest DNS: `nslookup -type=NS aurema.pl 1.1.1.1` (oczekiwane: serwery OVH, np. `dns*.ovh.net`). Jeśli to nie OVH, zatrzymaj się i opisz, co widzisz.
+- Zapisz obecne rekordy do pliku na Pulpicie, żeby dało się wrócić:
+  ```powershell
+  $kopia = Join-Path ([Environment]::GetFolderPath("Desktop")) "dns-aurema-pl-kopia.txt"
+  & { foreach ($t in "NS","A","AAAA","MX","TXT") { "== aurema.pl $t"; nslookup "-type=$t" aurema.pl 1.1.1.1 2>&1 }; "== www.aurema.pl"; nslookup www.aurema.pl 1.1.1.1 2>&1 } | Set-Content -Encoding utf8 $kopia
+  Get-Content $kopia
   ```
-  Zapisz wynik do pliku poza repozytorium (np. na Biurku) i pokaż Marcinowi.
+  Pokaż Marcinowi, co jest w pliku i gdzie leży. Najpewniejsza kopia to i tak zrzut ekranu strefy DNS z panelu OVH: poproś Marcina, żeby go zrobił.
 - Dzień wcześniej warto skrócić TTL rekordów A i `www` w OVH do 300 s (wtedy zmiana i ewentualny powrót rozchodzą się w kilka minut).
 
 ### 1. Weryfikacja domeny na GitHubie (zabezpieczenie przed przejęciem)
 
-Marcin, jako właściciel organizacji: github.com → organizacja **aurema-pl** → *Settings → Pages → Add a domain* → wpisuje `aurema.pl`. GitHub pokaże rekord TXT o nazwie w rodzaju `_github-pages-challenge-aurema-pl` i wartość. W OVH: *Web Cloud → Nazwy domen → aurema.pl → Strefa DNS → Dodaj rekord → TXT*, subdomena dokładnie jak podał GitHub, wartość jak podał GitHub. Po kilku minutach przycisk *Verify* na GitHubie. Sprawdzenie: `dig +short TXT _github-pages-challenge-aurema-pl.aurema.pl`.
+Marcin, jako właściciel organizacji: github.com → organizacja **aurema-pl** → *Settings → Pages → Add a domain* → wpisuje `aurema.pl`. GitHub pokaże rekord TXT o nazwie w rodzaju `_github-pages-challenge-aurema-pl` i wartość. W OVH: *Web Cloud → Nazwy domen → aurema.pl → Strefa DNS → Dodaj rekord → TXT*, subdomena dokładnie jak podał GitHub, wartość jak podał GitHub. Po kilku minutach przycisk *Verify* na GitHubie. Sprawdzenie: `nslookup -type=TXT _github-pages-challenge-aurema-pl.aurema.pl 1.1.1.1`.
 
 ### 2. Rekordy strony w OVH
 
@@ -67,7 +72,7 @@ W *Strefie DNS* domeny aurema.pl:
 
 Marcin: repozytorium `aurema-pl/aurema-pl.github.io` → *Settings → Pages → Custom domain* → `aurema.pl` → *Save*. (Plik `public/CNAME` przy publikacji przez Actions nie wystarcza, ustawienie w panelu jest konieczne.) Można też tak:
 
-```bash
+```powershell
 gh api -X PUT repos/aurema-pl/aurema-pl.github.io/pages -f cname=aurema.pl
 ```
 
@@ -75,12 +80,13 @@ GitHub sprawdza DNS (*DNS check successful*) i wystawia certyfikat HTTPS. Trwa t
 
 ### 4. Sprawdzenie
 
-```bash
-dig +short aurema.pl A
-dig +short www.aurema.pl
-curl -sI https://aurema.pl/ | head -5
-curl -s https://aurema.pl/wersja.txt; echo; git rev-parse origin/main
-dig +short aurema.pl MX
+```powershell
+nslookup -type=A aurema.pl 1.1.1.1
+nslookup www.aurema.pl 1.1.1.1
+curl.exe -sI https://aurema.pl/
+curl.exe -s https://aurema.pl/wersja.txt
+git rev-parse origin/main
+nslookup -type=MX aurema.pl 1.1.1.1
 ```
 
 - A pokazuje cztery adresy 185.199.x.153, `www` wskazuje na `aurema-pl.github.io`.

@@ -30,7 +30,7 @@ Inne odcienie z palety (`--secondary`, `--neutral`, `--danger` …) prawie nie s
 
 - Jeden krój: DM Sans (pliki w `public/media/2026/11/`, deklaracja w `07-fonty.css`). Nowe teksty: grubość 400 i 600, bez kursywy, bez innych fontów.
 - Rozmiary tylko ze zmiennych, rosną płynnie z szerokością ekranu: nagłówki `--h1` … `--h6`, tekst `--text-xs`, `--text-s`, `--text-m` (zwykły akapit), `--text-l`, `--text-xl`, `--text-xxl`.
-- Elementy wspólne: tytuł sekcji `section-title`, wstęp `section-lead`, nadtytuł z kropką `eyebrow`, wyróżnione słowa `<span class="accent">`, przyciski `btn--primary` (wariant `btn--dark`), link ze strzałką `text-link`, zdjęcie w ramce z paskami `stripes`. Zanim użyjesz któregoś, znajdź go na istniejącej stronie (`grep -rn "eyebrow" src/pages`) i skopiuj razem z otoczeniem.
+- Elementy wspólne: tytuł sekcji `section-title`, wstęp `section-lead`, nadtytuł z kropką `eyebrow`, wyróżnione słowa `<span class="accent">`, przyciski `btn--primary` (wariant `btn--dark`), link ze strzałką `text-link`, zdjęcie w ramce z paskami `stripes`. Zanim użyjesz któregoś, znajdź go na istniejącej stronie (`git grep -n "eyebrow" -- src/pages`) i skopiuj razem z otoczeniem.
 
 ### Odstępy
 
@@ -63,7 +63,7 @@ Atrybuty `data-etch-element` dają szerokość treści i marginesy. Nie usuwaj i
 | `public/css/08-formularze-aurema.css`, `12-*`, `13-*`, `14-*` | wszystkie strony | formularz kontaktowy |
 | `public/css/strony/<strona>.css` | jedna strona | wszystkie sekcje tej strony |
 
-Te same sekcje (np. `final-cta`, `cases`, `tech-hero`) mają reguły powtórzone w plikach kilku stron, bo tak budował je WordPress. Zmiana wyglądu sekcji na jednej stronie nie zmienia jej na innych. Jeśli prośba dotyczy „wszędzie”, zmień każdy plik strony, w którym ta sekcja jest (`grep -l "\.final-cta" public/css/strony -r`), i wymień je w opisie pull requestu.
+Te same sekcje (np. `final-cta`, `cases`, `tech-hero`) mają reguły powtórzone w plikach kilku stron, bo tak budował je WordPress. Zmiana wyglądu sekcji na jednej stronie nie zmienia jej na innych. Jeśli prośba dotyczy „wszędzie”, zmień każdy plik strony, w którym ta sekcja jest (`git grep -l "final-cta" -- public/css/strony`), i wymień je w opisie pull requestu.
 
 Kolejność stylów ustawia `src/layouts/Uklad.astro` i od niej zależy wygląd. Styl strony ładuje się po `04-etch-baza.css`, a przed `04-etch-stopka.css`.
 

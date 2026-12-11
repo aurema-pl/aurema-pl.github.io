@@ -1,0 +1,17 @@
+# Na Windowsie git domyślnie zamienia końce linii na CRLF, a formatowanie (prettier) i GitHub używają LF.
+# Ta reguła trzyma w repozytorium i na każdym komputerze LF, więc „npm run format” nie zmienia całych plików.
+* text=auto eol=lf
+
+# Pliki binarne: bez zamiany końców linii.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.svg text eol=lf
+*.mp4 binary
+*.webm binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

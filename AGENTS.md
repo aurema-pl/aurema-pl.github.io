@@ -2,7 +2,7 @@
 
 Statyczna strona firmy AUREMA (automatyzacja magazynowa) w [Astro](https://astro.build). Bez CMS: cała treść jest w plikach w tym repozytorium. Strona jest przeniesiona 1:1 z WordPressa (kreator Etch) w stanie z 11.12.2026. Po scaleniu zmian do `main` GitHub Actions sam ją buduje i publikuje na GitHub Pages. Adres dziś: https://aurema-pl.github.io/, docelowo `aurema.pl` (przełączenie opisuje skill `domena-aurema-pl`).
 
-Zmiany zleca Marcin, prezes AUREMY. Zna firmę i swoją stronę, ale nie programuje. Pracuje w aplikacji Codex na swoim komputerze. Zrób dokładnie to, o co prosi, nic więcej. Gdy prośba jest niejasna albo brakuje danych, zapytaj, zamiast zgadywać. Rozmawiaj po polsku.
+Zmiany zleca Marcin, prezes AUREMY. Zna firmę i swoją stronę, ale nie programuje. Pracuje na Windowsie, w aplikacji ChatGPT z Codexem (polecenia idą przez PowerShell, patrz „Windows” niżej). Zrób dokładnie to, o co prosi, nic więcej. Gdy prośba jest niejasna albo brakuje danych, zapytaj, zamiast zgadywać. Rozmawiaj po polsku.
 
 ## Skille w tym repozytorium
 
@@ -60,8 +60,8 @@ Strony: `/` (główna), `/w-czym-mozemy-pomoc/` (w menu „Jak działamy”), `/
 
 | Zlecenie | Gdzie i jak |
 | --- | --- |
-| Telefon albo e-mail firmy | Cztery miejsca, zmieniaj wszystkie: nagłówek (`Naglowek.astro`, linki `tel:` i `mailto:`), stopka (`Stopka.astro`), `/kontakt/` (`src/pages/kontakt.astro`) i polityka prywatności (`src/pages/polityka-prywatnosci.astro`, tylko e-mail). Szukaj: `grep -rn "601 506 969\|601506969\|kontakt@aurema.pl" src` |
-| Adres albo dane spółki (KRS, NIP, REGON) | stopka (kolumna „Kontakt” i linia rejestrowa na dole), `/kontakt/`, polityka prywatności. Szukaj: `grep -rn "Dereniowa" src` |
+| Telefon albo e-mail firmy | Cztery miejsca, zmieniaj wszystkie: nagłówek (`Naglowek.astro`, linki `tel:` i `mailto:`), stopka (`Stopka.astro`), `/kontakt/` (`src/pages/kontakt.astro`) i polityka prywatności (`src/pages/polityka-prywatnosci.astro`, tylko e-mail). Szukaj: `git grep -n -E "601 506 969|601506969|kontakt@aurema.pl" -- src` |
+| Adres albo dane spółki (KRS, NIP, REGON) | stopka (kolumna „Kontakt” i linia rejestrowa na dole), `/kontakt/`, polityka prywatności. Szukaj: `git grep -n "Dereniowa" -- src` |
 | Zmiana tekstu | Wyszukaj dokładny fragment w `src/pages/` i `src/components/`. Zmień tylko ten tekst. Jeśli jest w kilku miejscach, zapytaj, czy zmienić wszystkie |
 | Nowe pytanie w FAQ | `src/pages/index.astro`, sekcja `class="faq"`: skopiuj jeden `<details class="faq-item">` bez `open` i wstaw na końcu `<div class="faq__list">`. Otwarte na starcie (`open`) jest tylko pierwsze |
 | Osoba w zespole | strona główna, sekcja `class="team"` (karta `<article class="team__card">`, zdjęcie kwadratowe 330 × 330 px), oraz `/o-nas/`, sekcja `class="about-team"`. Zapytaj, czy zmiana dotyczy obu miejsc |
@@ -71,7 +71,7 @@ Strony: `/` (główna), `/w-czym-mozemy-pomoc/` (w menu „Jak działamy”), `/
 | Link w menu albo stopce | `Naglowek.astro` / `Stopka.astro`: skopiuj sąsiedni wpis |
 | Opis strony dla Google | pole `opis` w obiekcie `strona`, jedno zdanie do ok. 155 znaków. Puste dziś: `/technologia/`, `/realizacje/`, `/materialy-do-pobrania/` |
 | Nowa sekcja albo podstrona | `WYGLAD.md`, część „Nowa sekcja” i „Nowa podstrona” |
-| Klucz formularza | `src/dane/formularze.json`, pole `kluczWeb3Forms` (patrz „Formularz”) |
+| Klucz formularza | `src/dane/formularze.json`, pole `kluczWeb3Forms` (patrz „Formularz”, tam też test po zmianie) |
 
 ## Kolejność stylów
 
@@ -79,7 +79,7 @@ Strony: `/` (główna), `/w-czym-mozemy-pomoc/` (w menu „Jak działamy”), `/
 
 ## Sprawdzenie przed pull requestem
 
-```bash
+```powershell
 npm ci          # tylko gdy nie ma node_modules albo zmienił się package-lock.json
 npm run format
 npm run sprawdz
@@ -87,7 +87,21 @@ npm run sprawdz
 
 `npm run sprawdz` buduje stronę do `dist/` (jest w `.gitignore`) i uruchamia `scripts/sprawdz.mjs`: linki i kotwice, pliki zdjęć, `alt`, tytuł, `<h1>`, rozmiary plików, pozostałości składni. Linie `BŁĄD` trzeba naprawić, bo ta sama kontrola zatrzyma publikację. Linie `UWAGA` to informacje: nowe wymień w opisie pull requestu, starych nie naprawiaj bez prośby (7 uwag przyszło z WordPressa: puste opisy trzech stron, trzy zdjęcia bez wymiarów, polityka bez `<h1>`).
 
-Wymagany Node 22.23.4 lub nowszy (zalecany 24, patrz `.nvmrc`). Jeśli `node -v` pokazuje starszą wersję, a jest `nvm`, uruchom `nvm install`. Podgląd: `npm run dev`, http://localhost:4321. Jeśli nie masz przeglądarki, nie pisz, że wygląd jest sprawdzony.
+Wymagany Node 22.23.4 lub nowszy (zalecany 24, tak jak na GitHubie, patrz `.nvmrc`). Podgląd: `npm run dev`, http://localhost:4321. Jeśli nie masz przeglądarki, nie pisz, że wygląd jest sprawdzony.
+
+## Windows
+
+Marcin ma Windowsa, a Codex uruchamia polecenia w PowerShellu, często w starym Windows PowerShell 5.1. Zasady:
+
+- **Jedno polecenie naraz.** `&&` nie działa w PowerShellu 5.1. Polecenia z bloków w tym pliku i w skillach uruchamiaj po kolei, osobno.
+- **Szukanie tekstu:** `git grep -n "tekst" -- src` (działa tak samo na Windowsie, macOS i Linuksie). Nie zakładaj, że jest `grep`, `sed`, `dig` czy `head`.
+- **Strony i DNS:** `curl.exe` (samo `curl` w PowerShellu 5.1 to inne polecenie), `nslookup -type=A aurema.pl 1.1.1.1`.
+- **Polskie znaki:** pliki zawsze w UTF-8. Zapisuj je narzędziem do edycji plików albo `Set-Content -Encoding utf8`, nigdy przez `>` ani `Out-File` bez kodowania (PowerShell 5.1 zapisze je w UTF-16 lub ANSI). Krzaki w wynikach poleceń to tylko wyświetlanie w konsoli; plik sprawdzaj narzędziem do czytania plików.
+- **Końce linii:** `.gitattributes` wymusza LF we wszystkich plikach tekstowych. Nie zmieniaj go i nie ustawiaj `core.autocrlf`. Jeśli `git status` po `npm run format` pokazuje zmienione pliki, których nie ruszałeś, nie wysyłaj ich: przywróć je (`git restore <plik>`) i opisz to Marcinowi.
+- **„running scripts is disabled on this system”** przy `npm`: to blokada skryptów PowerShella. Na razie pisz `npm.cmd` zamiast `npm`. Trwała naprawa to `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`, ale to zmiana ustawienia Windowsa: najpierw wyjaśnij i zapytaj Marcina o zgodę.
+- **Podgląd (`npm run dev`)** może gasnąć, gdy kończy się Twoje polecenie (sandbox Codexa na Windowsie zamyka procesy potomne). Wtedy poproś Marcina, żeby wpisał `npm run dev` w terminalu aplikacji i zostawił go otwartego.
+- **Po instalacji programów** (git, Node.js, GitHub CLI) aplikację trzeba zamknąć i otworzyć ponownie, inaczej nie widzi nowych poleceń.
+- **Ścieżki w plikach strony** zawsze z ukośnikiem `/` (`/media/2026/12/plik.webp`), nigdy z `\`.
 
 ## Opis pull requestu
 
@@ -113,6 +127,14 @@ Po polsku, dla osoby nietechnicznej, bez nazw plików w pierwszych zdaniach:
 ## Formularz
 
 Formularz kontaktowy na `/kontakt/` wysyła przez [Web3Forms](https://web3forms.com) (obsługuje `public/js/formularze.js`). Klucz `kluczWeb3Forms` w `src/dane/formularze.json` jest publiczny z założenia; wiadomości idą na skrzynkę, dla której go założono. Pusty klucz: formularz pokazuje komunikat, że nie jest jeszcze podłączony. Kalkulator na stronie głównej liczy w przeglądarce i niczego nie wysyła.
+
+Gdy Marcin podaje klucz (instrukcja dla niego: `JAK-ZMIENIAC-STRONE.md`, część 6):
+
+1. Klucz ma postać `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` (36 znaków, litery a-f, cyfry, myślniki). Jeśli wygląda inaczej, zapytaj, czy to na pewno klucz z maila od Web3Forms.
+2. Wpisz go w `kluczWeb3Forms` i niczego więcej w tym pliku nie zmieniaj. Dalej jak każda zmiana: skill `zmiana-strony`, pull request.
+3. Test lokalny (`npm run dev`, http://localhost:4321/kontakt/) wysyła prawdziwą wiadomość. Zanim wyślesz, zapytaj Marcina; w polach wpisz wyraźnie „TEST – proszę zignorować”. Po wysyłce formularz pokazuje „Dziękujemy. Odezwiemy się wkrótce.”, a mail przychodzi na skrzynkę klucza (pierwszy raz sprawdźcie też spam i kwarantannę Microsoft 365).
+4. Komunikat „Nie udało się wysłać” zamiast podziękowania: sprawdź w narzędziach przeglądarki odpowiedź z `api.web3forms.com` (pole `message`) i opisz ją Marcinowi zwykłymi słowami.
+5. Przypomnij Marcinowi o polityce prywatności: dane z formularza przechodzą przez zewnętrzną usługę Web3Forms, a polityka mówi o odbiorcach tylko ogólnie („podmiotom utrzymującym i obsługującym stronę”). Czy to wystarcza, decyduje osoba odpowiedzialna za politykę.
 
 ## Czego tu nie ma (celowo)
 
